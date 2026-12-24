@@ -1,6 +1,7 @@
 """Assemble la page de service modèle à partir du gabarit v2 (CSS, en-tête, pied) et des fichiers de maquettes/src/."""
-import base64, json, re
+import base64, json, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from typo import typo, add_css
 ROOT = str(Path(__file__).resolve().parent) + '/'
 B = ROOT + '../assets/brand/svg/'

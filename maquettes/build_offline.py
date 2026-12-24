@@ -7,11 +7,11 @@
 Définir BEDARD_SYSTEM_FONT=1 pour garder la police Web sans la télécharger.
 Usage : python3 -I build_offline.py [dossier_de_sortie]
 """
-import base64, hashlib, os, re, sys, unicodedata, urllib.request, zipfile
+import base64, hashlib, os, re, shutil, sys, unicodedata, urllib.request, zipfile
 from pathlib import Path
 SITE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SITE / 'maquettes'))
-import navigation
+import navigation, parcours
 from typo import typo, add_css
 
 ROOT = (str(SITE / 'maquettes/') + '/')
@@ -66,8 +66,9 @@ HUBS = {
     ('residentiel.html', 'Résidentiel', 'Tout pour la maison.')]),
  'blogue.html': ('Blogue', 'Conseils et guides de nos experts.', 'Articles informatifs et guides de prix pour comprendre, comparer et bien choisir.',
    [('prix-climatiseur-mural.html', "Climatiseur mural : à quel prix s'attendre?", 'Article phare, mis à jour en 2026.'),
-    ('guide-remplacer-thermopompe.html', 'Remplacer sa thermopompe : à quel prix?', '(à venir)'),
+    ('guide-remplacer-thermopompe.html', 'Remplacer sa thermopompe : à quel prix?', 'Nos fourchettes de prix par capacité.'),
     ('guide-humidificateur.html', 'Quel est le meilleur humidificateur?', '(à venir)'),
+    ('choisir.html', 'Thermopompe murale, multizone ou centrale?', 'Le bon système selon votre maison.'),
     ('climatiseur-mural-thermopompe.html', 'Climatiseur mural et thermopompe', 'Comparer les deux et choisir.')]),
 }
 STUBS = {
@@ -77,8 +78,6 @@ STUBS = {
  'geothermie.html': ('Géothermie', 'Page produit : conception et installation de systèmes géothermiques (URL actuelle /produits/geothermie/, à garder).'),
  'planchers-radiants.html': ('Planchers radiants', 'Page produit : planchers chauffants (URL actuelle /produits/planchers-radiants/, à garder; 21 000 impressions).'),
  'purificateurs-d-air.html': ("Purificateurs d'air", "Page produit à venir : purificateurs d'air (URL actuelle /produits/qualite-de-lair/purificateurs-dair/, à garder)."),
- 'qualite-de-l-air.html': ("Qualité de l'air", "Échangeurs d'air, humidificateurs, déshumidificateurs et purificateurs."),
- 'guide-remplacer-thermopompe.html': ('Remplacer sa thermopompe : à quel prix?', 'Guide de prix à rafraîchir (article de 2023).'),
  'guide-humidificateur.html': ('Quel est le meilleur humidificateur?', 'Guide à rafraîchir (système de ventilation résidentiel : 5 378 impressions).'),
  'conditions-utilisation.html': ('Conditions d\'utilisation', 'Page légale existante du site actuel, à reprendre (hors menu principal).'),
  'politique-de-confidentialite.html': ('Politique de confidentialité', 'À rédiger (Loi 25) : responsable de la protection des renseignements personnels, finalités, conservation.'),
@@ -169,10 +168,10 @@ for name, (h1, note) in STUBS.items():
 for name, (src, _) in SRC.items():
     PAGES[name] = open(ROOT + src, encoding='utf-8').read()
 
-PAGES.update(navigation.guides(shell,hero))
+PAGES.update(parcours.generer(shell, hero, FINAL))
 # ---------- plan du site ----------
 groups = [
- ('Parcours Bédard', [(k+'.html', v[0]) for k,v in navigation.GUIDES.items()]), 
+ ('Conseils, prix et entreprise', [(k+'.html', v[2]) for k,v in parcours.PAGES.items()]), 
  ('Pages entièrement maquettées', [(n, SRC[n][1]) for n in SRC]),
  ('Pages hub (simples, générées)', [(n, HUBS[n][0]) for n in HUBS]),
  ('Pages « à venir » (gabarit vide)', [(n, STUBS[n][0]) for n in STUBS]),
@@ -208,6 +207,13 @@ SITE_URLS = {
     "/soumission/": "soumission.html",
     "/residentiel/chauffage-auxiliaire-joliette/": "chauffage-auxiliaire-joliette.html",
 
+    "/financement/": "financement.html",
+    "/demande-service/": "demande-service.html",
+    "/entretien-preventif-commercial/": "contrats.html",
+    "/entreprise/": "bedard.html",
+    "/thermopompe-murale-ou-centrale/": "choisir.html",
+    "/produits/chauffage/fournaises-electriques/": "fournaises-electriques.html",
+    "/produits/climatisation-lanaudiere/climatiseur-mural/": "climatiseur-mural-seul.html",
     "/": "index.html",
     "/services/": "services.html",
     "/produits/chauffage/thermopompes-murales/": "thermopompes-murales.html",
@@ -299,7 +305,7 @@ LEGAL_OLD = "<span>Confidentialité · Conditions d'utilisation</span>"
 LEGAL_NEW = '<span><a href="politique-de-confidentialite.html">Confidentialité</a> · <a href="conditions-utilisation.html">Conditions d\'utilisation</a></span>'
 for n in list(PAGES): PAGES[n] = rewrite(n, PAGES[n].replace(LEGAL_OLD, LEGAL_NEW))
 
-navigation.apply(PAGES,svg('logo-enonce-horizontal-beige.svg'),jpg)
+navigation.apply(PAGES, svg('logo-enonce-horizontal-beige.svg'), svg('logo-enonce-horizontal-marine.svg'), jpg)
 
 # ---------- bouton « plan du site » (test seulement) ----------
 PLAN_BTN = '''<style>.offline-plan{position:fixed;left:14px;bottom:14px;z-index:99999;background:#000014;color:#fff;font:600 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.85;box-shadow:0 4px 16px rgba(0,0,0,.3)}.offline-plan:hover{opacity:1}@media(max-width:720px){.offline-plan{bottom:70px}}</style><a class="offline-plan" href="plan-du-site.html">☰ Plan du site (test)</a>'''
@@ -307,7 +313,10 @@ for n in PAGES:
     if n != 'plan-du-site.html': PAGES[n] = PAGES[n].replace('</body>', PLAN_BTN + '\n</body>', 1)
 
 # ---------- écriture : dossier, images, police ----------
-if os.path.exists(OUT) or os.path.exists(ZIP): raise SystemExit('Choisissez un nouveau dossier de sortie.')
+if os.path.exists(OUT) or os.path.exists(ZIP): 
+    if OUT != str(SITE / 'dist/site-bedard-offline'): raise SystemExit('Choisissez un nouveau dossier de sortie.')
+    shutil.rmtree(OUT, ignore_errors=True)
+    if os.path.exists(ZIP): os.remove(ZIP)
 os.makedirs(OUT + '/img'); os.makedirs(OUT + '/fonts')
 def save_asset(kind, data):
     h = hashlib.sha1(data).hexdigest()[:10]

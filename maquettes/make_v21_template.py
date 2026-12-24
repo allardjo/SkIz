@@ -200,20 +200,18 @@ rep('<meta name="description" content="Plus de 65 employés en chauffage, climat
 rep('Plus de 65 employés · Joliette et Lanaudière', 'Depuis 1983 · Joliette et Lanaudière')
 rep('Chauffage, climatisation et ventilation à <em>Joliette</em>', 'Thermopompes et climatisation à <em>Joliette</em>')
 rep('      <p class="lead reveal d2"><b>Le chef de file régional du confort thermique.</b> Plus de 40 ans d\'expertise, une équipe de plus de 65 employés et un service d\'urgence 24 h, pour votre maison comme pour votre commerce.</p>', '      <p class="lead reveal d2"><b>Nos employés installent votre thermopompe murale ou centrale.</b> Partout dans Lanaudière, notre équipe assure aussi la réparation et l’entretien de vos systèmes de chauffage et de ventilation.</p>')
-rep('    <div class="chiffre"><div class="n"><span data-count="65">65</span><sup>+</sup></div><p><b>Employés</b>à votre service</p></div>', '    <div class="chiffre"><div class="n"><span data-count="100">100</span><sup>%</sup></div><p><b>Des installations</b>par nos employés</p></div>')
-rep('    <div class="flottant"><span class="gros">65+</span><span class="pt"><b>employés</b>frigoristes, ferblantiers, dessinateurs, chargés de projets, installation, répartition et administration <em style="opacity:.6">[à valider]</em></span></div>', '    <div class="flottant"><span class="gros">1983</span><span class="pt"><b>Année de fondation</b>Notre équipe de Joliette réunit frigoristes, ferblantiers et chargés de projets.</span></div>')
+rep('<b>employés</b>frigoristes, ferblantiers, dessinateurs, chargés de projets, installation, répartition et administration <em style="opacity:.6">[à valider]</em></span>', '<b>employés</b>De la vente à l’entretien, sans sous-traitance.</span>')
 rep('Rejoignez une équipe de plus de 65 employés', 'Joignez-vous à l’équipe Bédard')
 rep('Plus de 65 employés à votre service.', 'RBQ 2163-6048-78.')
 rep('Votre bâtiment, conçu et entretenu pour durer', 'Réfrigération et ventilation commerciales')
 rep('Réfrigération commerciale, ventilation, ferblanterie et entretien périodique pour les commerces et les bâtiments.', 'De la conception des conduits à l’entretien préventif de vos équipements, nos équipes accompagnent les commerces de Lanaudière.')
 rep("Tout ce qu'il faut pour un confort sans compromis", 'Chauffage, climatisation et ventilation')
-rep('Aussi appelée climatiseur mural : elle chauffe et climatise sans conduits. Installation, remplacement et conversion de votre système actuel, été comme hiver.', 'Vous chauffez avec des plinthes électriques? Une thermopompe murale chauffe et climatise une aire ouverte sans ajouter de conduits.')
 rep('Voir le service', 'Voir les thermopompes murales')
 rep('Voir le service', 'Voir les thermopompes centrales')
 rep('Une installation propre, à la date convenue, par une équipe qualifiée.', 'Nos employés réalisent votre installation sans sous-traitance.')
 rep('Nous desservons Joliette et Lanaudière', 'Joliette et toute la région de Lanaudière')
 rep('    <p class="sect-plus reveal">Toute la MRC de Joliette et plusieurs secteurs voisins de Lanaudière. <a class="lien" href="#">Voir la liste complète des secteurs desservis</a></p>', '    <p class="sect-plus reveal">Nous desservons tout Lanaudière, de Terrebonne à Saint-Michel-des-Saints en passant par Repentigny, Joliette et Rawdon, ainsi que l’est de Montréal. En Mauricie et dans les Laurentides, nous couvrons certains secteurs voisins de Lanaudière. <a class="lien" href="/contact-climatisation-joliette/">Vérifier votre secteur avec notre équipe</a></p>')
-rep("    <details><summary>Combien coûte une thermopompe murale (climatiseur mural) installée?</summary><p>Le prix dépend de la puissance, du nombre de zones et de l'installation. Nous vous remettons une soumission détaillée après avoir évalué votre projet. <em>[Fourchette de prix à valider avant publication]</em></p></details>", '    <details><summary>Combien coûte une thermopompe murale installée?</summary><p>Le prix dépend de la puissance, du nombre de zones et des travaux électriques. Pour une soumission, précisez les pièces à desservir et le chauffage actuel. <a class="lien" href="/services/installation-thermopompe-joliette/">Voir les étapes de l’installation</a>.</p></details>\n    <details><summary>Quelle garantie couvre la main-d’œuvre?</summary><p>La garantie sur la main-d’œuvre peut atteindre 12 ans selon le fabricant et les conditions applicables au modèle choisi.</p></details>\n    <details><summary>Offrez-vous du financement?</summary><p>Oui. Vous pouvez demander un financement avec Financeit, sous réserve d’approbation. Mentionnez votre intérêt lors de la demande de soumission.</p></details>')
+rep("    <details><summary>Combien coûte une thermopompe murale (climatiseur mural) installée?</summary><p>Le prix dépend de la puissance, du nombre de zones et de l'installation. Nous vous remettons une soumission détaillée après avoir évalué votre projet. <em>[Fourchette de prix à valider avant publication]</em></p></details>", '    <details><summary>Combien coûte une thermopompe murale installée?</summary><p>Le prix dépend de la puissance, du nombre de zones et des travaux électriques. Pour une soumission, précisez les pièces à desservir et le chauffage actuel. <a class="lien" href="/services/installation-thermopompe-joliette/">Voir les étapes de l’installation</a>.</p></details>\n    <details><summary>Quelle garantie couvre la main-d’œuvre?</summary><p>{{G_MO}}</p></details>\n    <details><summary>Offrez-vous du financement?</summary><p>Oui. Vous pouvez demander un financement avec Financeit, sous réserve d’approbation. Mentionnez votre intérêt lors de la demande de soumission.</p></details>')
 rep('<a class="logo" href="#" aria-label="Bédard — Performance thermique">', '<a class="logo" href="/" aria-label="Bédard — Performance thermique">')
 rep('<a class="m-simple" href="#">Contact', '<a class="m-simple" href="/contact-climatisation-joliette/">Contact')
 rep('<a class="u-carte reveal" href="#">', '<a class="u-carte reveal" href="/residentiel/">')
@@ -252,7 +250,46 @@ for fragment, label, url in [
 ]:
     rep(f'href="#{fragment}">{label}</a>', f'href="/{url}/">{label}</a>', 2)
 
-rep('Chauffage, climatisation et ventilation</h2></div>', 'Chauffage, climatisation et ventilation</h2></div>\n    <p class="reveal d1"><a class="lien" href="/services/installation-thermopompe-joliette/">Installation de thermopompe</a> · <a class="lien" href="/services/reparation-thermopompe-climatiseur-joliette/">Réparation et dépannage</a></p>')
+
+# ---- Accueil allégé (décembre 2026) : même visuel, moins de texte et moins de blocs
+rep('Aussi appelée climatiseur mural : elle chauffe et climatise sans conduits. Installation, remplacement et conversion de votre système actuel, été comme hiver.', 'Aussi appelée climatiseur mural : elle climatise l’été et chauffe le reste de l’année, sans conduits.')
+rep('<p>Thermopompes murales et centrales, chauffage et ventilation : le bon système, installé proprement et entretenu dans le temps.</p>', '<p>Le bon système, installé proprement et entretenu dans le temps.</p>')
+rep('<p>De la conception des conduits à l’entretien préventif de vos équipements, nos équipes accompagnent les commerces de Lanaudière.</p>', '<p>De la conception des conduits à l’entretien préventif de vos équipements.</p>')
+rep('Un seul partenaire, pour la maison comme pour le commerce', 'Pour la maison comme pour le commerce')
+rep('\n    <p class="reveal d1">Des solutions complètes, conçues, installées et entretenues par la même équipe.</p>', '')
+rep('\n    <p class="reveal d1">Des articles et des guides à jour, rédigés par notre équipe.</p>', '')
+rep('Des conseils clairs pour décider, avant même de nous appeler', 'Des conseils clairs pour décider')
+rep("<p>Pour une maison avec conduits : installation, remplacement et conversion d'un système existant, avec une soumission détaillée.</p>", '<p>Pour une maison avec conduits : installation et remplacement.</p>')
+rep('<p>Frigoristes, ferblantiers, magasiniers : des métiers qualifiés, une entreprise établie et de vrais projets. Découvrez nos postes ouverts.</p>', '<p>Des métiers qualifiés, une entreprise établie et de vrais projets.</p>')
+rep('Un suivi courtois et efficace, de la soumission à la mise en service. Un seul interlocuteur, une équipe complète derrière lui.', 'Un seul interlocuteur, et nos propres employés pour l’installation.')
+rep('Nous arrivons à la date prévue, nous travaillons proprement et nous laissons les lieux impeccables.', 'Nous arrivons à la date prévue et nous laissons les lieux impeccables.')
+rep("Un service d'entretien périodique personnalisé et une équipe d'urgence disponible 24 h sur 24.", 'Un entretien périodique personnalisé et une urgence 24 h.')
+rep('Nous desservons tout Lanaudière, de Terrebonne à Saint-Michel-des-Saints en passant par Repentigny, Joliette et Rawdon, ainsi que l’est de Montréal. En Mauricie et dans les Laurentides, nous couvrons certains secteurs voisins de Lanaudière.', 'De Terrebonne à Saint-Michel-des-Saints, en passant par Repentigny, Joliette et Rawdon. Nous desservons aussi l’est de Montréal et certains secteurs voisins en Mauricie et dans les Laurentides.')
+rep('Vérifier votre secteur avec notre équipe', 'Voir les secteurs desservis')
+rep('<summary>Combien coûte une thermopompe murale installée?</summary><p>Le prix dépend de la puissance, du nombre de zones et des travaux électriques. Pour une soumission, précisez les pièces à desservir et le chauffage actuel. <a class="lien" href="/services/installation-thermopompe-joliette/">Voir les étapes de l’installation</a>.</p>', '<summary>Combien coûte une thermopompe murale (climatiseur mural) installée?</summary><p>Comptez {{P_MUR}}, selon la capacité. {{P_COND}} <a class="lien" href="/remplacer-thermopompe-a-quel-prix/">Voir les prix par capacité</a></p>')
+# second bouton du haut de page : demander un service (le téléphone est déjà dans l'en-tête)
+_i = t.index('<a class="btn btn-l" href="tel:+14507539426">'); _j = t.index('</a>', _i) + 4
+t = t[:_i] + '<a class="btn btn-l" href="/demande-service/">Demander un service</a>' + t[_j:]
+# troisième rangée de tuiles et section « étapes » : remplacées par une ligne de liens
+_i = t.index('    <a class="tuile t-beige t-clair s4 reveal" href="/produits/geothermie/">'); _j = t.index('  </div>\n</div></section>', _i)
+t = t[:_i] + '  </div>\n  <p class="aussi reveal"><b>Aussi chez Bédard</b><a href="/produits/geothermie/">Géothermie</a><a href="/produits/planchers-radiants/">Planchers radiants</a><a href="/produits/chauffage/fournaises-electriques/">Fournaises électriques</a><a href="/services/installation-thermopompe-joliette/">Installation de thermopompe</a><a href="/financement/">Financement</a></p>' + t[_j + len('  </div>'):]
+_i = t.index('<!-- ================= ÉTAPES'); _j = t.index('<!-- ================= ZONE + FAQ', _i)
+t = t[:_i] + t[_j:]
+# marques, sous les avis
+rep('<!-- ================= GUIDES', '<!-- ================= MARQUES ================= -->\n<div class="marques"><div class="wrap"><span>Nous installons</span><b>Mitsubishi Electric</b><b>Daikin</b><b>Carrier</b><b>Stelpro</b><b>Aldes</b></div></div>\n\n<!-- ================= GUIDES')
+rep('</style>', """
+/* accueil allégé */
+.aussi{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.8rem}
+.aussi b{color:var(--marine);margin-right:.5rem}
+.aussi a{padding:.6rem 1.15rem;border-radius:999px;border:1px solid #c9d8dd;color:var(--marine);font-weight:600;font-size:.96rem;text-decoration:none;transition:background .2s,border-color .2s}
+.aussi a:hover{background:var(--ciel);border-color:var(--ciel)}
+.marques{background:#f3f8f9;border-top:1px solid #dde7ea}
+.marques .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2.4rem;padding-top:2rem;padding-bottom:2rem}
+.marques span{color:var(--doux);font-size:.95rem}
+.marques b{color:var(--marine);font-size:1.3rem;letter-spacing:-.02em}
+.u-carte{min-height:31rem}
+@media (max-width:640px){.u-carte{min-height:25rem}.tuile{min-height:13.5rem}.marques .wrap{justify-content:flex-start}.marques span{flex:1 0 100%}.marques b{font-size:1.12rem}.chiffres .n{font-size:3rem}}
+</style>""")
 
 # Réutiliser les questions visibles pour éviter deux versions des réponses.
 import json, re

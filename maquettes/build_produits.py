@@ -77,13 +77,19 @@ def modeles_html(E, colonnes=None, marque=None, titre_ext='Unité extérieure'):
         rows += f'<tr><td>{cap}</td><td>{esc(x["modele"])}</td>{cells}</tr>'
     return (f'<details class="modeles"><summary>Voir les modèles ({len(E)})</summary><table class="tab-mod"><thead><tr><th>BTU</th><th>{titre_ext}</th>{ent}</tr></thead><tbody>{rows}</tbody></table></details>')
 
+def garantie(E, marque):
+    """Pièces selon le catalogue; main-d'œuvre : 6 ans par la loi (voir prix.py), jusqu'à 12 ans chez Daikin."""
+    g = esc(common([re.sub(r'^\d+ ans MO, ', '', x['gar']) for x in E]))
+    if not re.search('Thermopompe|Climatiseur|Mural|Console|Cassette|Multizone|ZUBA', E[0]['type']): return g
+    return g + ('; main-d’œuvre, jusqu’à 12 ans selon le modèle' if marque == 'Daikin' else '; main-d’œuvre, 6 ans')
+
 def serie_card(nom, sous_titre, types, marque, froid=None, extra=None, E=None, eff_key=None, colonnes=None, modeles=True):
     E = E if E is not None else by_type(*types, marque=marque)
     assert E, (marque, types)
     froid = froid or common([x.get('froid') for x in E if x.get('froid') and x['froid'] not in ('—', 'n.d.')])
     rows = [('Capacités', btu_txt(btu(E)))]
     if any(x.get('seer') or x.get('hspf') for x in E): rows.append(('Efficacité', efficacite(E, marque, eff_key or types[0])))
-    rows.append(('Garantie', esc(common([x['gar'] for x in E]))))
+    rows.append(('Garantie', garantie(E, marque)))
     v = [x for x in E if x.get('volt')]
     if (v and len(v) == len(E)) or '115' in nom + sous_titre: rows.append(('Alimentation', f'115{NB}V'))
     elif v: rows.append(('Alimentation', f'115{NB}V offert en {btu_txt(btu(v))}'))
@@ -154,8 +160,8 @@ FINAL = f'''<div class="final"><div class="wrap">
 </main>
 '''
 # Avant publication, vérifier les caractéristiques et garanties avec les fiches des fabricants.
-NOTE_CATALOGUE = '<p class="note-valider reveal">Capacités, températures d’utilisation et garanties tirées de notre catalogue; cotes d’efficacité maximales publiées par les fabricants, selon le modèle. Les fiches techniques font foi.</p>'
-NOTE_ALDES = '<p class="note-valider reveal">Débits et efficacités de récupération tirés de notre catalogue; les fiches techniques des modèles font foi.</p>'
+NOTE_CATALOGUE = '<p class="note-valider reveal">Capacités, températures d’utilisation et garanties tirées de notre catalogue; cotes d’efficacité maximales publiées par les fabricants, selon le modèle. Les fiches techniques font foi. <em>[À valider contre les fiches avant publication]</em></p>'
+NOTE_ALDES = '<p class="note-valider reveal">Débits et efficacités de récupération tirés de notre catalogue; les fiches techniques des modèles font foi. <em>[À valider contre les fiches avant publication]</em></p>'
 def brand_block(marque, resume, cartes):
     return f'<div class="marque-bloc"><div class="marque-titre"><h3>{marque}</h3><span>{resume}</span></div><div class="series">{"".join(cartes)}</div></div>'
 def jsonld(url, nom, desc, fil_nom, qa, series_noms):
@@ -246,15 +252,15 @@ for t, noms in bandes.items():
 corps_series = ''.join(brand_block(m, resume, [c for (c, _, _) in mur[m]]) for m, resume in [
     ('Mitsubishi', 'Cinq séries, de -25 °C à -37 °C'), ('Carrier', 'Deux séries'), ('Daikin', 'Cinq séries')])
 conditions = [
-    ('Quelle garantie couvre la main-d’œuvre?', 'La garantie sur la main-d’œuvre peut atteindre 12 ans selon le fabricant et les conditions applicables. Sa durée peut différer de celle de la garantie sur les pièces. Demandez les deux durées pour le modèle retenu.'),
+    ('Quelle garantie couvre la main-d’œuvre?', '{{G_MO}} Votre soumission précise les durées, pièces et main-d’œuvre, pour le modèle choisi.'),
     ('Puis-je financer mon installation?', 'Oui. Bédard offre du financement avec Financeit, sous réserve d’approbation. Demandez les options disponibles avec votre soumission.'),
 ]
 qa_mur = [
-    ('Quelle est la différence entre une thermopompe murale et un climatiseur mural?', 'Les deux rafraîchissent la pièce en été. La thermopompe peut aussi la chauffer. Un climatiseur mural conçu uniquement pour le refroidissement ne le permet pas.'),
+    ('Quelle est la différence entre une thermopompe murale et un climatiseur mural?', 'On dit souvent « climatiseur mural » par habitude, mais pratiquement tous les appareils muraux que nous installons sont des thermopompes. Les deux rafraîchissent la pièce en été. La thermopompe peut aussi la chauffer. Un climatiseur mural conçu uniquement pour le refroidissement ne le permet pas. <a class="lien" href="/produits/climatisation-lanaudiere/climatiseur-mural/">Voir les climatiseurs muraux, refroidissement seulement</a>'),
     ('Une thermopompe murale peut-elle chauffer par grand froid?', f'Oui, selon le modèle. Chaque série annonce une température minimale d’utilisation en chauffage, de -15 °C à -37 °C dans notre gamme. Le rendement baisse avec le froid, comme pour toute thermopompe; nous évaluons chez vous si un chauffage d’appoint est utile.'),
     ('Mitsubishi, Carrier ou Daikin : quelle marque choisir?', 'Les trois marques sont offertes et le bon choix dépend du froid à affronter, de la superficie à desservir, du budget et de la garantie. Nous recommandons un modèle après avoir évalué votre maison, pas avant.'),
     ('Quelle capacité choisir pour une thermopompe murale?', 'Deux pièces de même superficie peuvent avoir des besoins différents. Une grande fenêtre orientée au sud, un plafond haut ou une porte souvent fermée changent le choix de la puissance et de l’emplacement.'),
-    ('Combien coûte une thermopompe murale installée?', 'Le prix dépend de la série, du nombre d’unités intérieures et de la distance entre les appareils. Une photo du mur envisagé et du panneau électrique aide notre équipe à préparer la soumission.'),
+    ('Combien coûte une thermopompe murale installée?', 'Pour une unité simple zone installée, comptez {{P_MUR}}, selon la capacité ({{P_MUR_LISTE}}). {{P_COND}} Une photo du mur envisagé et du panneau électrique aide notre équipe à préparer la soumission.'),
     *conditions,
 ]
 corps_cap = '''<div class="deux-col">
@@ -262,7 +268,7 @@ corps_cap = '''<div class="deux-col">
   <article class="bande reveal d1"><h3>Simple zone ou multizone?</h3><p>Une unité simple zone dessert une zone ouverte. Un système multizone relie plusieurs unités intérieures à une seule unité extérieure.</p><p><a class="lien" href="/produits/chauffage/thermopompes-multizones/" style="color:var(--bleu);font-weight:700">Voir les thermopompes multizones</a></p></article>
 </div>'''
 body = (hero('Thermopompes murales', 'Mitsubishi · Carrier · Daikin', 'Thermopompes murales à <em>Joliette</em>',
-             '<b>Chauffez et climatisez une aire ouverte sans conduits.</b> Nos employés installent les thermopompes murales Mitsubishi, Carrier et Daikin à Joliette et dans Lanaudière.',
+             '<b>Aussi appelées climatiseurs muraux, elles chauffent et climatisent sans conduits.</b> Nos employés installent les thermopompes murales Mitsubishi, Carrier et Daikin à Joliette et dans Lanaudière.',
              [('Séries offertes', str(n_series)), ('Marques', '3'), ('Capacités', f'{caps[0]:,}'.replace(',', NB) + f'{NB}à{NB}' + f'{caps[-1]:,}'.replace(',', NB) + f'{NB}BTU'), ('Froid supporté', f'jusqu’à -{froids[0]}{NB}°C')],
              'Gamme simple zone de notre catalogue, relevé de novembre 2026.', 'Notre gamme en bref')
         + section('Choisir selon le froid', 'Quelle température d’utilisation vous faut-il?', 'Température minimale d’utilisation en chauffage annoncée par le fabricant.', f'<div class="bandes-froid">{band_html}</div>')
@@ -271,7 +277,7 @@ body = (hero('Thermopompes murales', 'Mitsubishi · Carrier · Daikin', 'Thermop
         + faq('Thermopompes murales : vos questions', qa_mur)
         + lies([('Installation de thermopompe', 'Déroulement, évaluation et soumission détaillée.'), ('Climatiseur mural ou thermopompe', 'Le guide pour comprendre la différence.'), ('Prix d’une thermopompe murale', 'Ce qui fait varier le prix installé.')])
         + FINAL)
-build('produits-thermopompes-murales.html', 'Thermopompes murales à Joliette : nos séries | Bédard', 'Comparez les thermopompes murales Mitsubishi, Carrier et Daikin pour votre maison à Joliette ou dans Lanaudière. Installation par les employés de Bédard.', 'https://cbedard.com/produits/chauffage/thermopompes-murales/', body,
+build('produits-thermopompes-murales.html', 'Thermopompes murales à Joliette : nos séries | Bédard', 'Thermopompes murales (climatiseurs muraux) Mitsubishi, Carrier et Daikin à Joliette et dans Lanaudière. Prix, séries et installation par nos employés.', 'https://cbedard.com/produits/chauffage/thermopompes-murales/', body,
       jsonld('https://cbedard.com/produits/chauffage/thermopompes-murales/', 'Thermopompes murales', 'Séries de thermopompes murales offertes par Bédard', 'Thermopompes murales', qa_mur,
              [f'{m} {re.search(r"<h4>(.*?)<span", c).group(1)}' for m, lst in mur.items() for (c, _, _) in lst]))
 
@@ -319,7 +325,7 @@ qa_mz = [
     ('Qu’est-ce qu’un système multizone?', f'Une seule unité extérieure relie plusieurs unités intérieures ({zm[0]} à {zm[-1]} selon la série). Chaque pièce ou zone se règle séparément.'),
     ('Multizone ou plusieurs unités simple zone?', 'Les deux approches se valent selon la maison. Le multizone limite le nombre d’unités extérieures sur la façade; plusieurs unités simple zone donnent plus d’indépendance entre les zones. Nous comparons les deux pour votre plan.'),
     ('Peut-on combiner une murale, une console et une cassette?', 'Souvent oui, selon la série et la capacité de l’unité extérieure. Nous validons la compatibilité avant de vous remettre la soumission.'),
-    ('Combien coûte un système multizone?', 'Le prix augmente avec le nombre de zones et le type d’unités. Nous ne publions pas de prix sans avoir évalué votre maison : la soumission est gratuite et détaillée.'),
+    ('Combien coûte un système multizone?', 'Pour deux têtes, comptez {{P_MULTI_2}}. {{P_COND}} Le prix augmente avec le nombre de zones et le type d’unités.'),
 ]
 body = (hero('Thermopompes multizones', 'Mitsubishi · Carrier · Daikin', 'Thermopompes <em>multizones</em> et unités intérieures au choix',
              '<b>Une seule unité extérieure, plusieurs zones à régler séparément.</b> Murales, consoles, cassettes ou gainables : on choisit le bon type d’unité pour chaque pièce.',
@@ -385,7 +391,7 @@ acc = f'''<div class="acc-grille">
   <article class="acc reveal d3"><h4>Thermostats</h4><p>Pour régler et programmer le système.</p><ul><li>Carrier Côr (Wi-Fi)</li><li>Daikin One+ et One Touch</li><li>Sinopé TH6500WF</li><li>Mitsubishi PAR-42MAA (filaire)</li></ul></article>
 </div>'''
 qa_ce = [
-    ('Combien coûte le remplacement d’une thermopompe centrale?', 'Le coût dépend notamment de la compatibilité du serpentin et de la fournaise, des conduits et du raccordement électrique. Pour comparer les soumissions, vérifiez quels éléments seront conservés et lesquels seront remplacés.'),
+    ('Combien coûte le remplacement d’une thermopompe centrale?', 'Comptez {{P_CEN_2}} pour 2 tonnes et {{P_CEN_3}} pour 3 tonnes. {{P_COND}} Le coût dépend notamment de la compatibilité du serpentin et de la fournaise, des conduits et du raccordement électrique. Pour comparer les soumissions, vérifiez quels éléments seront conservés et lesquels seront remplacés.'),
     *conditions,
     ('Thermopompe centrale ou thermopompe murale?', 'La centrale utilise les conduits de la maison pour desservir tous les espaces; la murale chauffe et climatise une zone sans conduits. Le bon choix dépend de la maison : nous évaluons chez vous.'),
     ('Faut-il changer mes conduits?', 'Pas nécessairement. Nous vérifions l’état et la capacité des conduits existants avant de recommander un système.'),

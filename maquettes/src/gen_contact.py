@@ -92,7 +92,7 @@ contact=f'''<main>
 </div></section>
 
 <!-- ================= TEXTE LOCAL ================= -->
-<section class="fond-beige"><div class="wrap seo-bloc">
+<section id="secteurs" class="fond-beige"><div class="wrap seo-bloc">
   <div>
     <span class="eyebrow">Notre secteur</span>
     <h2 class="reveal">Chauffage et climatisation à Joliette et dans Lanaudière</h2>

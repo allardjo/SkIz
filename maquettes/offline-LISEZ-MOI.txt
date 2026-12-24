@@ -4,10 +4,10 @@ Extrayez le fichier ZIP et ouvrez index.html dans votre navigateur.
 Conservez les pages et le dossier img ensemble. Le bouton Plan du site donne accès à toutes les pages, y compris aux ébauches.
 
 Essayez ces parcours
-• Résidentiel → Murales ou Multizones
+• Résidentiel → Thermopompe murale ou Climatiseur mural
 • Commercial → Entretien préventif
 • Entretien et réparation → Demander un service
-• Conseils → Financement Financeit
+• Conseils → Prix pour remplacer une thermopompe
 • Bédard → Notre histoire et notre équipe
 
 Sur un téléphone, ouvrez Menu et touchez une catégorie pour la déplier.
