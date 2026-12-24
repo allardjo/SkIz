@@ -1,0 +1,73 @@
+/* DIRECTION B — « Le foyer » : aplats de couleur, formes tirées du symbole Bédard, tons chauds */
+:root{--fond:#f4f2e9;--brun:#3a1f16;--pet:clamp(5rem,11vw,11rem);--font-titre:"Bricolage Grotesque","Mona Sans",system-ui,sans-serif}
+body{background:var(--fond)}
+h1,h2,h3,h4,.chiffre .n,.note-globale .grand,.atout .num,.etape .n,.flottant .gros{font-stretch:100%!important;font-weight:750!important;letter-spacing:-.035em!important}
+h2{font-size:clamp(2.2rem,4.2vw,3.7rem);line-height:1.02}
+header.site,header.site.solid{background:rgba(111,59,44,calc(.98*var(--p,0)))!important;box-shadow:none!important}
+.tel .ico,header.site.solid .tel .ico{color:var(--ciel)}
+header.site .actions .btn-r{background:var(--beige);color:var(--rouille-f);box-shadow:none}
+.btn{box-shadow:none!important}
+.hero{background:var(--rouille);padding-bottom:clamp(8rem,15vh,11rem)}
+.hero::before{opacity:.1;left:auto;right:-12rem;bottom:-22rem;width:60rem;height:72rem}
+.hero::after{display:none}
+.hero h1{font-size:clamp(2.8rem,5.3vw,5.2rem);line-height:.98}
+.hero h1 em{background:none;color:var(--ciel);-webkit-text-fill-color:currentColor}
+.hero p.lead{color:#f3e3da}.hero .signes{color:#f0dcd2}.hero .signes .ico{color:var(--ciel)}
+.pastille{background:rgba(58,31,22,.35);border:0;color:#fff}.pastille b{background:var(--ciel)}
+.photo-hero{border-radius:var(--pet) 1.6rem var(--pet) 1.6rem;box-shadow:none}
+.photo-hero::after,.guide .img::after{display:none}
+.photo-hero img{object-position:42% 50%}
+.chip{box-shadow:none;background:var(--fond);color:var(--brun)}
+.chip-b{right:-1rem;top:2rem;background:var(--ciel);color:var(--marine)}.chip-b small{color:#2d5566}
+.devis{box-shadow:none;border-radius:4.5rem 1.4rem 4.5rem 1.4rem;padding:2.2rem 3rem}
+.champ input,.champ select{border-radius:62rem;border-color:#ddd9ca;background-color:var(--fond);padding-left:1.4rem}
+.chiffres .boite{background:none;border:0;padding:0;gap:1.2rem}
+.chiffre{border-radius:4rem 1.2rem 4rem 1.2rem;padding:2.4rem 2.2rem;background:var(--ciel)}
+.chiffre::before{display:none}
+.chiffre:nth-child(2){background:var(--marine);border-radius:1.2rem 4rem 1.2rem 4rem}.chiffre:nth-child(2) *{color:#fff!important}
+.chiffre:nth-child(3){background:var(--rouille)}.chiffre:nth-child(3) *{color:#fff!important}
+.chiffre:nth-child(4){background:var(--beige);border-radius:1.2rem 4rem 1.2rem 4rem}
+.chiffre .n sup{color:var(--bleu)}.chiffre p{color:#2d5566}
+.u-carte{min-height:40rem;padding:3rem;border-radius:var(--pet) 1.6rem var(--pet) 1.6rem}
+.u-carte+.u-carte{border-radius:1.6rem var(--pet) 1.6rem var(--pet)}
+.u-carte::before{background:linear-gradient(180deg,rgba(58,31,22,0) 25%,rgba(111,59,44,.92) 62%,#6f3b2c 100%)}
+.u-carte+.u-carte::before{background:linear-gradient(180deg,rgba(0,54,80,0) 25%,rgba(0,54,80,.92) 62%,#003650 100%)}
+.u-carte .etiq{margin-left:auto;background:var(--fond);color:var(--brun);border:0}
+.u-carte+.u-carte .etiq{margin-left:0}
+.u-carte p{color:#fbeee7}
+.tuile{border-radius:1.6rem}
+.tuile:hover{box-shadow:none}
+.bento .l2{border-radius:var(--pet) 1.6rem var(--pet) 1.6rem;padding:3rem}
+.bento .t-ill{background:var(--ciel);color:var(--marine)}.bento .t-ill h3{color:var(--marine)}.bento .t-ill p{color:#1f4a5c}.bento .t-ill .badge24{background:var(--marine)!important;color:#fff}.bento .t-ill .fl-c{background:var(--marine);color:#fff}
+.bento .t-ill::after{opacity:.35}
+.t-photo::before{background:linear-gradient(180deg,rgba(58,31,22,.35) 0%,rgba(58,31,22,.93) 100%)}.t-photo p{color:#f3e3da}
+.t-ciel{background:#fff}.t-beige{background:var(--beige)}
+.bento .tuile:last-child{border-radius:1.6rem 1.6rem 6rem 1.6rem}
+.sombre{background:var(--beige);color:var(--texte)}
+.sombre::before{opacity:0}
+.sombre h2,.atout h3{color:var(--brun)}.atout p,.sombre p{color:#5d5148}
+.sombre .eyebrow{color:var(--rouille)}
+.atout{border-color:#cfcbb9}.atout .num{color:var(--rouille)}
+.pourquoi .visuel .cadre{border-radius:1.6rem var(--pet) 1.6rem var(--pet)}
+.pourquoi .visuel .flottant{box-shadow:none;background:var(--rouille);color:#fff;border-radius:1.4rem 3.4rem 1.4rem 1.4rem}.flottant .pt,.flottant .pt b{color:#fff}
+#avis{background:var(--fond)!important}
+.carte-avis{border:0;border-radius:1.6rem}.carte-avis:hover{box-shadow:none}
+.carte-avis.large{background:var(--rouille);border-radius:5rem 1.6rem 5rem 1.6rem;padding:3rem 3.4rem}
+.carte-avis.large blockquote{font-family:var(--font-titre);font-size:1.75rem;line-height:1.22;font-weight:600}.carte-avis.large cite,.carte-avis.large cite span{color:#f3e3da}.carte-avis.large .etoiles{color:#f6cf7a}.carte-avis.large cite span.av{color:var(--marine);background:var(--ciel)}
+.note-globale .grand{color:var(--rouille)}
+.guide{border:0;border-radius:1.6rem}.guide:nth-child(1){border-radius:5rem 1.6rem 1.6rem 1.6rem}.guide:nth-child(3){border-radius:1.6rem 5rem 1.6rem 1.6rem}.guide:nth-child(1) .tag{left:auto;right:1.1rem}.guide:hover{box-shadow:none}
+.carrieres{border-radius:1.6rem var(--pet) 1.6rem var(--pet)}
+.carrieres::before{background:linear-gradient(100deg,#003650 0%,rgba(0,54,80,.94) 50%,rgba(0,54,80,.45) 100%)}
+.etape::before{display:none}.etape{padding:0}
+.etape .n{width:5.2rem;height:5.2rem;border-radius:2.6rem .7rem 2.6rem .7rem;display:grid;place-items:center;font-size:1.9rem;background:var(--ciel);color:var(--marine);margin-bottom:1.3rem}
+.etape:nth-child(2) .n{background:var(--rouille);color:#fff}.etape:nth-child(3) .n{background:var(--marine);color:#fff}.etape:nth-child(4) .n{background:var(--beige)}
+.carte-adresse{box-shadow:none;border-radius:3.4rem 1.4rem 3.4rem 1.4rem;padding:2.6rem}
+.final{background:var(--rouille);padding:8rem 0 9rem}.final::before{display:none}.final::after{opacity:.12;top:-8rem;width:46rem;height:56rem}.final p{color:#f3e3da}.final .grosphone{text-shadow:none}
+footer.pied{background:var(--brun);color:#d3bfb5}footer.pied .legal{border-color:#573327;color:#b59c91}
+@media (max-width:1100px){header.site.open{background:var(--fond)!important}.devis{border-radius:2.4rem 1.2rem}.chip-b{right:0}.chiffre{border-radius:2.4rem 1rem!important;padding:1.6rem}}
+@media (max-width:760px){.carte-avis.large{padding:2.2rem 1.8rem;border-radius:3rem 1.4rem}.carte-avis.large blockquote{font-size:1.35rem}.u-carte{padding:2rem;min-height:34rem}.bento .l2{padding:2rem}.chip-a{left:0}}
+.champ select{padding-right:2.4rem;padding-left:1.1rem;font-size:.95rem}
+.sombre .eyebrow{color:var(--rouille)!important}.carrieres .eyebrow{color:var(--ciel)!important}
+.u-carte::before{background:linear-gradient(180deg,rgba(58,31,22,.12) 0%,rgba(111,59,44,.8) 40%,#6f3b2c 78%)}
+.u-carte+.u-carte::before{background:linear-gradient(180deg,rgba(0,54,80,.12) 0%,rgba(0,54,80,.8) 40%,#003650 78%)}
+@media (max-width:760px){.u-carte{min-height:42rem}}
