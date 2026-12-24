@@ -176,6 +176,16 @@ def norm(t):
     t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
     return re.sub(r'\s+', ' ', t.replace('’', "'")).strip().lower()
 CONTACT = 'contact-climatisation-joliette.html'
+SERVICE_URLS = {
+    "/": "index.html",
+    "/services/": "services.html",
+    "/produits/chauffage/thermopompes-murales/": "thermopompes-murales.html",
+    "/produits/chauffage/thermopompes-centrales/": "thermopompes-centrales.html",
+    "/remplacer-thermopompe-a-quel-prix/": "guide-remplacer-thermopompe.html",
+    "/services/reparation-thermopompe-climatiseur-joliette/": "reparation-thermopompe-climatiseur-joliette.html",
+    "/services/entretien-nettoyage-thermopompe-climatiseur-joliette/": "entretien-nettoyage-thermopompe-climatiseur-joliette.html"
+}
+
 RULES = [
  (r'^$', 'index.html'), (r'^accueil', 'index.html'),
  (r'voir tout le residentiel', 'residentiel.html'), (r'voir tout le commercial', 'commercial.html'), (r'voir tous les services', 'services.html'),
@@ -233,6 +243,8 @@ def rewrite(name, html):
         attrs1, href, attrs2, inner = m.group(1), m.group(2), m.group(3), m.group(4)
         if href.startswith(('tel:', 'mailto:', 'http')) or 'data-envoyer' in attrs1 + attrs2 or 'data-poste' in attrs1 + attrs2 and href == '#postuler':
             return m.group(0)
+        if href in SERVICE_URLS:
+            return f'<a{attrs1}href="{SERVICE_URLS[href]}"{attrs2}>{inner}</a>'
         text = norm(inner)
         if href.startswith('#') and len(href) > 1 and href[1:] in ids:
             return m.group(0)

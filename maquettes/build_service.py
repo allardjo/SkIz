@@ -1,9 +1,9 @@
 """Assemble la page de service modèle à partir du gabarit v2 (CSS, en-tête, pied) et des fichiers de maquettes/src/."""
-import base64, re, sys
-sys.path.insert(0, '/home/user/SkIz/maquettes')
+import base64, json, re
+from pathlib import Path
 from typo import typo, add_css
-ROOT = '/home/user/SkIz/maquettes/'
-B = '/home/user/SkIz/assets/brand/svg/'
+ROOT = str(Path(__file__).resolve().parent) + '/'
+B = ROOT + '../assets/brand/svg/'
 def svg(n): return 'data:image/svg+xml;base64,' + base64.b64encode(open(B + n, 'rb').read()).decode()
 def jpg(n): return 'data:image/webp;base64,' + base64.b64encode(open(ROOT + 'img/' + n + '.webp', 'rb').read()).decode()
 
@@ -17,18 +17,23 @@ body = open(ROOT + 'src/service-installation-thermopompe.body.html', encoding='u
 
 css = re.sub(r'url\(\{\{IMG_[A-Z]+\}\}\)', 'none', css)  # images de l'accueil, inutiles ici
 title = 'Installation de thermopompe à Joliette | Bédard'
-desc = "Installation de thermopompe murale ou centrale à Joliette et dans Lanaudière : évaluation, soumission détaillée et installation propre. Urgence 24 h."
+desc = "À Joliette et partout dans Lanaudière, nos employés installent votre thermopompe murale ou centrale. Financement avec Financeit. Demandez une soumission."
 assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
 
 ld = '''{"@context":"https://schema.org","@graph":[
 {"@type":"Service","@id":"https://cbedard.com/services/installation-thermopompe-joliette/#service","name":"Installation de thermopompe à Joliette","serviceType":"Installation de thermopompe murale et centrale","provider":{"@type":["HVACBusiness","LocalBusiness"],"@id":"https://cbedard.com/#entreprise","name":"Bédard — Performance thermique","legalName":"Entreprise De Réfrigération & Climatisation Claude Bédard (1995) Inc.","telephone":"+1-450-753-9426","address":{"@type":"PostalAddress","streetAddress":"304, boulevard de l'Industrie","addressLocality":"Joliette","addressRegion":"QC","postalCode":"J6E 8V2","addressCountry":"CA"}},"areaServed":["Joliette","Lanaudière"],"url":"https://cbedard.com/services/installation-thermopompe-joliette/"},
-{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://cbedard.com/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://cbedard.com/services/"},{"@type":"ListItem","position":3,"name":"Installation de thermopompe"}]},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Quelle est la différence entre une thermopompe murale et centrale?","acceptedAnswer":{"@type":"Answer","text":"La thermopompe murale chauffe et climatise une zone sans conduits. La thermopompe centrale se raccorde aux conduits de la maison pour desservir tout le bâtiment."}},
-{"@type":"Question","name":"Une thermopompe peut-elle remplacer ma fournaise?","acceptedAnswer":{"@type":"Answer","text":"Selon l'appareil et la maison, une thermopompe peut assurer une grande partie du chauffage. Au Québec, on la jumelle souvent à un chauffage d'appoint pour les grands froids (système bi-énergie). Nous évaluons votre situation avant de recommander."}},
-{"@type":"Question","name":"Combien de temps prend l'installation?","acceptedAnswer":{"@type":"Answer","text":"Cela dépend du type d'appareil et de votre maison. Nous précisons l'échéancier dans la soumission, et nous respectons les dates convenues."}},
-{"@type":"Question","name":"Faites-vous l'entretien après l'installation?","acceptedAnswer":{"@type":"Answer","text":"Oui, nous offrons un service d'entretien périodique personnalisé."}}]}
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://cbedard.com/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://cbedard.com/services/"},{"@type":"ListItem","position":3,"name":"Installation de thermopompe"}]}
 ]}'''
+# La FAQ visible et les données structurées partagent le même contenu.
+schema = json.loads(ld)
+questions = re.findall(r'<summary>([^<]+)</summary><p>([^<]+)</p>', body)
+if not questions or len(questions) != body.count('<summary>'):
+    raise ValueError("Vérifier le balisage des questions de la page Installation")
+schema['@graph'].append({'@type': 'FAQPage', 'mainEntity': [
+    {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}
+    for q, a in questions
+]})
+ld = json.dumps(schema, ensure_ascii=False)
 
 head = f'''<!doctype html>
 <html lang="fr-CA">
