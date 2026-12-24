@@ -1,5 +1,7 @@
 # Plan de migration et de lancement
 
+> **Mise à jour du 2026-12-24** : les consignes SEO de `15-consignes-seo.md` ont priorité sur cette page. Tableau complet et à jour des URL : `data/table-urls.csv`. L'intégration WordPress prévue du 16 nov. au 4 déc. et le gel du 18 déc. sont passés sans site de préproduction dans ce dépôt : la date du 12 janvier est à revoir.
+
 Mis à jour le 2026-10-27. Complète `03-migration-seo.md` (principes) avec les chiffres réels, la carte des URL du nouveau site, le protocole de test, la surveillance et le retour arrière.
 
 ## 1. Ce qu'on protège
@@ -24,6 +26,7 @@ Données Search Console (16 mois, 392 000 impressions, 1 945 clics) :
 - `/residentiel/chauffage-auxiliaire-joliette/`
 - `/produits/chauffage/thermopompes-multizones/` (nouvelle page produit)
 - `/commercial/`, `/commercial/ventilation-commerciale-joliette/`, `/commercial/refrigeration-commerciale/`, `/commercial/ferblanterie/`
+- `/entreprise/`, `/financement/`, `/demande-service/`, `/entretien-preventif-commercial/`, `/thermopompe-murale-ou-centrale/`, `/residentiel/`, `/politique-de-confidentialite/`
 
 À faire pour chacune : title et description uniques, balisage, présence dans le sitemap, au moins 3 liens internes entrants (accueil, menu, pages liées).
 

@@ -7,8 +7,9 @@
 Définir BEDARD_SYSTEM_FONT=1 pour garder la police Web sans la télécharger.
 Usage : python3 -I build_offline.py [dossier_de_sortie]
 """
-import base64, hashlib, os, re, shutil, sys, unicodedata, urllib.request, zipfile
+import base64, hashlib, json, os, re, shutil, sys, unicodedata, urllib.request, zipfile
 from pathlib import Path
+from PIL import Image
 SITE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SITE / 'maquettes'))
 import navigation, parcours
@@ -307,6 +308,13 @@ for n in list(PAGES): PAGES[n] = rewrite(n, PAGES[n].replace(LEGAL_OLD, LEGAL_NE
 
 navigation.apply(PAGES, svg('logo-enonce-horizontal-beige.svg'), svg('logo-enonce-horizontal-marine.svg'), jpg)
 
+# ---------- fiche d'entreprise (HVACBusiness) sur chaque page indexable ----------
+LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+FICHE = next(x for x in json.loads(LD.search(PAGES['index.html']).group(1))['@graph'] if 'HVACBusiness' in x['@type'])
+FICHE = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', **FICHE}, ensure_ascii=False) + '</script>'
+for n, h in PAGES.items():
+    if 'rel="canonical"' in h and 'HVACBusiness' not in h: PAGES[n] = h.replace('</head>', FICHE + '\n</head>', 1)
+
 # ---------- bouton « plan du site » (test seulement) ----------
 PLAN_BTN = '''<style>.offline-plan{position:fixed;left:14px;bottom:14px;z-index:99999;background:#000014;color:#fff;font:600 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.85;box-shadow:0 4px 16px rgba(0,0,0,.3)}.offline-plan:hover{opacity:1}@media(max-width:720px){.offline-plan{bottom:70px}}</style><a class="offline-plan" href="plan-du-site.html">☰ Plan du site (test)</a>'''
 for n in PAGES:
@@ -323,6 +331,14 @@ def save_asset(kind, data):
     fn = f'img/{kind}-{h}.{"webp" if kind=="photo" else "svg"}'
     if not os.path.exists(OUT + '/' + fn): open(OUT + '/' + fn, 'wb').write(data)
     return fn
+def mobile(src):
+    pt = src.replace('.webp', '-m.webp')
+    if not os.path.exists(OUT + '/' + pt):
+        im = Image.open(OUT + '/' + src).convert('RGB'); 
+        for cote, q in ((1000, 60), (900, 50), (800, 45)):   # vise moins de 90 Ko
+            im.thumbnail((cote, cote)); im.save(OUT + '/' + pt, 'WEBP', quality=q, method=6)
+            if os.path.getsize(OUT + '/' + pt) < 90_000: break
+    return pt
 def externalize(html):
     html = re.sub(r'data:image/webp;base64,([A-Za-z0-9+/=]+)', lambda m: save_asset('photo', base64.b64decode(m.group(1))), html)
     html = re.sub(r'data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)', lambda m: save_asset('logo', base64.b64decode(m.group(1))), html)
@@ -334,7 +350,11 @@ def externalize(html):
             cm = re.fullmatch(r'\s*\.(hero[a-z-]*) \.bg\s*', sel.strip().split('\n')[-1])
             if cm and cm.group(1) in cls: var = re.search(r'var\(--img-([a-z]+)\)', body).group(1)
         u = re.search(r'--img-' + var + r':url\((img/[^)]+)\)', html) if var else None
-        if u: html = html.replace('<style>', f'<link rel="preload" as="image" href="{u.group(1)}" fetchpriority="high">\n<style>', 1)
+        if u:
+            pt = mobile(u.group(1))   # photo allégée pour téléphone : le plus gros élément de la page s'affiche plus tôt
+            html = html.replace('<style>', f'<link rel="preload" as="image" href="{pt}" media="(max-width:640px)" fetchpriority="high">\n'
+                                f'<link rel="preload" as="image" href="{u.group(1)}" media="(min-width:641px)" fetchpriority="high">\n<style>', 1)
+            html = html.replace('</head>', f'<style>@media(max-width:640px){{:root{{--img-{var}:url({pt})}}}}</style>\n</head>', 1)
     return html
 # police Mona Sans (OFL), téléchargée une seule fois
 local_font = not os.environ.get('BEDARD_SYSTEM_FONT')

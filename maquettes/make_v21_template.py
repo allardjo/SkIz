@@ -6,6 +6,12 @@ def rep(a, b, count=1):
     assert a in t, a[:70]
     t = t.replace(a, b, count)
 
+# --- polices de secours de même largeur que Mona Sans : le texte ne bouge plus quand la vraie police arrive
+rep('"Ballinger","Mona Sans",system-ui,sans-serif;', '"Ballinger","Mona Sans","Repli titre",system-ui,sans-serif;')
+rep('--font:"Mona Sans",system-ui', '--font:"Mona Sans","Repli texte",system-ui')
+LOC = "src:local('Arial'),local('Helvetica'),local('Roboto'),local('Liberation Sans')"
+rep('\n<style>', "\n<style>\n@font-face{font-family:'Repli titre';" + LOC.replace("')", " Bold')") + ";font-weight:400 900;size-adjust:86%}\n@font-face{font-family:'Repli texte';" + LOC + ";font-weight:200 500;size-adjust:107%}\n@font-face{font-family:'Repli texte';" + LOC.replace("')", " Bold')") + ";font-weight:501 900;size-adjust:101%}")
+
 # --- vocabulaire
 rep('<a href="#guides">Guides</a>', '<a href="#guides">Blogue</a>')
 rep('<span class="eyebrow">Guides de prix</span><h2 class="reveal">Combien ça coûte? Les réponses, avant même de nous appeler</h2>',

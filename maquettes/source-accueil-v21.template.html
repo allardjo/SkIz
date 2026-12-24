@@ -14,12 +14,15 @@
      @font-face{font-family:"ballinger";src:url("fonts/Ballinger-Black.woff2") format("woff2");font-weight:800 900;font-display:swap} -->
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,200..900&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Repli titre';src:local('Arial Bold'),local('Helvetica Bold'),local('Roboto Bold'),local('Liberation Sans Bold');font-weight:400 900;size-adjust:86%}
+@font-face{font-family:'Repli texte';src:local('Arial'),local('Helvetica'),local('Roboto'),local('Liberation Sans');font-weight:200 500;size-adjust:107%}
+@font-face{font-family:'Repli texte';src:local('Arial Bold'),local('Helvetica Bold'),local('Roboto Bold'),local('Liberation Sans Bold');font-weight:501 900;size-adjust:101%}
 :root{
   --ciel:#bbe4eb; --cyan:#28b0d8; --bleu:#006492; --marine:#003650; --nuit:#000014;
   --beige:#e5e4d9; --rouille:#8a4d3a; --rouille-f:#6f3b2c; --blanc:#fff;
   --texte:#0a2331; --doux:#51656f;
-  --font-titre:"ballinger","ballinger-condensed","Ballinger","Mona Sans",system-ui,sans-serif;
-  --font:"Mona Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-titre:"ballinger","ballinger-condensed","Ballinger","Mona Sans","Repli titre",system-ui,sans-serif;
+  --font:"Mona Sans","Repli texte",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --max:120rem; --gut:clamp(1.5rem,4vw,5.5rem); --r:1.375rem;
   --degrade:linear-gradient(180deg,#000014 0%,#003650 30%,#006492 52%,#28b0d8 74%,#bbe4eb 90%,#e5e4d9 100%);
 }

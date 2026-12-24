@@ -48,7 +48,7 @@ def header(beige, marine, jpg):
     for title, groups, (heading, desc, key, photo) in MENUS:
         cols = ''.join(f'<div><strong>{label}</strong>' + ''.join(f'<a href="{url(k)}">{text}</a>' for text, k in links) + '</div>' for label, links in groups)
         items += (f'<details name="categories"><summary>{title}</summary>\n<div class="bn-panel">{cols}'
-                  f'<a class="bn-card" href="{url(key)}"><img alt="" src="{jpg(photo)}"><b>{heading}</b><span>{desc}</span></a></div></details>\n')
+                  f'<a class="bn-card" href="{url(key)}"><img alt="" loading="lazy" src="{jpg(photo)}"><b>{heading}</b><span>{desc}</span></a></div></details>\n')
     return (ROOT / 'navigation.entete.html').read_text(encoding='utf-8').replace('@@ITEMS@@', items).replace('@@BEIGE@@', beige).replace('@@MARINE@@', marine).strip()
 
 def apply(pages, beige, marine, jpg):

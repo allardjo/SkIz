@@ -46,6 +46,8 @@ GARANTIE_Q = ('Quelle garantie couvre la main-d’œuvre?', '{{G_MO}} Votre soum
 FINANCEMENT_Q = ('Puis-je financer mon installation?', 'Oui. Nous offrons du financement avec Financeit, sous réserve d’approbation. Mentionnez-le au moment de la soumission.')
 
 # clé : titre SEO, description, h1, chapeau, pastille, sections [(ancre, titre court, titre, html)], FAQ
+# guides balisés Article : (date de publication d'origine, dernière mise à jour)
+ARTICLES = {'guide-remplacer-thermopompe': ('2022-11-15', '2026-12-24'), 'choisir': (None, '2026-12-24')}
 PAGES = {
  'guide-remplacer-thermopompe': (
   'Remplacer une thermopompe : à quel prix? Murale et centrale',
@@ -218,6 +220,10 @@ def generer(shell, hero, final):
         html = shell('@@TITRE@@', desc, body.replace('@@PRIX@@', prix.grille()))
         canon = 'https://cbedard.com' + URLS[cle]
         graphe = [{'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': 'https://cbedard.com/'}, {'@type': 'ListItem', 'position': 2, 'name': h1}]}]
+        if cle in ARTICLES:
+            pub, maj = ARTICLES[cle]
+            graphe.append({'@type': 'Article', '@id': canon + '#article', 'headline': h1, 'description': desc, **({'datePublished': pub} if pub else {}), 'dateModified': maj, 'inLanguage': 'fr-CA',
+                           'author': {'@id': 'https://cbedard.com/#entreprise'}, 'publisher': {'@id': 'https://cbedard.com/#entreprise'}, 'mainEntityOfPage': canon})
         if faq: graphe.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', prix.remplir(r))}} for q, r in faq]})
         ld = json.dumps({'@context': 'https://schema.org', '@graph': graphe}, ensure_ascii=False)
         for a, b in [('<title>@@TITRE@@ | Bédard</title>', f'<title>{titre + " | Bédard" if len(titre) <= 51 and "Bédard" not in titre else titre}</title>'),

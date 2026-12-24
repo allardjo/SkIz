@@ -19,7 +19,7 @@ Décision de Bédard : le meilleur des deux, **avec le visuel d'origine** (photo
 - Garantie légale de bon fonctionnement : 6 ans, pièces et main-d'œuvre, depuis le 5 octobre 2026, pour les thermopompes et climatiseurs neufs vendus à un consommateur (LPC, art. 38.1 à 38.8; Règlement d'application, art. 79.21; décret 1459-2025).
 - L'art. 38.8 demande au commerçant d'indiquer cette durée près du prix annoncé : la mention suit donc chaque prix du site.
 - Ne vise pas : ventes commerciales, fournaises, échangeurs d'air.
-- Daikin : main-d'œuvre jusqu'à 12 ans (dit par Bédard). **À confirmer** : le catalogue du portail montre 12 ans sur les *pièces* pour Daikin, jamais 12 ans de main-d'œuvre.
+- Daikin : jusqu'à 12 ans pièces et main-d'œuvre, selon le modèle (confirmé par Bédard le 2026-12-24). Le catalogue du portail montre 12 ans sur les pièces seulement : à corriger dans le portail.
 - Le portail vendeur est à mettre à jour (listes `GARANTIES` : 1 an et 5 ans de main-d'œuvre; Carrier : aucune main-d'œuvre).
 
 ## Reconstruire
