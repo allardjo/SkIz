@@ -12,3 +12,7 @@ Même contenu, même logo, mêmes six couleurs de la marque : seuls l'habillage 
 | Titres en Ballinger (licence du client) | Changerait l'idée | Remplacerait Bricolage | Choix naturel |
 
 La direction choisie sera ensuite appliquée à toutes les pages (couleurs, titres, boutons et cartes sont dans des feuilles de style communes).
+
+## Direction D : le mélange (demande du client)
+
+Le client préfère les couleurs de C et les arrondis de B. La D reprend le bleu nuit, le cyan, le dégradé thermique et les titres condensés de C, avec les formes de B : deux coins opposés très arrondis (tirés du symbole Bédard), boutons en pilule, chiffres en aplats de couleur. Styles : `da-c-performance.css` puis `da-d-melange.css`. Photo du haut : le salon, pour adoucir le foncé et éviter de montrer deux fois les manomètres. À valider par le client avant de l'appliquer aux autres pages.

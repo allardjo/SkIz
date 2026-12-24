@@ -1,0 +1,78 @@
+/* DIRECTION D — couleurs de C (nuit, cyan, dégradé thermique) + arrondis de B (pétale du symbole Bédard). Se charge après da-c-performance.css */
+:root{--pet:clamp(5rem,11vw,11rem);--moy:clamp(2.6rem,4.6vw,4.6rem);--pt:1.6rem}
+.btn{border-radius:62rem}
+nav.principal a{border-radius:62rem}
+/* haut de page : photo dans le pétale, doublée d'un pétale au dégradé thermique */
+.hero{display:block;min-height:0}
+.hero::after{display:none}
+.hero::before{display:block;left:auto;right:-14rem;bottom:-24rem;width:60rem;height:72rem;opacity:.045}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:4.5rem;padding:9.5rem 0 9.5rem}
+.droite{position:relative;inset:auto;height:clamp(30rem,64vh,44rem)}
+.droite::before{content:"";position:absolute;inset:-1.5rem 1.7rem 1.7rem -1.5rem;border-radius:var(--pet) var(--pt) var(--pet) var(--pt);background:linear-gradient(200deg,#003650 0%,#006492 26%,#28b0d8 52%,#bbe4eb 72%,#e5e4d9 84%,#8a4d3a 100%)}
+.photo-hero{border-radius:var(--pet) var(--pt) var(--pet) var(--pt)}
+.photo-hero img{object-position:46% 60%;filter:saturate(.85) contrast(1.05)}
+.photo-hero::after{background:linear-gradient(180deg,rgba(6,13,24,0) 55%,rgba(6,13,24,.6))}
+.hero h1{font-size:clamp(3.2rem,min(6.7vw,13.5vh),7.2rem);line-height:1}
+.chip{border-left:0;border-radius:62rem;background:#060d18}
+.chip-a{left:-3.4rem;right:auto;bottom:4.4rem}.chip-b{right:1.6rem;top:auto;bottom:1.6rem;background:var(--cyan);color:#00141f}.chip-b small{color:#003650}.chip-b svg{fill:#00141f}
+/* soumission et chiffres */
+.devis-zone{margin-top:-4.5rem}.devis-zone .wrap{width:calc(100% - 2*var(--gut));max-width:var(--max)}
+.devis{border-radius:var(--moy) var(--pt) var(--moy) var(--pt);padding:2.3rem 3rem;background:#0f2033}
+.champ input,.champ select{border-radius:62rem;padding-left:1.4rem;background-color:#1a3049}.champ select{padding-right:2.6rem}
+.chiffres{margin-top:1.4rem}.chiffres .boite{padding:0;gap:1.2rem}
+.chiffre,.chiffre+.chiffre{padding:2.3rem 2.2rem 2.1rem;border-radius:var(--moy) var(--pt) var(--moy) var(--pt);background:#003650}
+.chiffre:nth-child(even){border-radius:var(--pt) var(--moy) var(--pt) var(--moy)}
+.chiffre+.chiffre::before{display:none}
+.chiffre .n{font-size:clamp(3.8rem,6.4vw,6.6rem);line-height:.9}.chiffre p{color:#c6dbe3;margin-top:1rem}
+.chiffre:nth-child(2){background:var(--cyan)}.chiffre:nth-child(3){background:var(--ciel)}
+.chiffre:nth-child(2) *,.chiffre:nth-child(3) *{color:#00141f!important}
+.chiffre:nth-child(4){background:var(--rouille)}.chiffre:nth-child(4) p{color:#f5e2d9}.chiffre:nth-child(4) .n sup{color:#fff}
+/* résidentiel / commercial */
+#univers{padding-bottom:7.5rem}#univers .wrap{width:calc(100% - 2*var(--gut));max-width:var(--max)}#univers .tete{padding:0}
+.univers{gap:1.4rem}.u-carte{padding:3.2rem;min-height:43rem;border-radius:var(--pet) var(--pt) var(--pet) var(--pt)}
+.u-carte+.u-carte{border-radius:var(--pt) var(--pet) var(--pt) var(--pet)}
+.u-carte::before{background:linear-gradient(180deg,rgba(0,54,80,.1) 0%,rgba(0,40,62,.78) 45%,#002a40 84%)}
+.u-carte+.u-carte::before{background:linear-gradient(180deg,rgba(6,13,24,.1) 0%,rgba(9,24,40,.8) 45%,#0c1826 84%)}
+.u-carte .photo{filter:saturate(.8)}
+.u-carte h3{font-size:clamp(2.6rem,4.2vw,4.4rem)}
+.u-carte .etiq,.u-carte li{border-radius:62rem}.u-carte .etiq{margin-left:auto}.u-carte+.u-carte .etiq{margin-left:0;margin-right:auto}.u-carte .go i{border-radius:50%}
+/* services */
+#services{padding-top:0!important}
+.bento{gap:1.2rem}.tuile{border-radius:var(--pt)}
+.tuile:hover{box-shadow:inset 0 0 0 2px var(--cyan)}
+.bento .l2{border-radius:var(--pet) var(--pt) var(--pet) var(--pt);padding:3rem 3.2rem}
+.bento .tuile:nth-child(2){border-radius:var(--pt) var(--moy) var(--pt) var(--pt)}
+.bento .tuile:last-child{border-radius:var(--pt) var(--pt) var(--moy) var(--pt)}
+.bento .tuile:nth-child(7){border-radius:var(--pt) var(--pt) var(--pt) var(--moy)}
+.tuile .fl-c,.t-clair .fl-c{border-radius:50%}.badge24{border-radius:62rem}
+.bento .t-ciel:nth-child(6){background:#003650}.bento .t-ciel:nth-child(6) p{color:#c6dbe3}
+/* pourquoi, avis, blogue */
+.pourquoi .visuel .cadre{border-radius:var(--pt) var(--pet) var(--pt) var(--pet)}
+.pourquoi .visuel .flottant{border-radius:var(--pt) 3.2rem var(--pt) var(--pt);right:-1.4rem;bottom:2.6rem}
+.carte-avis{border-radius:var(--pt)}
+.carte-avis.large{border:0;border-image:none;background:#003650;border-radius:var(--moy) var(--pt) var(--moy) var(--pt);padding:3rem 3.4rem}
+.carte-avis.large blockquote{font-size:1.6rem}.carte-avis.large cite span{color:#c6dbe3}
+.av{border-radius:50%}
+.guide,.guide:nth-child(2){border-radius:var(--pt)}.guide:nth-child(1){border-radius:var(--moy) var(--pt) var(--pt) var(--pt)}.guide:nth-child(3){border-radius:var(--pt) var(--moy) var(--pt) var(--pt)}
+.guide .tag{border-radius:62rem}.guide:nth-child(1) .tag{left:auto;right:1.1rem}.guide .img img{filter:saturate(.8)}
+.carrieres{border-radius:var(--pt) var(--pet) var(--pt) var(--pet)}
+.carrieres::before{background:linear-gradient(100deg,#003650 0%,rgba(0,54,80,.93) 50%,rgba(0,54,80,.45) 100%)}
+.poste{border-radius:62rem;padding:1.05rem 1.6rem}
+/* étapes : pastilles en pétale, du froid au chaud */
+.etape::before{display:none}.etape{padding:0}
+.etape .n{width:6rem;height:6rem;border-radius:3rem .8rem 3rem .8rem;display:grid;place-items:center;padding:0;font-size:2.7rem;margin-bottom:1.4rem;background:#006492}
+.etape:nth-child(2) .n{background:var(--cyan);color:#00141f}.etape:nth-child(3) .n{background:var(--ciel);color:#00141f}.etape:nth-child(4) .n{background:var(--rouille)}
+.carte-adresse{border-radius:var(--moy) var(--pt) var(--moy) var(--pt);padding:2.6rem 2.8rem}
+summary::after{border-radius:50%}
+@media (max-width:1100px){
+  .hero .wrap{grid-template-columns:1fr;gap:3.4rem;padding:8.4rem 0 8rem}.droite{height:25rem;margin-left:1rem}.droite::before{inset:-1rem 1rem 1rem -1rem}
+  .hero h1{font-size:clamp(3rem,14vw,6rem)}.chip{display:inline-flex}.chip-a{left:-1rem;bottom:5.2rem}.chip-b{right:.9rem;bottom:.9rem}
+  .devis{padding:2.2rem 1.7rem}.chiffres .boite{gap:.9rem}.chiffre,.chiffre+.chiffre{padding:1.6rem 1.4rem}.chiffre .n{font-size:3.7rem}
+  .pourquoi .visuel .flottant{right:auto;bottom:auto}
+}
+@media (max-width:760px){.u-carte{padding:2rem 1.8rem;min-height:41rem}.bento .l2{padding:2rem 1.8rem}.carte-avis.large{padding:2.2rem 1.8rem}.carte-avis.large blockquote{font-size:1.3rem}.carte-adresse{padding:2rem 1.7rem}.poste{border-radius:1.6rem}}
+/* pastille d'urgence lisible sur la photo comme sur le fond nuit */
+.chip-a{background:#fff;color:#00141f;left:-2.6rem}.chip-a small{color:#51656f}
+.photo-hero img{object-position:30% 50%;filter:none}
+@media (max-width:1100px){.chip-a{left:-1rem}}
+@media (min-width:1101px){.hero .wrap{padding-top:8.2rem}.hero h1{margin-bottom:1.5rem}}

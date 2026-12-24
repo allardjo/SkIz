@@ -1,4 +1,4 @@
-"""Trois directions artistiques de la page d'accueil : même contenu, même logo, habillage différent.
+"""Directions artistiques de la page d'accueil : même contenu, même logo, habillage différent.
 Lit accueil-v21.html (page assemblée) + da/da-*.css ; écrit dist/directions-artistiques/ et le zip.
 Usage : python3 -I build_da.py"""
 import base64, hashlib, os, re, shutil, urllib.request, zipfile
@@ -6,6 +6,7 @@ ROOT = '/home/user/SkIz/maquettes/'
 OUT = '/home/user/SkIz/dist/directions-artistiques'
 UA = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'}
 DIRS = [
+    ('d-melange', 'D', 'Le mélange', 'da-c-performance.css da-d-melange.css', None),
     ('a-air-clair', 'A', 'Air clair', 'da-a-clair.css', None),
     ('b-le-foyer', 'B', 'Le foyer', 'da-b-foyer.css', ('chauffage', "Une femme et son chat au chaud, près d'un appareil de chauffage")),
     ('c-pleine-puissance', 'C', 'Pleine puissance', 'da-c-performance.css', ('equipe', 'Un technicien et ses manomètres de réfrigération')),
@@ -61,7 +62,7 @@ for slug, let, nom, css, photo in DIRS:
         src = save('photo', open(f'{ROOT}img/{photo[0]}.webp', 'rb').read(), 'webp')
         h, n = re.subn(r'(<div class="photo-hero"><img src=")[^"]+(" alt=")[^"]+(" width=")\d+(" height=")\d+(")', lambda m: m.group(1) + src + m.group(2) + photo[1] + m.group(3) + '1400' + m.group(4) + '934' + m.group(5), h)
         assert n == 1, n
-    theme = MONA + (BRICO if let == 'B' else '') + open(ROOT + 'da/' + css, encoding='utf-8').read() + SW_CSS
+    theme = MONA + (BRICO if let == 'B' else '') + ''.join(open(ROOT + 'da/' + f, encoding='utf-8').read() for f in css.split()) + SW_CSS
     h = h.replace('</head>', f'<style>\n{theme}</style>\n</head>', 1)
     h = re.sub(r'<title>[^<]*</title>', f'<title>Direction {let} : {nom} | Bédard</title>', h, count=1)
     sw = ''.join(f'<a href="{s}.html"{" aria-current=page" if s == slug else ""}>{l}<span> · {n}</span></a>' for s, l, n, _, _ in DIRS)
