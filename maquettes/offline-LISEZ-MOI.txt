@@ -1,28 +1,17 @@
-SITE BÉDARD - MAQUETTE HORS LIGNE
-=================================
+BÉDARD • APERÇU DE NAVIGATION
 
-COMMENT L'OUVRIR (Mac)
-1. Double-cliquez sur le fichier .zip pour le décompresser.
-2. Ouvrez le dossier « site-bedard-offline ».
-3. Double-cliquez sur « index.html » : la page d'accueil s'ouvre dans votre navigateur (Safari, Chrome ou Firefox).
-4. Naviguez normalement. Tous les menus et les boutons mènent à une page. Un petit bouton « Plan du site (test) » en bas à gauche de chaque page liste toutes les pages.
+Extrayez le fichier ZIP et ouvrez index.html dans votre navigateur.
+Conservez les pages et le dossier img ensemble. Le bouton Plan du site donne accès à toutes les pages, y compris aux ébauches.
 
-IMPORTANT : gardez les fichiers et les dossiers ensemble (« img » et « fonts » sont nécessaires). Ne déplacez pas un fichier .html seul.
+Essayez ces parcours
+• Résidentiel → Murales ou Multizones
+• Commercial → Entretien préventif
+• Entretien et réparation → Demander un service
+• Conseils → Financement Financeit
+• Bédard → Notre histoire et notre équipe
 
-DESIGN
-- Version 1 (design complet) avec un bandeau de menu agrandi : logo plus gros, titres de section plus gros, menu mobile fonctionnel.
-- « Blogue » remplace « Guides de prix »; « chauffage d'appoint » n'est plus présenté comme un service.
-
-CE QUI EST DANS LE DOSSIER
-- 14 pages entièrement maquettées : accueil, installation de thermopompe, page pilier climatiseur mural et thermopompe, guide de prix du climatiseur mural, réparation, entretien et nettoyage, chauffage auxiliaire, commercial (hub), ventilation, réfrigération, ferblanterie, carrières, contact, soumission.
-- 3 pages hub simples (Résidentiel, Services, Blogue) qui renvoient vers les pages maquettées.
-- 12 pages « à venir » (avis, boutique, pages produits, guides à rafraîchir, politique de confidentialité, conditions d'utilisation) : un gabarit vide avec des liens vers les pages maquettées.
-- Le plan du site (plan-du-site.html).
-
-À SAVOIR
-- Les formulaires sont une démonstration : ils ne s'envoient pas. Les formulaires de soumission (3 étapes) et de candidature montrent le fonctionnement et les messages d'erreur.
-- La carte Google de la page Contact demande une connexion Internet. Tout le reste fonctionne hors ligne.
-- La police Mona Sans (libre de droits) est incluse. La police Ballinger (licence Signal Type Foundry) n'est pas incluse : tant qu'elle n'est pas installée, les titres s'affichent avec Mona Sans.
-- Les textes marqués entre crochets, par exemple [à valider], sont des points à confirmer avant la publication. Les photos viennent de la bibliothèque de votre site actuel (licences à confirmer).
-- Les pages ne sont pas indexables (balise « noindex » sur les pages générées) : c'est une maquette de test, pas le site publié.
-- Pour tester l'affichage mobile : dans Safari, menu Développement > Mode de conception adaptative, ou dans Chrome, F12 puis l'icône d'appareil mobile.
+Sur un téléphone, ouvrez Menu et touchez une catégorie pour la déplier.
+Les formulaires sont des démonstrations. Aucun envoi au CRM.
+Les liens de téléphone et de courriel ouvrent les applications de votre appareil.
+La carte, les ressources externes et la police en mode Web nécessitent Internet.
+Les réalisations attendent des photos autorisées. Les indications « à venir » signalent les pages en préparation.

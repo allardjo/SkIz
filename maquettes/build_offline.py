@@ -4,12 +4,14 @@
 - crée les pages manquantes (hubs simples et pages « à venir »);
 - extrait les images en fichiers, télécharge la police Mona Sans (licence OFL) pour l'affichage hors ligne;
 - ajoute un plan du site, un README et fabrique le zip.
+Définir BEDARD_SYSTEM_FONT=1 pour garder la police Web sans la télécharger.
 Usage : python3 -I build_offline.py [dossier_de_sortie]
 """
-import base64, hashlib, os, re, shutil, sys, unicodedata, urllib.request, zipfile
+import base64, hashlib, os, re, sys, unicodedata, urllib.request, zipfile
 from pathlib import Path
 SITE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SITE / 'maquettes'))
+import navigation
 from typo import typo, add_css
 
 ROOT = (str(SITE / 'maquettes/') + '/')
@@ -46,7 +48,9 @@ HUBS = {
     ('thermopompes-centrales.html', 'Thermopompes centrales', 'Avec conduits.'),
     ('fournaises-electriques.html', 'Fournaises électriques', 'Chauffage à air pulsé.')]),
  'residentiel.html': ('Résidentiel', "Votre maison, tout confort, toute l'année.", 'Chauffage, climatisation, qualité de l\'air et services pour votre maison.',
-   [('climatiseur-mural-thermopompe.html', 'Thermopompe murale', 'Aussi appelée climatiseur mural : sans conduits, elle chauffe et climatise.'),
+   [('thermopompes-murales.html', 'Thermopompe murale', 'Chauffe et climatise sans conduits.'),
+    ('thermopompes-multizones.html', 'Thermopompe multizone', 'Plusieurs pièces avec une seule unité extérieure.'),
+    ('climatiseur-mural-seul.html', 'Climatiseur mural', 'Refroidissement seulement.'),
     ('thermopompes-centrales.html', 'Thermopompe centrale', 'Pour une maison avec conduits. Remplace aussi un climatiseur central.'),
     ('geothermie.html', 'Géothermie', "Chauffer et climatiser avec l'énergie du sol."),
     ('fournaises-electriques.html', 'Fournaises électriques', 'Votre système principal de chauffage : vente, remplacement et installation.'),
@@ -145,7 +149,7 @@ FINAL = f'''<div class="final"><div class="wrap">
 </div></div>
 </main>
 '''
-HUB_GROUPES = {'residentiel.html': [('Climatiser et chauffer', 3), ('Chauffage', 3), ("Qualité de l'air", 2)]}
+HUB_GROUPES = {'residentiel.html': [('Climatiser et chauffer', 4), ('Chauffage', 4), ("Qualité de l'air", 2)]}
 def grouped(name, items):
     if name not in HUB_GROUPES: return cards(items)
     out, i = '', 0
@@ -165,8 +169,10 @@ for name, (h1, note) in STUBS.items():
 for name, (src, _) in SRC.items():
     PAGES[name] = open(ROOT + src, encoding='utf-8').read()
 
+PAGES.update(navigation.guides(shell,hero))
 # ---------- plan du site ----------
 groups = [
+ ('Parcours Bédard', [(k+'.html', v[0]) for k,v in navigation.GUIDES.items()]), 
  ('Pages entièrement maquettées', [(n, SRC[n][1]) for n in SRC]),
  ('Pages hub (simples, générées)', [(n, HUBS[n][0]) for n in HUBS]),
  ('Pages « à venir » (gabarit vide)', [(n, STUBS[n][0]) for n in STUBS]),
@@ -288,20 +294,12 @@ def rewrite(name, html):
             return f'<a{attrs1}href="{target}"{attrs2}>{inner}</a>'
         return m.group(0)
     body = re.sub(r'<a\b([^>]*?)href="([^"]*)"([^>]*)>(.*?)</a>', sub, body, flags=re.S)
-    # menu principal : sur l'accueil aussi, les entrées ouvrent les pages au lieu de faire défiler la page
-    if '<header class="site"' in body and name == 'index.html':
-        k = body.index('</header>')
-        hdr = body[:k]
-        def nav(m):
-            h = m.group(2); t = norm(m.group(4))
-            tgt = {'#univers': 'commercial.html' if t.startswith('commercial') else 'residentiel.html', '#services': 'services.html', '#guides': 'blogue.html', '#avis': 'avis.html', '#carrieres': 'carrieres.html'}.get(h)
-            return f'<a{m.group(1)}href="{tgt}"{m.group(3)}>{m.group(4)}</a>' if tgt else m.group(0)
-        hdr = re.sub(r'<a\b([^>]*?)href="(#[a-z]+)"([^>]*)>(.*?)</a>', nav, hdr, flags=re.S)
-        body = hdr + body[k:]
     return head + body
 LEGAL_OLD = "<span>Confidentialité · Conditions d'utilisation</span>"
 LEGAL_NEW = '<span><a href="politique-de-confidentialite.html">Confidentialité</a> · <a href="conditions-utilisation.html">Conditions d\'utilisation</a></span>'
 for n in list(PAGES): PAGES[n] = rewrite(n, PAGES[n].replace(LEGAL_OLD, LEGAL_NEW))
+
+navigation.apply(PAGES,svg('logo-enonce-horizontal-beige.svg'),jpg)
 
 # ---------- bouton « plan du site » (test seulement) ----------
 PLAN_BTN = '''<style>.offline-plan{position:fixed;left:14px;bottom:14px;z-index:99999;background:#000014;color:#fff;font:600 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.85;box-shadow:0 4px 16px rgba(0,0,0,.3)}.offline-plan:hover{opacity:1}@media(max-width:720px){.offline-plan{bottom:70px}}</style><a class="offline-plan" href="plan-du-site.html">☰ Plan du site (test)</a>'''
@@ -309,7 +307,7 @@ for n in PAGES:
     if n != 'plan-du-site.html': PAGES[n] = PAGES[n].replace('</body>', PLAN_BTN + '\n</body>', 1)
 
 # ---------- écriture : dossier, images, police ----------
-if os.path.exists(OUT): shutil.rmtree(OUT)
+if os.path.exists(OUT) or os.path.exists(ZIP): raise SystemExit('Choisissez un nouveau dossier de sortie.')
 os.makedirs(OUT + '/img'); os.makedirs(OUT + '/fonts')
 def save_asset(kind, data):
     h = hashlib.sha1(data).hexdigest()[:10]
@@ -330,21 +328,23 @@ def externalize(html):
         if u: html = html.replace('<style>', f'<link rel="preload" as="image" href="{u.group(1)}" fetchpriority="high">\n<style>', 1)
     return html
 # police Mona Sans (OFL), téléchargée une seule fois
-css = urllib.request.urlopen(urllib.request.Request('https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,200..900&display=swap', headers={'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15'})).read().decode()
-for u in sorted(set(re.findall(r'https://fonts\.gstatic\.com/[^)]+\.woff2', css))):
-    fn = 'fonts/' + u.rsplit('/', 1)[1]
-    open(OUT + '/' + fn, 'wb').write(urllib.request.urlopen(u).read())
-    css = css.replace(u, fn.split('/', 1)[1])
-open(OUT + '/fonts/mona-sans.css', 'w', encoding='utf-8').write(css)
+local_font = not os.environ.get('BEDARD_SYSTEM_FONT')
+if local_font:
+    css = urllib.request.urlopen(urllib.request.Request('https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,200..900&display=swap', headers={'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15'})).read().decode()
+    for u in sorted(set(re.findall(r'https://fonts\.gstatic\.com/[^)]+\.woff2', css))):
+        fn = 'fonts/' + u.rsplit('/', 1)[1]
+        open(OUT + '/' + fn, 'wb').write(urllib.request.urlopen(u).read())
+        css = css.replace(u, fn.split('/', 1)[1])
+    open(OUT + '/fonts/mona-sans.css', 'w', encoding='utf-8').write(css)
 for n, html in PAGES.items():
     html = re.sub(r'<link rel="preconnect"[^>]*>\s*', '', html)
-    html = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>', '<link rel="stylesheet" href="fonts/mona-sans.css">', html)
+    if local_font: html = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>', '<link rel="stylesheet" href="fonts/mona-sans.css">', html)
     open(OUT + '/' + n, 'w', encoding='utf-8').write(externalize(html))
 
 readme = open(ROOT + 'offline-LISEZ-MOI.txt', encoding='utf-8').read() if os.path.exists(ROOT + 'offline-LISEZ-MOI.txt') else ''
 open(OUT + '/LISEZ-MOI.txt', 'w', encoding='utf-8').write(readme)
 # ---------- zip ----------
-if os.path.exists(ZIP): os.remove(ZIP)
+
 folder = os.path.basename(OUT)
 with zipfile.ZipFile(ZIP, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for dp, _, fs in os.walk(OUT):
