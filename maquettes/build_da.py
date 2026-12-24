@@ -6,6 +6,7 @@ ROOT = '/home/user/SkIz/maquettes/'
 OUT = '/home/user/SkIz/dist/directions-artistiques'
 UA = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'}
 DIRS = [
+    ('e-mi-jour', 'E', 'La D en clair', 'da-c-performance.css da-d-melange.css da-e-jour.css', None),
     ('d-melange', 'D', 'Le mélange', 'da-c-performance.css da-d-melange.css', None),
     ('a-air-clair', 'A', 'Air clair', 'da-a-clair.css', None),
     ('b-le-foyer', 'B', 'Le foyer', 'da-b-foyer.css', ('chauffage', "Une femme et son chat au chaud, près d'un appareil de chauffage")),

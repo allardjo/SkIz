@@ -16,3 +16,7 @@ La direction choisie sera ensuite appliquée à toutes les pages (couleurs, titr
 ## Direction D : le mélange (demande du client)
 
 Le client préfère les couleurs de C et les arrondis de B. La D reprend le bleu nuit, le cyan, le dégradé thermique et les titres condensés de C, avec les formes de B : deux coins opposés très arrondis (tirés du symbole Bédard), boutons en pilule, chiffres en aplats de couleur. Styles : `da-c-performance.css` puis `da-d-melange.css`. Photo du haut : le salon, pour adoucir le foncé et éviter de montrer deux fois les manomètres. À valider par le client avant de l'appliquer aux autres pages.
+
+## Direction E : la D en clair
+
+Retour du client sur la D : « trop foncé ». La E garde le haut de page et le menu bleu nuit, les arrondis et les titres condensés; le reste passe sur blanc, bleu glace et beige. Styles : `da-c-performance.css`, `da-d-melange.css`, puis `da-e-jour.css`. Contraste des textes sur fond uni vérifié (4,5:1, ou 3:1 pour les grands titres). Décision du client : fond clair pour les pages longues (blogue, produits, FAQ).

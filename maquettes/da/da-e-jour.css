@@ -1,0 +1,63 @@
+/* DIRECTION E — la D éclaircie : haut de page bleu nuit, le reste sur fond clair. Se charge après da-c et da-d */
+:root{--glace:#edf5f7;--encre:#00263a;--texte2:#48626e;--trait:#d3e1e6}
+body{background:#fff;color:var(--texte)}
+main h2,main h3,main h4,.note-globale .grand,.atout .num,.etape .n{color:var(--encre)}
+.hero h1{color:#fff}
+/* les surtitres et liens passent au bleu foncé : le cyan ne se lit pas sur du blanc */
+main .eyebrow,.sombre .eyebrow{color:var(--bleu)}main .lien,main .lien:hover{color:var(--bleu)}
+.hero .eyebrow,.pastille{color:var(--cyan)}
+.tete p{color:var(--texte2)}
+.hero{padding-bottom:2.5rem}
+.hero,.hero::before{overflow:hidden}
+.devis-zone{margin-top:-5.5rem;position:relative;z-index:5}
+.devis{background:#fff;box-shadow:0 1.6rem 3.4rem -1.4rem rgba(0,38,58,.32)}
+.devis .tt h2{color:var(--encre)}.devis .tt p,.champ label{color:var(--texte2)}
+.champ input,.champ select{background-color:var(--glace);color:var(--encre);border-color:#c5d8df}
+.champ input:focus,.champ select:focus{background-color:#fff}
+.champ input::placeholder{color:#5f7883}
+.champ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23006492' stroke-width='2.5'><polyline points='6 9 12 15 18 9'/></svg>")}
+.chiffre .n{color:#fff}
+.chiffre:nth-child(1){background:var(--bleu)}.chiffre:nth-child(1) p{color:#dcedf3}.chiffre:nth-child(1) .n sup{color:var(--ciel)}
+/* résidentiel / commercial : photos franches, voile bleu seulement sous le texte */
+main .u-carte h3{color:#fff}
+.u-carte .photo{filter:none}
+.u-carte::before{background:linear-gradient(180deg,rgba(0,54,80,0) 0%,rgba(0,54,80,.72) 44%,#003f5d 80%)}
+.u-carte+.u-carte::before{background:linear-gradient(180deg,rgba(0,100,146,0) 0%,rgba(0,86,126,.78) 44%,#006492 80%)}
+/* services */
+#services{background:var(--glace);padding-top:7rem!important}
+.t-ciel,.t-beige,.t-marine,.bento .t-ciel:nth-child(6){background:#fff;color:var(--encre)}
+.t-ciel p,.t-beige p,.t-marine p,.bento .t-ciel:nth-child(6) p{color:var(--texte2)}
+.t-marine::after{opacity:.05}
+.bento .t-ill{background:var(--ciel);color:var(--encre)}.bento .t-ill p{color:#1f4a5c}
+.bento .t-ill .badge24{background:var(--encre)!important;color:#fff}
+.tuile .fl-c,.t-clair .fl-c{background:var(--glace);color:var(--bleu)}
+.bento .t-ill .fl-c{background:var(--encre);color:#fff}
+main .t-photo h3,main .t-rouille h3{color:#fff}
+.t-photo .photo{filter:none}.t-photo::before{background:linear-gradient(180deg,rgba(0,54,80,.5) 0%,rgba(0,54,80,.93) 72%)}.t-photo p{color:#dcedf3}
+.t-photo .fl-c,.t-rouille .fl-c{background:rgba(255,255,255,.2);color:#fff}
+.tuile:hover{box-shadow:inset 0 0 0 2px var(--bleu)}
+/* pourquoi */
+.sombre{background:#fff;color:var(--texte)}.sombre::before{opacity:0}
+.atout{border-color:var(--trait)}.atout .num{color:var(--bleu)}.atout p,.sombre p{color:var(--texte2)}
+.pourquoi .visuel .cadre img{filter:none}
+.pourquoi .visuel .flottant p,.pourquoi .visuel .flottant .pt{color:#00141f}
+/* avis */
+#avis{background:var(--glace)!important}
+.note-globale p{color:var(--texte2)}
+.carte-avis{background:#fff}.carte-avis blockquote{color:var(--texte)}.carte-avis cite{color:var(--encre)}.carte-avis cite span{color:var(--texte2)}
+.av{background:var(--ciel)!important}.carte-avis cite span.av{color:var(--encre)}
+.carte-avis.large{background:var(--marine)}.carte-avis.large blockquote,.carte-avis.large cite{color:#fff}.carte-avis.large cite span{color:#c6dbe3}
+/* blogue, carrières, étapes, questions */
+.guide{background:var(--glace)}.guide p{color:var(--texte2)}.guide .img img{filter:none}
+main .carrieres h2{color:#fff}.carrieres .eyebrow{color:var(--ciel)}
+.etape p{color:var(--texte2)}.etape:nth-child(1) .n,.etape:nth-child(4) .n{color:#fff}
+.fond-beige{background:#f1f0e8}.fond-beige p,.sect-plus{color:var(--texte2)!important}
+.carte-adresse{background:#fff}.carte-adresse dt{color:var(--texte2)}.carte-adresse dd{color:var(--encre)}.carte-adresse a,.carte-adresse .lien{color:var(--bleu)}
+details,details:first-of-type{border-color:#d5d3c4}summary{color:var(--encre)}summary::after{background:#fff;color:var(--bleu)}details[open] summary::after{background:var(--bleu);color:#fff}details p{color:var(--texte2)}
+.final{background:linear-gradient(180deg,#003650 0%,#006492 48%,#28b0d8 80%,#bbe4eb 93%,#e5e4d9 100%)}main .final h2,.final h2{color:#fff}
+/* titres que les styles d'origine forcent en blanc */
+main .sombre h2,main .sombre .atout h3,main .bento .t-marine h3{color:var(--encre)}
+main .sombre .eyebrow{color:var(--bleu)!important}
+main .carte-avis.large cite span.av{color:var(--encre)}
+/* menu : même bleu nuit en haut de page et en défilant */
+header.site,header.site.solid{background:rgba(6,13,24,var(--p,0))!important}
