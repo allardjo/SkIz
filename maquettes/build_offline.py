@@ -7,11 +7,13 @@
 Usage : python3 -I build_offline.py [dossier_de_sortie]
 """
 import base64, hashlib, os, re, shutil, sys, unicodedata, urllib.request, zipfile
-sys.path.insert(0, '/home/user/SkIz/maquettes')
+from pathlib import Path
+SITE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SITE / 'maquettes'))
 from typo import typo, add_css
 
-ROOT = '/home/user/SkIz/maquettes/'
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/user/SkIz/dist/site-bedard-offline'
+ROOT = (str(SITE / 'maquettes/') + '/')
+OUT = sys.argv[1] if len(sys.argv) > 1 else (str(SITE / 'dist/site-bedard-offline'))
 ZIP = OUT + '.zip'
 
 # ---------- pages existantes ----------
@@ -39,6 +41,10 @@ SRC = {
 }
 # ---------- pages générées ----------
 HUBS = {
+ 'chauffage.html': ('Chauffage', 'Chauffage résidentiel', 'Comparez les systèmes selon les conduits et les pièces à chauffer.',
+   [('thermopompes-murales.html', 'Thermopompes murales', 'Sans conduits.'),
+    ('thermopompes-centrales.html', 'Thermopompes centrales', 'Avec conduits.'),
+    ('fournaises-electriques.html', 'Fournaises électriques', 'Chauffage à air pulsé.')]),
  'residentiel.html': ('Résidentiel', "Votre maison, tout confort, toute l'année.", 'Chauffage, climatisation, qualité de l\'air et services pour votre maison.',
    [('climatiseur-mural-thermopompe.html', 'Thermopompe murale', 'Aussi appelée climatiseur mural : sans conduits, elle chauffe et climatise.'),
     ('thermopompes-centrales.html', 'Thermopompe centrale', 'Pour une maison avec conduits. Remplace aussi un climatiseur central.'),
@@ -81,7 +87,7 @@ CSS = re.sub(r'url\(\{\{IMG_[A-Z]+\}\}\)', 'none', base[s0: base.index('</style>
 HEADER = base[base.index('<header class="site"'): base.index('</header>') + 9]
 TAIL = base[base.index('<footer class="pied">'):]
 EXTRA = open(ROOT + 'src/service-extra.css', encoding='utf-8').read() + open(ROOT + 'src/contact-extra.css', encoding='utf-8').read()
-B = '/home/user/SkIz/assets/brand/svg/'
+B = (str(SITE / 'assets/brand/svg/') + '/')
 def svg(n): return 'data:image/svg+xml;base64,' + base64.b64encode(open(B + n, 'rb').read()).decode()
 def jpg(n): return 'data:image/webp;base64,' + base64.b64encode(open(ROOT + 'img/' + n + '.webp', 'rb').read()).decode()
 IMGS = {'thermo': 'thermopompe', 'hero': 'hero', 'equipe': 'equipe', 'residentiel': 'residentiel', 'commercial': 'commercial', 'entretien': 'entretien', 'chauffage': 'chauffage', 'guide': 'guide-thermopompe'}
@@ -176,7 +182,26 @@ def norm(t):
     t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
     return re.sub(r'\s+', ' ', t.replace('’', "'")).strip().lower()
 CONTACT = 'contact-climatisation-joliette.html'
-SERVICE_URLS = {
+SITE_URLS = {
+    "/produits/chauffage/thermopompes-multizones/": "thermopompes-multizones.html",
+    "/residentiel/": "residentiel.html",
+    "/commercial/": "commercial.html",
+    "/produits/chauffage/": "chauffage.html",
+    "/produits/qualite-de-lair/": "qualite-de-l-air.html",
+    "/produits/geothermie/": "geothermie.html",
+    "/produits/planchers-radiants/": "planchers-radiants.html",
+    "/avis/": "avis.html",
+    "/carrieres/": "carrieres.html",
+    "/contact-climatisation-joliette/": "contact-climatisation-joliette.html",
+    "/air-climatise-mural-a-quel-prix-sattendre/": "prix-climatiseur-mural.html",
+    "/quel-est-meilleur-humidificateur-pour-maison/": "guide-humidificateur.html",
+    "/services/installation-thermopompe-joliette/": "thermopompe-installation.html",
+    "/blogue/": "blogue.html",
+    "/boutique-web/": "boutique.html",
+    "/climatiseur-mural-air-climatise-thermopompe-joliette/": "climatiseur-mural-thermopompe.html",
+    "/soumission/": "soumission.html",
+    "/residentiel/chauffage-auxiliaire-joliette/": "chauffage-auxiliaire-joliette.html",
+
     "/": "index.html",
     "/services/": "services.html",
     "/produits/chauffage/thermopompes-murales/": "thermopompes-murales.html",
@@ -243,8 +268,8 @@ def rewrite(name, html):
         attrs1, href, attrs2, inner = m.group(1), m.group(2), m.group(3), m.group(4)
         if href.startswith(('tel:', 'mailto:', 'http')) or 'data-envoyer' in attrs1 + attrs2 or 'data-poste' in attrs1 + attrs2 and href == '#postuler':
             return m.group(0)
-        if href in SERVICE_URLS:
-            return f'<a{attrs1}href="{SERVICE_URLS[href]}"{attrs2}>{inner}</a>'
+        if href in SITE_URLS:
+            return f'<a{attrs1}href="{SITE_URLS[href]}"{attrs2}>{inner}</a>'
         text = norm(inner)
         if href.startswith('#') and len(href) > 1 and href[1:] in ids:
             return m.group(0)

@@ -1,7 +1,9 @@
 import base64,re,sys
-sys.path.insert(0,'/home/user/SkIz/maquettes')
+from pathlib import Path
+SITE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SITE / 'maquettes'))
 from typo import typo, add_css
-B='/home/user/SkIz/assets/brand/svg/'; I='/home/user/SkIz/maquettes/img/'
+B=(str(SITE / 'assets/brand/svg/') + '/'); I=(str(SITE / 'maquettes/img/') + '/')
 def svg(n): return 'data:image/svg+xml;base64,'+base64.b64encode(open(B+n,'rb').read()).decode()
 def jpg(n): return 'data:image/webp;base64,'+base64.b64encode(open(I+n+'.webp','rb').read()).decode()
 t=open(sys.argv[1],encoding='utf-8').read()

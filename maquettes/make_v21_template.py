@@ -194,5 +194,80 @@ rep("<b>professionnels</b>frigoristes, ferblantiers, dessinateurs et équipes d'
 rep('<li><a href="#">Thermopompe</a></li><li><a href="#">Thermopompe murale</a></li><li><a href="#">Réparation et dépannage</a></li><li><a href="#">Entretien et nettoyage</a></li><li><a href="#">Ventilation</a></li><li><a href="#">Commercial</a></li>',
     '<li><a href="#">Thermopompes et climatisation</a></li><li><a href="#">Chauffage</a></li><li><a href="#">Ventilation et qualité de l\'air</a></li><li><a href="#">Réparation et dépannage</a></li><li><a href="#">Entretien et nettoyage</a></li><li><a href="#">Commercial</a></li>')
 
+# Référencement local et liens vers les pages du site
+rep('<title>Chauffage, climatisation et thermopompe à Joliette | Bédard</title>', '<title>Thermopompes, climatisation et chauffage à Joliette | Bédard</title>')
+rep('<meta name="description" content="Plus de 65 employés en chauffage, climatisation, thermopompe, ventilation et réfrigération à Joliette et dans Lanaudière. Plus de 40 ans d\'expertise. Service d\'urgence 24 h.">', '<meta name="description" content="Bédard installe, répare et entretient vos thermopompes à Joliette et dans Lanaudière. Chauffage, ventilation et réfrigération commerciale depuis 1983.">\n<link rel="canonical" href="https://cbedard.com/">')
+rep('Plus de 65 employés · Joliette et Lanaudière', 'Depuis 1983 · Joliette et Lanaudière')
+rep('Chauffage, climatisation et ventilation à <em>Joliette</em>', 'Thermopompes et climatisation à <em>Joliette</em>')
+rep('      <p class="lead reveal d2"><b>Le chef de file régional du confort thermique.</b> Plus de 40 ans d\'expertise, une équipe de plus de 65 employés et un service d\'urgence 24 h, pour votre maison comme pour votre commerce.</p>', '      <p class="lead reveal d2"><b>Nos employés installent votre thermopompe murale ou centrale.</b> Partout dans Lanaudière, notre équipe assure aussi la réparation et l’entretien de vos systèmes de chauffage et de ventilation.</p>')
+rep('    <div class="chiffre"><div class="n"><span data-count="65">65</span><sup>+</sup></div><p><b>Employés</b>à votre service</p></div>', '    <div class="chiffre"><div class="n"><span data-count="100">100</span><sup>%</sup></div><p><b>Des installations</b>par nos employés</p></div>')
+rep('    <div class="flottant"><span class="gros">65+</span><span class="pt"><b>employés</b>frigoristes, ferblantiers, dessinateurs, chargés de projets, installation, répartition et administration <em style="opacity:.6">[à valider]</em></span></div>', '    <div class="flottant"><span class="gros">1983</span><span class="pt"><b>Année de fondation</b>Notre équipe de Joliette réunit frigoristes, ferblantiers et chargés de projets.</span></div>')
+rep('Rejoignez une équipe de plus de 65 employés', 'Joignez-vous à l’équipe Bédard')
+rep('Plus de 65 employés à votre service.', 'RBQ 2163-6048-78.')
+rep('Votre bâtiment, conçu et entretenu pour durer', 'Réfrigération et ventilation commerciales')
+rep('Réfrigération commerciale, ventilation, ferblanterie et entretien périodique pour les commerces et les bâtiments.', 'De la conception des conduits à l’entretien préventif de vos équipements, nos équipes accompagnent les commerces de Lanaudière.')
+rep("Tout ce qu'il faut pour un confort sans compromis", 'Chauffage, climatisation et ventilation')
+rep('Aussi appelée climatiseur mural : elle chauffe et climatise sans conduits. Installation, remplacement et conversion de votre système actuel, été comme hiver.', 'Vous chauffez avec des plinthes électriques? Une thermopompe murale chauffe et climatise une aire ouverte sans ajouter de conduits.')
+rep('Voir le service', 'Voir les thermopompes murales')
+rep('Voir le service', 'Voir les thermopompes centrales')
+rep('Une installation propre, à la date convenue, par une équipe qualifiée.', 'Nos employés réalisent votre installation sans sous-traitance.')
+rep('Nous desservons Joliette et Lanaudière', 'Joliette et toute la région de Lanaudière')
+rep('    <p class="sect-plus reveal">Toute la MRC de Joliette et plusieurs secteurs voisins de Lanaudière. <a class="lien" href="#">Voir la liste complète des secteurs desservis</a></p>', '    <p class="sect-plus reveal">Nous desservons tout Lanaudière, de Terrebonne à Saint-Michel-des-Saints en passant par Repentigny, Joliette et Rawdon, ainsi que l’est de Montréal. En Mauricie et dans les Laurentides, nous couvrons certains secteurs voisins de Lanaudière. <a class="lien" href="/contact-climatisation-joliette/">Vérifier votre secteur avec notre équipe</a></p>')
+rep("    <details><summary>Combien coûte une thermopompe murale (climatiseur mural) installée?</summary><p>Le prix dépend de la puissance, du nombre de zones et de l'installation. Nous vous remettons une soumission détaillée après avoir évalué votre projet. <em>[Fourchette de prix à valider avant publication]</em></p></details>", '    <details><summary>Combien coûte une thermopompe murale installée?</summary><p>Le prix dépend de la puissance, du nombre de zones et des travaux électriques. Pour une soumission, précisez les pièces à desservir et le chauffage actuel. <a class="lien" href="/services/installation-thermopompe-joliette/">Voir les étapes de l’installation</a>.</p></details>\n    <details><summary>Quelle garantie couvre la main-d’œuvre?</summary><p>La garantie sur la main-d’œuvre peut atteindre 12 ans selon le fabricant et les conditions applicables au modèle choisi.</p></details>\n    <details><summary>Offrez-vous du financement?</summary><p>Oui. Vous pouvez demander un financement avec Financeit, sous réserve d’approbation. Mentionnez votre intérêt lors de la demande de soumission.</p></details>')
+rep('<a class="logo" href="#" aria-label="Bédard — Performance thermique">', '<a class="logo" href="/" aria-label="Bédard — Performance thermique">')
+rep('<a class="m-simple" href="#">Contact', '<a class="m-simple" href="/contact-climatisation-joliette/">Contact')
+rep('<a class="u-carte reveal" href="#">', '<a class="u-carte reveal" href="/residentiel/">')
+rep('<a class="u-carte reveal d1" href="#">', '<a class="u-carte reveal d1" href="/commercial/">')
+rep('<a class="tuile t-marine t-ill s7 l2 reveal" href="#">', '<a class="tuile t-marine t-ill s7 l2 reveal" href="/produits/chauffage/thermopompes-murales/">')
+rep('<a class="tuile t-photo s5 reveal d1" href="#">', '<a class="tuile t-photo s5 reveal d1" href="/produits/chauffage/thermopompes-centrales/">')
+rep('<a class="tuile t-photo s4 reveal" href="#">', '<a class="tuile t-photo s4 reveal" href="/services/entretien-nettoyage-thermopompe-climatiseur-joliette/">')
+rep('<a class="tuile t-photo s4 reveal d1" href="#">', '<a class="tuile t-photo s4 reveal d1" href="/produits/chauffage/">')
+rep('<a class="tuile t-ciel t-clair s4 reveal d2" href="#">', '<a class="tuile t-ciel t-clair s4 reveal d2" href="/produits/qualite-de-lair/">')
+rep('<a class="tuile t-beige t-clair s4 reveal" href="#">', '<a class="tuile t-beige t-clair s4 reveal" href="/produits/geothermie/">')
+rep('<a class="tuile t-ciel t-clair s4 reveal d1" href="#">', '<a class="tuile t-ciel t-clair s4 reveal d1" href="/produits/planchers-radiants/">')
+rep('<a class="tuile t-marine s4 reveal d2" href="#">', '<a class="tuile t-marine s4 reveal d2" href="/commercial/">')
+rep('<a class="btn btn-m" href="#">Lire tous les avis ', '<a class="btn btn-m" href="/avis/">Lire tous les avis ')
+rep('<a class="guide reveal" href="#">', '<a class="guide reveal" href="/air-climatise-mural-a-quel-prix-sattendre/">')
+rep('<a class="guide reveal d1" href="#">', '<a class="guide reveal d1" href="/remplacer-thermopompe-a-quel-prix/">')
+rep('<a class="guide reveal d2" href="#">', '<a class="guide reveal d2" href="/quel-est-meilleur-humidificateur-pour-maison/">')
+rep('<a class="btn btn-b" href="#">Voir les postes ', '<a class="btn btn-b" href="/carrieres/">Voir les postes ')
+rep('<a class="poste" href="#">', '<a class="poste" href="/carrieres/">', 3)
+rep('<a href="#">Thermopompes et climatisation', '<a href="/climatiseur-mural-air-climatise-thermopompe-joliette/">Thermopompes et climatisation')
+rep('<a href="#">Chauffage', '<a href="/produits/chauffage/">Chauffage')
+rep('<a href="#">Ventilation et qualité de l\'air', '<a href="/produits/qualite-de-lair/">Ventilation et qualité de l\'air')
+rep('<a href="#">Réparation et dépannage', '<a href="/services/reparation-thermopompe-climatiseur-joliette/">Réparation et dépannage')
+rep('<a href="#">Entretien et nettoyage', '<a href="/services/entretien-nettoyage-thermopompe-climatiseur-joliette/">Entretien et nettoyage')
+rep('<a href="#">Commercial', '<a href="/commercial/">Commercial')
+rep('<a href="#">Blogue', '<a href="/blogue/">Blogue')
+rep('<a href="#">Avis clients', '<a href="/avis/">Avis clients')
+rep('<a href="#">Boutique de filtres', '<a href="/boutique-web/">Boutique de filtres')
+rep('<a href="#">Carrières', '<a href="/carrieres/">Carrières')
+rep('<a href="#">Contact', '<a href="/contact-climatisation-joliette/">Contact')
+
+# Le menu est aussi utilisé sur les pages intérieures.
+for fragment, label, url in [
+    ('univers', 'Résidentiel', 'residentiel'), ('univers', 'Commercial', 'commercial'),
+    ('services', 'Services', 'services'), ('guides', 'Blogue', 'blogue'),
+    ('avis', 'Avis', 'avis'), ('carrieres', 'Carrières', 'carrieres')
+]:
+    rep(f'href="#{fragment}">{label}</a>', f'href="/{url}/">{label}</a>', 2)
+
+rep('Chauffage, climatisation et ventilation</h2></div>', 'Chauffage, climatisation et ventilation</h2></div>\n    <p class="reveal d1"><a class="lien" href="/services/installation-thermopompe-joliette/">Installation de thermopompe</a> · <a class="lien" href="/services/reparation-thermopompe-climatiseur-joliette/">Réparation et dépannage</a></p>')
+
+# Réutiliser les questions visibles pour éviter deux versions des réponses.
+import json, re
+ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', t, re.S)
+schema = json.loads(ld[1])
+company, faq = schema['@graph']
+company.pop('numberOfEmployees', None)
+company.update(name='Bédard', foundingDate='1983', areaServed=['Lanaudière', 'Joliette', 'Est de Montréal', 'Secteurs de la Mauricie et des Laurentides limitrophes de Lanaudière'])
+pairs = re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', t)
+assert len(pairs) == t.count('<summary>') > 0
+faq['mainEntity'] = [
+    {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', a)}}
+    for q, a in pairs
+]
+rep(ld[1], '\n' + json.dumps(schema, ensure_ascii=False) + '\n')
+
 open('source-accueil-v21.template.html', 'w', encoding='utf-8').write(t)
 print(len(t) // 1024, 'Ko')
