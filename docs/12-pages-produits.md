@@ -57,3 +57,6 @@ Sur 288 entrées du portail : **122** sont décrites par une carte de série ou 
 - **Droits à confirmer avant publication** : ces images appartiennent aux fabricants. Vérifier dans les ententes de concessionnaire (et les portails de marque Carrier, Mitsubishi, Daikin) l'usage permis et les consignes (mention de marque, retouche, détourage). En cas de doute, demander les fichiers officiels aux représentants.
 - **Pas dans le dépôt public** : les images (`maquettes/img/produits/`), la correspondance modèle-photo (`data/photos-fabricants.json`) et les pages produits qui les intègrent (`maquettes/produits-*.html`) sont exclues de git. Pour les régénérer : placer les images et la correspondance, puis `python3 -I maquettes/build_produits.py` et `python3 -I maquettes/build_offline.py`. Le zip de test les contient.
 - Une photo de la série (ex. « Série GX ») est partagée par les variantes -25 °C et -37 °C : le catalogue n'a qu'une image pour ces deux séries.
+
+## Photos régénérées (2026-12-24)
+Les photos ont été retéléchargées à partir du portail (61 sur 61) après la réinitialisation de l'espace de travail. Écart constaté avec notre extrait de novembre : une entrée ajoutée au portail (Carrier `45MAHAQ06XA3`, unité murale de 6 000 BTU, série Performance) et 8 liens de fiches Daikin remplacés. Pas encore repris dans `data/catalogue-produits.json` : à décider.

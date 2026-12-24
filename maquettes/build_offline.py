@@ -286,7 +286,7 @@ def externalize(html):
     hc = re.search(r'<div class="(hero[^"]*)"', html)
     if hc:
         cls = set(hc.group(1).split()); var = None
-        for sel, body in re.findall(r'([^{}]*)\{([^{}]*var\(--img-[a-z]+\)[^{}]*)\}', html):   # le dernier gabarit qui s'applique l'emporte
+        for sel, body in re.findall(r'([^{}]*)\{([^{}]*var\(--img-[a-z]+\)[^{}]*)\}', html[:html.index('</head>')]):   # le dernier gabarit qui s'applique l'emporte
             cm = re.fullmatch(r'\s*\.(hero[a-z-]*) \.bg\s*', sel.strip().split('\n')[-1])
             if cm and cm.group(1) in cls: var = re.search(r'var\(--img-([a-z]+)\)', body).group(1)
         u = re.search(r'--img-' + var + r':url\((img/[^)]+)\)', html) if var else None
