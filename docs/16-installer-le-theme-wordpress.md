@@ -42,7 +42,8 @@ Outils > **Refonte Bédard**. Lire l'aperçu : aucune ligne « ERREUR » ne doit
 - Les 7 redirections 301 sont incluses. L'extension Redirection n'est pas nécessaire.
 - Les petits formulaires de rappel et de contact envoient un courriel, mais **ne créent pas encore de demande dans le CRM**. Le formulaire de soumission garde son lien actuel.
 - La politique de confidentialité est créée en brouillon : la faire valider, puis la publier. Son lien apparaîtra partout.
-- Les 12 pages pas encore réécrites gardent leur texte actuel dans le nouvel habillage. Elles dépendent encore d'Elementor.
+- Toutes les pages publiques ont leur nouveau texte. Il reste la boutique et ses fiches de filtres, qui gardent leur contenu actuel dans le nouvel habillage.
+- À confirmer avant le lancement : les modèles offerts dans les pages Géothermie, Planchers radiants, Fournaises, Climatiseur central, Humidificateurs et Purificateurs. Ils viennent du site actuel (2022 à 2024).
 
 ## Reconstruire le zip
 `sh maquettes/construire.sh`, puis `python3 -I wordpress/exporter.py` : écrit `dist/bedard-performance.zip`.

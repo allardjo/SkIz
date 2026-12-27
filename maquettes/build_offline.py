@@ -48,28 +48,28 @@ HUBS = {
    [('thermopompes-murales.html', 'Thermopompe murale', 'Chauffe et climatise sans conduits.'),
     ('thermopompes-multizones.html', 'Thermopompe multizone', 'Plusieurs pièces avec une seule unité extérieure.'),
     ('climatiseur-mural-seul.html', 'Climatiseur mural', 'Refroidissement seulement.'),
-    ('thermopompes-centrales.html', 'Thermopompe centrale', 'Pour une maison avec conduits. Remplace aussi un climatiseur central.'),
+    ('thermopompes-centrales.html', 'Thermopompe centrale', 'Pour une maison avec conduits.'),
+    ('climatiseurs-centraux.html', 'Climatiseur central', 'Refroidissement seulement, par les conduits.'),
     ('geothermie.html', 'Géothermie', "Chauffer et climatiser avec l'énergie du sol."),
     ('fournaises-electriques.html', 'Fournaises électriques', 'Votre système principal de chauffage : vente, remplacement et installation.'),
     ('chauffage-auxiliaire-joliette.html', "Chauffage d'appoint", 'Le relais de votre thermopompe quand il fait très froid.'),
     ('planchers-radiants.html', 'Planchers radiants', 'Une chaleur douce et uniforme.'),
     ('echangeurs-d-air.html', "Échangeur d'air", "Un air neuf et sain, sans perdre la chaleur : VRC et VRE."),
-    ('purificateurs-d-air.html', "Purificateur d'air", "Réduire les particules et les odeurs dans l'air de la maison.")]),
+    ('purificateurs-d-air.html', "Purificateur d'air", "Réduire les particules et les odeurs dans l'air de la maison."),
+    ('humidificateurs.html', 'Humidificateur et déshumidificateur', 'Le bon taux d’humidité, hiver comme été.')]),
  'blogue.html': ('Blogue', 'Conseils et guides de nos experts.', 'Articles informatifs et guides de prix pour comprendre, comparer et bien choisir.',
    [('prix-climatiseur-mural.html', "Climatiseur mural : à quel prix s'attendre?", 'Article phare, mis à jour en 2026.'),
     ('guide-remplacer-thermopompe.html', 'Remplacer sa thermopompe : à quel prix?', 'Nos fourchettes de prix par capacité.'),
     ('guide-humidificateur.html', 'Quel est le meilleur humidificateur?', 'Portatif, à évaporation ou à vapeur : comment choisir.'),
     ('choisir.html', 'Thermopompe murale, multizone ou centrale?', 'Le bon système selon votre maison.'),
-    ('climatiseur-mural-thermopompe.html', 'Climatiseur mural et thermopompe', 'Comparer les deux et choisir.')]),
+    ('climatiseur-mural-thermopompe.html', 'Climatiseur mural et thermopompe', 'Comparer les deux et choisir.'),
+    ('types-chauffage.html', 'Les types de systèmes de chauffage', 'Comment chacun fonctionne, avec ses forces et ses limites.'),
+    ('guide-purificateur.html', 'Choisir le meilleur purificateur d’air', 'Filtre HEPA, CADR, bruit et entretien.'),
+    ('guide-ventilation.html', 'Quel est le meilleur système de ventilation?', 'VRC, VRE ou ventilateurs : selon votre maison.'),
+    ('guide-echangeur-air.html', 'Bien utiliser son échangeur d’air', 'Réglages d’hiver et d’été, et entretien.')]),
 }
 STUBS = {
  'boutique.html': ('Boutique de filtres', 'Boutique WooCommerce existante (filtres, produits). Pas encore maquettée.'),
- 'fournaises-electriques.html': ('Fournaises électriques', 'Page produit : vente et installation de fournaises électriques.'),
- 'climatiseurs-centraux.html': ('Climatiseurs centraux', 'Page produit : climatiser toute la maison par les conduits.'),
- 'geothermie.html': ('Géothermie', 'Page produit : conception et installation de systèmes géothermiques (URL actuelle /produits/geothermie/, à garder).'),
- 'planchers-radiants.html': ('Planchers radiants', 'Page produit : planchers chauffants (URL actuelle /produits/planchers-radiants/, à garder; 21 000 impressions).'),
- 'purificateurs-d-air.html': ("Purificateurs d'air", "Page produit à venir : purificateurs d'air (URL actuelle /produits/qualite-de-lair/purificateurs-dair/, à garder)."),
- 'conditions-utilisation.html': ('Conditions d\'utilisation', 'Page légale existante du site actuel, à reprendre (hors menu principal).'),
  'politique-de-confidentialite.html': ('Politique de confidentialité', 'À rédiger (Loi 25) : responsable de la protection des renseignements personnels, finalités, conservation.'),
 }
 
@@ -138,7 +138,7 @@ FINAL = f'''<div class="final"><div class="wrap">
 </div></div>
 </main>
 '''
-HUB_GROUPES = {'residentiel.html': [('Climatiser et chauffer', 4), ('Chauffage', 4), ("Qualité de l'air", 2)]}
+HUB_GROUPES = {'residentiel.html': [('Climatiser et chauffer', 6), ('Chauffage', 3), ("Qualité de l'air", 3)]}
 def grouped(name, items):
     if name not in HUB_GROUPES: return cards(items)
     out, i = '', 0
@@ -191,6 +191,15 @@ SITE_URLS = {
     "/produits/qualite-de-lair/": "qualite-de-l-air.html",
     "/produits/geothermie/": "geothermie.html",
     "/produits/planchers-radiants/": "planchers-radiants.html",
+    "/produits/climatisation-lanaudiere/": "climatisation.html",
+    "/produits/climatisation-lanaudiere/climatiseur-central/": "climatiseurs-centraux.html",
+    "/produits/qualite-de-lair/purificateurs-dair/": "purificateurs-d-air.html",
+    "/produits/qualite-de-lair/humidificateurs-deshumidificateurs/": "humidificateurs.html",
+    "/tout-savoir-sur-differents-types-systemes-chauffage/": "types-chauffage.html",
+    "/choisir-meilleur-purificateur-dair/": "guide-purificateur.html",
+    "/quel-est-le-meilleur-systeme-de-ventilation-residentiel/": "guide-ventilation.html",
+    "/echangeur-dair-au-quebec-utilisation-et-entretien/": "guide-echangeur-air.html",
+    "/conditions-dutilisation/": "conditions-utilisation.html",
     "/avis/": "avis.html",
     "/carrieres/": "carrieres.html",
     "/contact-climatisation-joliette/": "contact-climatisation-joliette.html",
@@ -247,7 +256,7 @@ RULES = [
  (r"^echangeurs? d'air|voir les echangeurs", 'echangeurs-d-air.html'),
  (r"^purificateurs? d'air", 'purificateurs-d-air.html'),
  (r"prix d'?(un|une) (climatiseur|thermopompe)|a quel prix|guide des prix", 'prix-climatiseur-mural.html'),
- (r'systeme de ventilation residentiel', 'guide-humidificateur.html'),
+ (r'systeme de ventilation residentiel', 'guide-ventilation.html'),
  (r"chauffage d'appoint", 'chauffage-auxiliaire-joliette.html'),
  (r'^thermopompe murale|^thermopompes murales', 'climatiseur-mural-thermopompe.html'),
  (r'^thermopompe centrale|^thermopompes centrales', 'thermopompes-centrales.html'),

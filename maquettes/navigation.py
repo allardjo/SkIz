@@ -15,7 +15,7 @@ MENUS = [
  ('Résidentiel', [
     ('Chauffer et climatiser', [('Thermopompe murale', 'thermopompes-murales'), ('Climatiseur mural', 'climatiseur-mural-thermopompe'), ('Thermopompe multizone', 'thermopompes-multizones'), ('Thermopompe centrale', 'thermopompes-centrales'), ('Géothermie', 'geothermie')]),
     ('Chauffage', [('Fournaises électriques', 'fournaises-electriques'), ('Chauffage d’appoint', 'chauffage-auxiliaire-joliette'), ('Planchers radiants', 'planchers-radiants'), ('Tout le résidentiel', 'residentiel')]),
-    ('Qualité de l’air', [('Échangeurs d’air', 'echangeurs-d-air'), ('Purificateurs d’air', 'purificateurs-d-air'), ('Humidificateurs', 'guide-humidificateur'), ('Boutique de filtres', 'boutique'), ('Quelle solution choisir?', 'qualite-de-l-air')])],
+    ('Qualité de l’air', [('Échangeurs d’air', 'echangeurs-d-air'), ('Purificateurs d’air', 'purificateurs-d-air'), ('Humidificateurs', 'humidificateurs'), ('Boutique de filtres', 'boutique'), ('Quelle solution choisir?', 'qualite-de-l-air')])],
     ('Murale ou centrale?', 'Comparez les systèmes selon votre maison.', 'choisir', 'residentiel')),
  ('Commercial', [
     ('Nos métiers', [('Ventilation commerciale', 'ventilation-commerciale-joliette'), ('Réfrigération commerciale', 'refrigeration-commerciale-joliette'), ('Ferblanterie', 'ferblanterie-joliette')]),

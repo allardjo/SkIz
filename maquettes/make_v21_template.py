@@ -236,7 +236,7 @@ rep('<a class="guide reveal d1" href="#">', '<a class="guide reveal d1" href="/r
 rep('<a class="guide reveal d2" href="#">', '<a class="guide reveal d2" href="/quel-est-meilleur-humidificateur-pour-maison/">')
 rep('<a class="btn btn-b" href="#">Voir les postes ', '<a class="btn btn-b" href="/carrieres/">Voir les postes ')
 rep('<a class="poste" href="#">', '<a class="poste" href="/carrieres/">', 3)
-rep('<a href="#">Thermopompes et climatisation', '<a href="/climatiseur-mural-air-climatise-thermopompe-joliette/">Thermopompes et climatisation')
+rep('<a href="#">Thermopompes et climatisation', '<a href="/produits/climatisation-lanaudiere/">Thermopompes et climatisation')
 rep('<a href="#">Chauffage', '<a href="/produits/chauffage/">Chauffage')
 rep('<a href="#">Ventilation et qualité de l\'air', '<a href="/produits/qualite-de-lair/">Ventilation et qualité de l\'air')
 rep('<a href="#">Réparation et dépannage', '<a href="/services/reparation-thermopompe-climatiseur-joliette/">Réparation et dépannage')

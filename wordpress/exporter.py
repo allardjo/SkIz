@@ -15,10 +15,11 @@ DOM, IMG = 'https://cbedard.com', '/wp-content/themes/bedard-performance/img/'
 FEUILLES = {'choisir': 'standard', 'thermopompes-murales': 'produits', 'reparation-thermopompe-climatiseur-joliette': 'services', 'climatiseur-mural-thermopompe': 'pilier',
             'commercial': 'commercial', 'contact-climatisation-joliette': 'contact', 'avis': 'avis', 'carrieres': 'carrieres', 'ferblanterie-joliette': 'ferblanterie',
             'index': 'accueil', 'refrigeration-commerciale-joliette': 'refrigeration'}
-ARTICLES = {'/air-climatise-mural-a-quel-prix-sattendre/', '/remplacer-thermopompe-a-quel-prix/', '/quel-est-meilleur-humidificateur-pour-maison/'}
+ARTICLES = {'/air-climatise-mural-a-quel-prix-sattendre/', '/remplacer-thermopompe-a-quel-prix/', '/quel-est-meilleur-humidificateur-pour-maison/',
+            '/tout-savoir-sur-differents-types-systemes-chauffage/', '/choisir-meilleur-purificateur-dair/',
+            '/quel-est-le-meilleur-systeme-de-ventilation-residentiel/', '/echangeur-dair-au-quebec-utilisation-et-entretien/'}
 URLS = {f: u for u, f in re.findall(r'^    "(/[^"]*)": "([^"]+)"', (SITE / 'maquettes/build_offline.py').read_text(encoding='utf-8'), re.M)}
-URLS.update({'purificateurs-d-air.html': '/produits/qualite-de-lair/purificateurs-dair/', 'climatiseurs-centraux.html': '/produits/climatisation-lanaudiere/climatiseur-central/',
-             'conditions-utilisation.html': '/conditions-dutilisation/', 'politique-de-confidentialite.html': '/politique-de-confidentialite/'})
+URLS['politique-de-confidentialite.html'] = '/politique-de-confidentialite/'
 pages = {f.name: f.read_text(encoding='utf-8') for f in sorted(SRC.glob('*.html')) if f.name != 'plan-du-site.html'}
 for n, h in pages.items():
     if c := re.search(r'rel="canonical" href="https://cbedard\.com([^"]+)"', h): URLS[n] = c[1]
@@ -147,7 +148,7 @@ for nom, h in pages.items():
         if nom == 'blogue.html': corps = re.sub(r'<div class="lies">.*?</div>(?=</div></section>)', '[bpt_articles]', corps, flags=re.S); assert '[bpt_articles]' in corps
         fil = re.search(r'<nav class="fil".*?<b>(.*?)</b>', corps, re.S)
         p.update(titre=H.unescape(fil[1]) if fil else 'Accueil', extrait='', pastille='', contenu=sections(corps, nom))
-    if court := {'services.html': 'Services', 'chauffage.html': 'Chauffage', 'qualite-de-l-air.html': 'Qualité de l’air'}.get(nom): p['court'] = court
+    if court := {'services.html': 'Services', 'chauffage.html': 'Chauffage', 'climatisation.html': 'Climatisation', 'qualite-de-l-air.html': 'Qualité de l’air'}.get(nom): p['court'] = court
     hero = next((re.search(r'--img-([a-z]+):url\((img/[^)]+)\)', s) for s in styles(h)[1:] if s.startswith('@media(max-width:640px){:root{--img-')), None)
     if hero:
         plein = re.search(rf'--img-{hero[1]}:url\((img/[^)]+)\)', styles(h)[0])[1]; p['hero'] = {'var': hero[1], 'photo': plein, 'mobile': hero[2]}

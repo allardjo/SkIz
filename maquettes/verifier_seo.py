@@ -18,8 +18,7 @@ def err(ok, msg):
 pages, stubs, liens = {}, {}, Counter()
 SITE_URLS = dict(re.findall(r'^    "(/[^"]*)": "([^"]+)"', (SITE / 'maquettes/build_offline.py').read_text(encoding='utf-8'), re.M))
 STUB_URL = {f: u for u, f in SITE_URLS.items()}
-STUB_URL.update({'purificateurs-d-air.html': '/produits/qualite-de-lair/purificateurs-dair/', 'climatiseurs-centraux.html': '/produits/climatisation-lanaudiere/climatiseur-central/',
-                 'conditions-utilisation.html': '/conditions-dutilisation/', 'politique-de-confidentialite.html': '/politique-de-confidentialite/'})
+STUB_URL['politique-de-confidentialite.html'] = '/politique-de-confidentialite/'
 for f in sorted(DIST.glob('*.html')):
     h = f.read_text(encoding='utf-8'); head = h[:h.index('</head>')]
     if f.name != 'plan-du-site.html':

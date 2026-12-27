@@ -84,7 +84,7 @@ PAGES = {
    + '<h3>L’humidificateur central à évaporation</h3>' + P('Aussi appelé humidificateur à rideau d’eau. L’air des conduits traverse un tampon mouillé et se charge d’humidité. C’est simple et peu énergivore, mais l’appareil a besoin d’air chaud pour bien travailler. Il est donc moins efficace avec une thermopompe, qui souffle un air plus tiède qu’une fournaise.')
    + '<h3>L’humidificateur central à vapeur</h3>' + P('Il fait bouillir l’eau et envoie la vapeur dans les conduits. Il ne dépend pas de la température de l’air : il fonctionne aussi bien avec une ' + L('thermopompes-centrales', 'thermopompe centrale') + ' qu’avec une fournaise. Il consomme plus d’électricité et coûte plus cher à l’achat, mais c’est le plus rapide et le plus précis.')),
   ('modele', 'Notre choix', 'Le modèle que nous installons : Thermolec Acu-Steam',
-   P('Pour un système central, nous installons l’humidificateur à vapeur Acu-Steam de Thermolec, un fabricant de Montréal. Voici pourquoi :')
+   P('Pour un système central, nous installons l’' + L('humidificateurs', 'humidificateur à vapeur Acu-Steam') + ' de Thermolec, un fabricant de Montréal. Voici pourquoi :')
    + liste(['Un humidistat mesure l’humidité et l’appareil ajuste sa production tout seul.', 'L’élément chauffant est autonettoyant et le réservoir se retire sans toucher à l’électricité ni à la plomberie.', 'Plusieurs capacités sont offertes, jusqu’à 12,8 lb de vapeur par heure.', 'La garantie du fabricant couvre 2 ans les composants électriques, 5 ans le réservoir et 10 ans les éléments.'])
    + P('La bonne capacité dépend du volume de la maison et de son étanchéité. Une maison ancienne, où l’air s’infiltre, en demande plus qu’une maison neuve de la même taille.')),
   ('entretien', 'Entretien', 'Comment entretenir votre humidificateur',
@@ -129,7 +129,7 @@ PAGES = {
   'Quel système de chauffage pour votre maison?',
   'Tout part d’une question : avez-vous des conduits? Voici les systèmes que nous installons à Joliette et dans Lanaudière.', 'Chauffage résidentiel', [
   ('comparer', 'Comparer les systèmes', 'Comparer les systèmes de chauffage',
-   table(['Système', 'Conduits', 'Climatise aussi', 'Idéal pour'], [
+   P('Vous voulez d’abord comprendre comment fonctionne chaque type? ' + L('types-chauffage', 'Lisez notre guide des systèmes de chauffage') + '.') + table(['Système', 'Conduits', 'Climatise aussi', 'Idéal pour'], [
     [L('thermopompes-murales', 'Thermopompe murale'), 'Non', 'Oui', 'Une maison à plinthes électriques'],
     [L('thermopompes-centrales', 'Thermopompe centrale'), 'Oui', 'Oui', 'Une maison déjà à air pulsé'],
     [L('fournaises-electriques', 'Fournaise'), 'Oui', 'Non', 'Le chauffage principal, seul ou avec une thermopompe'],
@@ -295,17 +295,21 @@ PAGES = {
    table(['Ce que vous remarquez', 'La solution à regarder'], [
     ['Buée dans les fenêtres l’hiver, odeurs qui restent', L('echangeurs-d-air', 'Échangeur d’air')],
     ['Poussière, pollen, particules', L('purificateurs-d-air', 'Purificateur d’air') + ' ou meilleur filtre'],
-    ['Air sec, peau et gorge irritées l’hiver', L('guide-humidificateur', 'Humidificateur')],
-    ['Sous-sol humide l’été', 'Déshumidificateur']])),
+    ['Air sec, peau et gorge irritées l’hiver', L('humidificateurs', 'Humidificateur')],
+    ['Sous-sol humide l’été', L('humidificateurs', 'Déshumidificateur')]])),
   ('renouveler', 'Renouveler l’air', 'Renouveler l’air avec un échangeur d’air',
-   P('Une maison bien isolée garde sa chaleur, mais aussi son air vicié. L’échangeur d’air évacue cet air et le remplace par de l’air extérieur, en récupérant une partie de la chaleur. Nous installons les ' + L('echangeurs-d-air', 'échangeurs d’air Aldes') + ', en modèles VRC et VRE.')),
+   P('Une maison bien isolée garde sa chaleur, mais aussi son air vicié. L’échangeur d’air évacue cet air et le remplace par de l’air extérieur, en récupérant une partie de la chaleur. Nous installons les ' + L('echangeurs-d-air', 'échangeurs d’air Aldes') + ', en modèles VRC et VRE. ' + L('guide-ventilation', 'Quel système de ventilation choisir?') + ' ' + L('guide-echangeur-air', 'Comment utiliser et entretenir le vôtre') + '.')),
   ('filtrer', 'Filtrer l’air', 'Filtrer l’air qui circule déjà',
-   P('Un filtre ou un ' + L('purificateurs-d-air', 'purificateur') + ' retient les particules, mais n’apporte pas d’air neuf. Les deux solutions se complètent. Pour commander le bon filtre, relevez les dimensions inscrites sur le cadre du filtre actuel et le modèle de votre appareil.')
+   P('Un filtre ou un ' + L('purificateurs-d-air', 'purificateur') + ' retient les particules, mais n’apporte pas d’air neuf. Les deux solutions se complètent. ' + L('guide-purificateur', 'Comment choisir un purificateur') + '. Pour commander le bon filtre, relevez les dimensions inscrites sur le cadre du filtre actuel et le modèle de votre appareil.')
    + '<div class="cta-ligne"><a class="btn btn-m" href="boutique.html">Voir la boutique de filtres</a></div>'),
   ('humidite', 'Contrôler l’humidité', 'Garder un bon taux d’humidité',
    P('Trop sec, l’air irrite la gorge et fait craquer le bois. Trop humide, il favorise la condensation et la moisissure. Un humidificateur central se raccorde à un système à air pulsé; un appareil portatif traite une seule pièce. ' + L('guide-humidificateur', 'Lire notre guide sur les humidificateurs') + '.')),
   ], []),
 }
+
+# suite des pages, dans contenus.py (qui utilise les fonctions définies plus haut)
+import contenus
+URLS.update(contenus.URLS); ARTICLES.update(contenus.ARTICLES); PAGES.update(contenus.PAGES)
 
 FORM = '''<form class="devis-carte mini reveal d1" id="soumission" action="#" onsubmit="return false"><h2>Soumission rapide</h2><p class="sous">Un spécialiste vous rappelle rapidement.</p>
 <div class="champ"><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom"></div><div class="champ"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="450 000-0000"></div>
