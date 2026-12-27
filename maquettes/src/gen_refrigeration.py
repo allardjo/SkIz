@@ -85,7 +85,6 @@ body=f'''<main>
     <p class="reveal d1">Des techniciens spécialisés et qualifiés, toujours à l'affût des nouvelles technologies pour mieux vous servir.</p>
   </div>
   <div class="metiers metiers-6">{cartes}</div>
-  <p class="placeholder reveal">[Types d'équipements à confirmer pour la liste détaillée : chambres froides, comptoirs réfrigérés, systèmes centralisés, etc.]</p>
 </div></section>
 
 <!-- ================= URGENCE ================= -->
@@ -141,15 +140,6 @@ body=f'''<main>
     <a class="btn btn-b" href="#soumission">Demander une soumission {ARROW}</a>
     <a class="lien lien-clair" href="tel:+14507539426" data-track="call_tracking">Ou appelez le {TEL} {ARROW}</a>
   </aside>
-</div></section>
-
-<!-- ================= RÉALISATIONS ================= -->
-<section><div class="wrap">
-  <div class="programmes reveal">
-    <span class="eyebrow">Réalisations</span>
-    <h2>Projets de réfrigération récents</h2>
-    <p>Projets commerciaux, industriels et institutionnels livrés par Bédard, avec photos, type d'équipement, ville et travaux réalisés. <em>[À fournir : 3 à 6 projets avec l'autorisation des clients; licences et certifications (RBQ, CCQ, certificat de frigoriste) à afficher ici]</em></p>
-  </div>
 </div></section>
 
 <!-- ================= FAQ ================= -->

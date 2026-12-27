@@ -90,7 +90,7 @@ body=f'''<main>
   <div>
     <span class="eyebrow">Pièces et conduits</span>
     <h2 class="reveal">Des pièces adaptées à chaque réseau</h2>
-    <p class="reveal d1" style="color:var(--doux);font-size:1.12rem;margin:1.2rem 0 1.6rem;max-width:34em">Chaque bâtiment a son parcours d'air. Nos ferblantiers installent et ajustent les sections droites, les transitions et les raccords. Pour un besoin particulier, nous faisons fabriquer la pièce sur mesure. <em>[liste des pièces à valider]</em></p>
+    <p class="reveal d1" style="color:var(--doux);font-size:1.12rem;margin:1.2rem 0 1.6rem;max-width:34em">Chaque bâtiment a son parcours d'air. Nos ferblantiers installent et ajustent les sections droites, les transitions et les raccords. Pour un besoin particulier, nous faisons fabriquer la pièce sur mesure.</p>
     <ul class="liste-check reveal d2">
       <li>Sections droites de conduits</li>
       <li>Transitions et changements de dimension</li>
@@ -105,7 +105,7 @@ body=f'''<main>
   <div>
     <span class="eyebrow">Réalisation</span>
     <h2 class="reveal">Des conduits installés avec précision</h2>
-    <p class="reveal d1" style="color:var(--doux);font-size:1.12rem;margin:1.2rem 0 1.6rem;max-width:34em">Conduits galvanisés installés dans un bâtiment : le résultat du travail de nos ferblantiers, de la prise de mesures à la pose. <em>[À compléter : nom ou type du projet, ville, travaux réalisés]</em></p>
+    <p class="reveal d1" style="color:var(--doux);font-size:1.12rem;margin:1.2rem 0 1.6rem;max-width:34em">Conduits galvanisés installés dans un bâtiment : le résultat du travail de nos ferblantiers, de la prise de mesures à la pose.</p>
     <a class="btn btn-m reveal d2" href="#soumission">Discuter de votre projet {ARROW}</a>
   </div>
   <div class="photo-fer reveal">{{{{PHOTO:fer}}}}</div>

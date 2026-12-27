@@ -84,7 +84,7 @@ body=f'''<main>
   <div class="publics">
     <div class="public reveal"><b>Commerces et industries</b><span>Bâtiments commerciaux et industriels : réfrigération, ventilation, climatisation et entretien.</span></div>
     <div class="public reveal d1"><b>Institutions</b><span>Bâtiments institutionnels : systèmes de ventilation et de confort adaptés à leurs exigences.</span></div>
-    <div class="public reveal d2"><b>Entrepreneurs et gestionnaires</b><span>Un partenaire pour la conception, la coordination avec les chargés de projet et l'installation. <em>[à valider]</em></span></div>
+    <div class="public reveal d2"><b>Entrepreneurs et gestionnaires</b><span>Un partenaire pour la conception, la coordination avec les chargés de projet et l'installation.</span></div>
   </div>
 </div></section>
 
@@ -112,15 +112,6 @@ body=f'''<main>
     <li class="reveal d1"><b>Dépannage 24 h</b><br>Ventilation, réfrigération, climatisation et chauffage.</li>
     <li class="reveal d2"><b>Nettoyage des systèmes</b><br>Ventilation, unités, échangeurs d'air et conduits.</li>
   </ul>
-</div></section>
-
-<!-- ================= RÉALISATIONS ================= -->
-<section><div class="wrap">
-  <div class="programmes reveal">
-    <span class="eyebrow">Réalisations</span>
-    <h2>Quelques projets de référence</h2>
-    <p>Section réservée aux projets commerciaux, industriels et institutionnels livrés par Bédard, avec photos, type de bâtiment, ville et travaux réalisés. <em>[À fournir : 3 à 6 projets, avec l'autorisation des clients; licences et certifications (RBQ, CCQ) à afficher ici]</em></p>
-  </div>
 </div></section>
 
 <!-- ================= FAQ ================= -->

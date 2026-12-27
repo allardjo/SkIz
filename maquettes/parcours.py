@@ -275,7 +275,7 @@ PAGES = {
   'Bédard, à Joliette depuis 1983',
   'Plus de 65 employés au service des maisons, des commerces et des institutions de Lanaudière.', 'Notre entreprise', [
   ('equipe', 'Notre équipe', 'Une seule équipe, du premier appel à l’entretien',
-   P('Frigoristes, ferblantiers, dessinateurs, chargés de projets, magasiniers et personnel administratif : plus de 65 personnes travaillent chez Bédard. <b>Nos propres employés réalisent les installations, sans sous-traitance.</b> Vous savez donc qui entre chez vous et qui appeler après les travaux.')
+   P('Frigoristes, ferblantiers, dessinateurs, chargés de projets, magasiniers et personnel administratif : plus de 65 personnes travaillent chez Bédard. <b>Nos propres employés réalisent les installations, sans sous-traitance.</b> Seule exception : le forage d’un projet de ' + L('geothermie', 'géothermie') + ', confié à un foreur spécialisé. Vous savez donc qui entre chez vous et qui appeler après les travaux.')
    + P('Vous aimeriez vous joindre à nous? ' + L('carrieres', 'Voir les postes ouverts') + '.')),
   ('histoire', 'Notre histoire', 'Plus de 40 ans dans Lanaudière',
    '<ul class="frise-c"><li><b>1983</b><span>L’entreprise devient concessionnaire exclusif des produits Carrier pour Lanaudière.</span></li><li><b>2005</b><span>Elle est recommandée par CAA-Québec.</span></li><li><b>2006</b><span>Acquisition de Service de chauffage Harnois.</span></li><li><b>2009</b><span>Elle devient concessionnaire agréé des produits Mitsubishi.</span></li><li><b>2012</b><span>Déménagement au 304, boulevard de l’Industrie, dans des locaux construits pour l’entreprise.</span></li><li><b>2026</b><span>Plus de 65 employés, et une nouvelle image : Bédard Performance thermique.</span></li></ul>'),

@@ -96,7 +96,7 @@ def serie_card(nom, sous_titre, types, marque, froid=None, extra=None, E=None, e
     for k, v in (extra or []): rows.append((k, v))
     f = fiche(E)
     lien = f'<a class="lien-fiche" href="{esc(f)}" target="_blank" rel="noopener">Fiche technique du fabricant (PDF) {ARROW_I}</a>' if f else ''
-    badge = f'<span class="badge-froid">{froid}</span>' if froid else ''
+    badge = f'<span class="badge-froid">{"Limite " if "°C" in froid else ""}{froid}</span>' if froid else ''
     dl = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
     mod = modeles_html(E, colonnes, marque) if modeles else ''
     ids = []
@@ -160,8 +160,8 @@ FINAL = f'''<div class="final"><div class="wrap">
 </main>
 '''
 # Avant publication, vérifier les caractéristiques et garanties avec les fiches des fabricants.
-NOTE_CATALOGUE = '<p class="note-valider reveal">Capacités, températures d’utilisation et garanties tirées de notre catalogue; cotes d’efficacité maximales publiées par les fabricants, selon le modèle. Les fiches techniques font foi. <em>[À valider contre les fiches avant publication]</em></p>'
-NOTE_ALDES = '<p class="note-valider reveal">Débits et efficacités de récupération tirés de notre catalogue; les fiches techniques des modèles font foi. <em>[À valider contre les fiches avant publication]</em></p>'
+NOTE_CATALOGUE = '<p class="note-valider reveal">Capacités, limites de froid et garanties tirées de notre catalogue; cotes d’efficacité maximales publiées par les fabricants, selon le modèle. Certaines garanties de pièces demandent un enregistrement dans les délais du fabricant. La fiche technique du modèle choisi fait foi.</p>'
+NOTE_ALDES = '<p class="note-valider reveal">Débits maximaux et efficacités de récupération mesurées à 0 °C, selon les fiches d’Aldes. Les deux varient avec les conduits et le réglage de l’appareil.</p>'
 def brand_block(marque, resume, cartes):
     return f'<div class="marque-bloc"><div class="marque-titre"><h3>{marque}</h3><span>{resume}</span></div><div class="series">{"".join(cartes)}</div></div>'
 def jsonld(url, nom, desc, fil_nom, qa, series_noms):
@@ -257,7 +257,7 @@ conditions = [
 ]
 qa_mur = [
     ('Quelle est la différence entre une thermopompe murale et un climatiseur mural?', 'On dit souvent « climatiseur mural » par habitude, mais pratiquement tous les appareils muraux que nous installons sont des thermopompes. Les deux rafraîchissent la pièce en été. La thermopompe peut aussi la chauffer. Un climatiseur mural conçu uniquement pour le refroidissement ne le permet pas. <a class="lien" href="/produits/climatisation-lanaudiere/climatiseur-mural/">Voir les climatiseurs muraux, refroidissement seulement</a>'),
-    ('Une thermopompe murale peut-elle chauffer par grand froid?', f'Oui, selon le modèle. Chaque série annonce une température minimale d’utilisation en chauffage, de -15 °C à -37 °C dans notre gamme. Le rendement baisse avec le froid, comme pour toute thermopompe; nous évaluons chez vous si un chauffage d’appoint est utile.'),
+    ('Une thermopompe murale peut-elle chauffer par grand froid?', f'Oui, selon le modèle. Dans notre gamme, la limite va de -15 °C à -37 °C selon la série. À cette température, l’appareil arrête de chauffer, puis redémarre quand il fait moins froid. Sa puissance baisse bien avant ce point; nous évaluons chez vous si un chauffage d’appoint est utile.'),
     ('Mitsubishi, Carrier ou Daikin : quelle marque choisir?', 'Les trois marques sont offertes et le bon choix dépend du froid à affronter, de la superficie à desservir, du budget et de la garantie. Nous recommandons un modèle après avoir évalué votre maison, pas avant.'),
     ('Quelle capacité choisir pour une thermopompe murale?', 'Deux pièces de même superficie peuvent avoir des besoins différents. Une grande fenêtre orientée au sud, un plafond haut ou une porte souvent fermée changent le choix de la puissance et de l’emplacement.'),
     ('Combien coûte une thermopompe murale installée?', 'Pour une unité simple zone installée, comptez {{P_MUR}}, selon la capacité ({{P_MUR_LISTE}}). {{P_COND}} Une photo du mur envisagé et du panneau électrique aide notre équipe à préparer la soumission.'),
@@ -269,9 +269,9 @@ corps_cap = '''<div class="deux-col">
 </div>'''
 body = (hero('Thermopompes murales', 'Mitsubishi · Carrier · Daikin', 'Thermopompes murales à <em>Joliette</em>',
              '<b>Aussi appelées climatiseurs muraux, elles chauffent et climatisent sans conduits.</b> Nos employés installent les thermopompes murales Mitsubishi, Carrier et Daikin à Joliette et dans Lanaudière.',
-             [('Séries offertes', str(n_series)), ('Marques', '3'), ('Capacités', f'{caps[0]:,}'.replace(',', NB) + f'{NB}à{NB}' + f'{caps[-1]:,}'.replace(',', NB) + f'{NB}BTU'), ('Froid supporté', f'jusqu’à -{froids[0]}{NB}°C')],
+             [('Séries offertes', str(n_series)), ('Marques', '3'), ('Capacités', f'{caps[0]:,}'.replace(',', NB) + f'{NB}à{NB}' + f'{caps[-1]:,}'.replace(',', NB) + f'{NB}BTU'), ('Limite de froid', f'jusqu’à -{froids[0]}{NB}°C')],
              'Gamme simple zone de notre catalogue, relevé de novembre 2026.', 'Notre gamme en bref')
-        + section('Choisir selon le froid', 'Quelle température d’utilisation vous faut-il?', 'Température minimale d’utilisation en chauffage annoncée par le fabricant.', f'<div class="bandes-froid">{band_html}</div>')
+        + section('Choisir selon le froid', 'Jusqu’à quel froid l’appareil doit-il chauffer?', 'La limite de froid est la température où l’appareil cesse de chauffer, ou la plus basse que le fabricant annonce. Sa puissance baisse bien avant ce point : gardez un chauffage d’appoint.', f'<div class="bandes-froid">{band_html}</div>')
         + section('Notre gamme', 'Les séries de thermopompes murales que nous installons', 'Chaque série existe en plusieurs capacités. Nous choisissons avec vous le modèle qui convient.', corps_series + NOTE_CATALOGUE, cls='fond-beige')
         + section('Bien choisir', 'Capacité et nombre de zones', '', corps_cap)
         + faq('Thermopompes murales : vos questions', qa_mur)
@@ -329,7 +329,7 @@ qa_mz = [
 ]
 body = (hero('Thermopompes multizones', 'Mitsubishi · Carrier · Daikin', 'Thermopompes <em>multizones</em> et unités intérieures au choix',
              '<b>Une seule unité extérieure, plusieurs zones à régler séparément.</b> Murales, consoles, cassettes ou gainables : on choisit le bon type d’unité pour chaque pièce.',
-             [('Zones par système', f'{zm[0]} à {zm[-1]}'), ('Marques', '3'), ('Types d’unités', '4'), ('Froid supporté', f'jusqu’à -{max(int(num(x.get("froid"))) for x in E_mxz)}{NB}°C')],
+             [('Zones par système', f'{zm[0]} à {zm[-1]}'), ('Marques', '3'), ('Types d’unités', '4'), ('Limite de froid', f'jusqu’à -{max(int(num(x.get("froid"))) for x in E_mxz)}{NB}°C')],
              'Gamme multizone de notre catalogue, relevé de novembre 2026.', 'Multizone en bref')
         + section('Nos systèmes', 'Les séries multizones que nous installons', 'Une unité extérieure, plusieurs unités intérieures.', corps_mz + NOTE_CATALOGUE, cls='fond-beige')
         + section('Choisir le bon type', 'Quelle unité intérieure pour chaque pièce?', 'Les types d’unités intérieures de notre catalogue.', tbl + tab_modeles_types())
@@ -400,7 +400,7 @@ qa_ce = [
 ]
 body = (hero('Thermopompes centrales', 'Carrier · Daikin · Mitsubishi', 'Thermopompes centrales à <em>Joliette</em>',
              '<b>Votre maison est chauffée à air pulsé?</b> Nos employés évaluent vos conduits et votre fournaise pour choisir une thermopompe centrale qui distribue l’air dans les pièces desservies.',
-             [('Séries offertes', str(sum(len(v) for v in ce.values()))), ('Marques', '3'), ('Capacités', f'{caps_ce[0]:,}'.replace(',', NB) + f'{NB}à{NB}' + f'{caps_ce[-1]:,}'.replace(',', NB) + f'{NB}BTU'), ('Froid supporté', f'jusqu’à -30{NB}°C')],
+             [('Séries offertes', str(sum(len(v) for v in ce.values()))), ('Marques', '3'), ('Capacités', f'{caps_ce[0]:,}'.replace(',', NB) + f'{NB}à{NB}' + f'{caps_ce[-1]:,}'.replace(',', NB) + f'{NB}BTU'), ('Limite de froid', f'jusqu’à -30{NB}°C')],
              'Gamme centrale de notre catalogue, relevé de novembre 2026.', 'Notre gamme en bref')
         + section('Notre gamme', 'Les thermopompes centrales que nous installons', 'Chaque série existe en plusieurs capacités.', corps_ce + NOTE_CATALOGUE, cls='fond-beige')
         + section('Accessoires', 'Ce qui complète une thermopompe centrale', 'Cabinets, serpentins, éléments électriques et thermostats de notre catalogue.', acc)
@@ -426,8 +426,8 @@ acc_al = f'<div class="acc-grille acc-3">{ctls}</div>'
 qa_al = [
     ('VRC ou VRE : lequel choisir?', 'Le VRC récupère la chaleur; le VRE récupère la chaleur et une partie de l’humidité. Nous recommandons selon l’humidité de la maison, le nombre d’occupants et le système de chauffage.'),
     ('Quelle capacité (pi³/min) me faut-il?', f'Nos modèles vont de {min(int(num(x["cap"])) for x in ald)} à {max(int(num(x["cap"])) for x in ald)}{NB}pi³/min. La bonne capacité dépend de la superficie, du nombre de pièces et de chambres : nous la calculons chez vous.'),
-    ('Les échangeurs Aldes sont-ils homologués Energy Star?', 'Notre catalogue les indique comme homologués Energy Star. <em>[À valider contre les fiches des modèles]</em>'),
-    ('Comment entretenir un échangeur d’air?', 'Les filtres se nettoient ou se remplacent régulièrement, et le noyau s’entretient une à deux fois par an. Nous offrons l’entretien et vendons des filtres Aldes dans notre boutique. <em>[Fréquence à valider]</em>'),
+    ('Les échangeurs Aldes sont-ils acceptés par Novoclimat?', 'Oui, ces modèles Aldes figurent sur la <a class="lien" href="https://cdn-contenu.quebec.ca/cdn-contenu/environnement/transition-energetique/residentiel-novoclimat/liste-ventilateurs-admissibles-novoclimat.pdf" target="_blank" rel="noopener">liste des ventilateurs admissibles à Novoclimat</a>, mise à jour en juillet 2026. Vérifiez la version exacte de l’appareil et la région : certains modèles ne sont pas admissibles dans les régions les plus froides.'),
+    ('Comment entretenir un échangeur d’air?', 'Vérifiez les filtres tous les un à trois mois et faites un entretien complet une fois par an, selon le manuel de votre modèle. <a class="lien" href="/echangeur-dair-au-quebec-utilisation-et-entretien/">Lire notre guide d’utilisation et d’entretien</a>.'),
 ]
 body = (hero('Échangeurs d’air', 'Aldes · VRC et VRE', 'Échangeurs d’air à <em>Joliette</em>',
              '<b>Un air neuf et sain dans toute la maison, sans perdre la chaleur.</b> Nous installons les échangeurs d’air Aldes, avec récupération de chaleur (VRC) ou d’énergie (VRE).',

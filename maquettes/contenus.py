@@ -200,10 +200,15 @@ PAGES = {
     ['Condition', 'Un forage ou une tranchée', 'Un puits au débit suffisant et une eau de bonne qualité'],
     ['Entretien', 'Plus simple', 'Dépend de la qualité de l’eau']])
    + P('Le forage est encadré par la réglementation québécoise, et un permis municipal est habituellement requis. Informez-vous auprès de votre municipalité avant de fixer une date.')),
-  ('appareils', 'Nos appareils', 'Les thermopompes géothermiques : Carrier et Hydron',
-   '<h3>Carrier</h3>' + liste(['De 2 à 6 tonnes, soit 24 000 à 72 000 BTU/h.', 'Compresseur à deux étages et ventilateur à vitesse variable.', 'COP de chauffage jusqu’à 4,7 en boucle fermée et 5,1 en boucle ouverte, selon le modèle.', 'Préchauffage de l’eau domestique en option.', 'Installation verticale ou horizontale.'])
-   + '<h3>Hydron</h3>' + liste(['Préchauffage de l’eau domestique de série.', 'Ventilateur à moteur ECM et contrôleur numérique.', 'Compresseur et échangeur isolés, pour réduire le bruit.', 'Cabinet à plusieurs positions.'])
-   + P('Un COP de 4,7 veut dire 4,7 kWh de chaleur pour 1 kWh d’électricité, dans les conditions d’essai du fabricant. La soumission précise le modèle, son rendement et ses garanties.')),
+  ('qui', 'Qui fait quoi', 'Qui fait quoi dans votre projet?',
+   table(['Étape', 'Par qui'], [
+    ['Évaluation de la maison et choix de l’appareil', 'Bédard'], ['Forage', '<b>Un foreur externe spécialisé</b>'], ['Installation et mise en marche de l’appareil', 'Bédard'], ['Entretien et réparation de l’appareil', 'Bédard']])
+   + P('Le forage est un métier à part, avec sa propre machinerie. C’est la seule étape que nos équipes ne font pas elles-mêmes, et la soumission le précise.')),
+  ('appareils', 'Nos appareils', 'Les thermopompes géothermiques Carrier',
+   P('Nous installons les thermopompes géothermiques Carrier. L’appareil se place à l’intérieur, là où irait une fournaise, et utilise les conduits de la maison. Rien ne paraît dehors, et il n’y a pas de ventilateur dans la cour.')
+   + P('Voici ce qu’il faut comparer d’un modèle à l’autre :')
+   + liste(['<b>La capacité,</b> calculée selon les pertes de chaleur de la maison.', '<b>Le COP :</b> la chaleur produite pour chaque kWh d’électricité. Un COP de 4 veut dire 4 kWh de chaleur pour 1 kWh consommé, dans les conditions d’essai.', '<b>Le compresseur :</b> à plusieurs vitesses, il tient une température plus stable.', '<b>Le préchauffage de l’eau domestique,</b> selon le modèle.'])
+   + P('La gamme Carrier évolue. La soumission précise le modèle offert, son rendement et ses garanties.')),
   ('cout', 'Coût et aide financière', 'Combien coûte la géothermie?',
    P('Plus cher à l’installation qu’une thermopompe à air, parce que le forage s’ajoute à la mécanique. Le prix dépend de la profondeur à forer, du type de sol, de la capacité requise et des conduits. Il n’y a pas de prix sérieux sans visite.')
    + P('Hydro-Québec offre une aide financière pour les thermopompes géothermiques admissibles. Les montants et les conditions changent : consultez le ' + EXT(LOGISVERT, 'programme LogisVert') + ' avant de signer quoi que ce soit.')
@@ -364,7 +369,7 @@ PAGES = {
    + table(['Tonnes', 'BTU/h'], [['1,5', '18 000'], ['2', '24 000'], ['3', '36 000'], ['4', '48 000'], ['5', '60 000']])
    + P('Ne vous fiez pas à une règle du pouce au pied carré. L’orientation, les fenêtres, l’isolation et les conduits changent la réponse. Un appareil trop gros démarre et arrête sans cesse, et laisse la maison humide.')),
   ('marques', 'Les marques', 'Les marques que nous proposons',
-   P('Nous travaillons avec Carrier, Daikin, Mitsubishi et Amana. Chez Mitsubishi, le système central Zuba est une thermopompe. Le bon modèle dépend surtout de sa compatibilité avec votre fournaise et votre serpentin.')
+   P('Nous travaillons avec Carrier, Daikin et Mitsubishi. Chez Mitsubishi, le système central Zuba est une thermopompe. Le bon modèle dépend surtout de sa compatibilité avec votre fournaise et votre serpentin.')
    + P('Comparez les appareils avec la cote <b>SEER2</b>, la norme d’essai actuelle. Un ancien chiffre SEER paraît plus élevé pour un même appareil : on ne peut pas comparer les deux.')),
   ('prix', 'Ce qui fait le prix', 'Ce qui fait varier le prix',
    liste(['La capacité et l’efficacité de l’appareil.', 'Le serpentin : à conserver ou à remplacer.', 'L’état et la dimension des conduits.', 'L’alimentation électrique et l’emplacement de l’unité extérieure.'])
