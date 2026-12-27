@@ -1,0 +1,48 @@
+# Installer le nouveau site WordPress
+
+À faire d'abord sur une **copie de test** du site, jamais directement sur cbedard.com. Durée : environ 30 minutes.
+
+## 1. Avoir une copie de test
+Demander à l'hébergeur : « Créez une copie complète (staging) de cbedard.com, avec la base de données. Ne changez rien au site public. » Lui demander aussi une sauvegarde complète.
+
+## 2. Désactiver l'envoi réel pendant les essais
+Sur la copie seulement :
+- Contact > formulaire de soumission > Courriel : mettre votre propre adresse comme destinataire.
+- Désactiver l'extrait qui envoie les demandes au CRM, sinon les essais y créeront de fausses demandes.
+
+## 3. Installer le thème
+Apparence > Thèmes > Ajouter > Téléverser : choisir `bedard-performance.zip`, puis **Activer**. Garder pour l'instant Elementor, WooCommerce, Contact Form 7 et Yoast actifs.
+
+## 4. Importer le contenu
+Outils > **Refonte Bédard**. Lire l'aperçu : aucune ligne « ERREUR » ne doit apparaître. Cliquer **Importer le nouveau contenu**.
+- Les pages existantes gardent leur numéro et leur adresse. Rien n'est supprimé.
+- Le bouton **Remettre l'ancien contenu** annule tout. Réactiver ensuite l'ancien thème.
+- Une page modifiée à la main après l'importation n'est pas écrasée si on relance.
+
+## 5. Vérifier
+- Ouvrir les pages du menu sur ordinateur et sur téléphone.
+- Envoyer une demande par chacun des quatre formulaires : rappel, soumission (avec une photo), contact, carrières (avec un CV).
+- Ouvrir la boutique, ajouter un filtre au panier, aller jusqu'au paiement.
+- Vérifier que Google Tag Manager et le bandeau de témoins s'affichent encore.
+- Régler les éléments « à valider » listés en haut de l'administration.
+
+## Ce qui se modifie où
+| Quoi | Où |
+|---|---|
+| Prix, conditions et garantie | Prix Bédard (s'applique partout d'un coup) |
+| Menus et pied de page | Apparence > Menus |
+| Textes des pages de conseils et articles | Pages ou Articles, blocs normaux |
+| Pages dessinées (accueil, services, commercial, produits) | Pages, blocs HTML : le texte se change, la mise en page demande plus de prudence |
+| Titre et description Google | Encadré Yoast de chaque page |
+| Destinataire des courriels | Contact > formulaires |
+
+## À savoir
+- La copie de test est cachée de Google automatiquement. Le blocage tombe seul sur cbedard.com.
+- Le thème inclut déjà les modules `bedard-refonte.php` et `bedard-avis-google.php` : ne pas les copier dans `mu-plugins`.
+- Les 7 redirections 301 sont incluses. L'extension Redirection n'est pas nécessaire.
+- Les petits formulaires de rappel et de contact envoient un courriel, mais **ne créent pas encore de demande dans le CRM**. Le formulaire de soumission garde son lien actuel.
+- La politique de confidentialité est créée en brouillon : la faire valider, puis la publier. Son lien apparaîtra partout.
+- Les 12 pages pas encore réécrites gardent leur texte actuel dans le nouvel habillage. Elles dépendent encore d'Elementor.
+
+## Reconstruire le zip
+`sh maquettes/construire.sh`, puis `python3 -I wordpress/exporter.py` : écrit `dist/bedard-performance.zip`.

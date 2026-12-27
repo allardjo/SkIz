@@ -1,0 +1,51 @@
+<div class="progres" aria-hidden="true">
+<div class="actif" data-p="1">1. Projet<small>Quoi et où</small></div>
+<div data-p="2">2. Coordonnées<small>Pour vous rappeler</small></div>
+<div data-p="3">3. Détails<small>Facultatif</small></div>
+</div>
+<div class="etape-f actif" data-e="1">
+<h2>Quel est votre projet?</h2>
+<p class="sous">Choisissez le produit qui vous intéresse.</p>
+<p class="q">Pour quel produit aimeriez-vous de l'information?*</p>
+<div class="choix-rapide">{{cartes:your-produit}}</div>
+<div class="grille2">
+<div class="champ"><label for="s-ville">Ville du projet*</label>{{champ:your-ville:s-ville}}</div>
+<div class="champ"><label>Êtes-vous client chez nous?</label><div class="choix-rapide bpt-deux">{{cartes:your-client:1}}</div></div>
+</div>
+<p class="erreur" id="err1" role="alert">Choisissez un produit et indiquez la ville du projet.</p>
+<div class="soum-nav"><span></span><button class="btn btn-r" type="button" data-next="2">Continuer</button></div>
+</div>
+<div class="etape-f" data-e="2">
+<h2>Comment vous joindre?</h2>
+<p class="sous">Un spécialiste vous rappelle pour évaluer votre projet.</p>
+<div class="grille2">
+<div class="champ plein"><label for="s-nom">Prénom et nom*</label>{{champ:your-name:s-nom}}</div>
+<div class="champ"><label for="s-tel">Téléphone*</label>{{champ:your-tel:s-tel}}</div>
+<div class="champ"><label for="s-mail">Courriel*</label>{{champ:your-email:s-mail}}</div>
+</div>
+<p class="erreur" id="err2" role="alert">Entrez votre nom, un téléphone et un courriel valides.</p>
+{{reste}}
+<div class="soum-nav"><button class="btn-retour" type="button" data-next="1">← Retour</button><button class="btn btn-r" type="button" data-next="3">Continuer</button></div>
+<p class="legal">Vous pouvez aussi <a href="#" data-envoyer>envoyer votre demande maintenant</a>, sans ajouter de détails.</p>
+</div>
+<div class="etape-f" data-e="3">
+<h2>Précisez votre projet</h2>
+<p class="sous">Facultatif, mais ça nous aide à vous donner un prix plus juste.</p>
+<p class="q">Construction existante ou nouvelle construction?</p>
+<div class="choix-rapide">{{cartes:your-construction:1}}</div>
+<p class="q">Remplacement ou nouvelle installation?</p>
+<div class="choix-rapide">{{cartes:your-remplacement:1}}</div>
+<div class="grille2">
+<div class="champ plein"><label for="s-entendu">Où avez-vous entendu parler de nous?</label>{{liste:your-entendu:s-entendu:Choisir}}</div>
+<div class="champ plein"><label for="s-com">Commentaires</label>{{champ:your-commentaires:s-com}}</div>
+<div class="champ plein"><label>Photos ou plans (facultatif)</label><div class="fichier">{{fichiers}}</div></div>
+</div>
+<div class="soum-nav"><button class="btn-retour" type="button" data-next="2">← Retour</button><button class="btn btn-r" type="submit">Envoyer ma demande</button></div>
+<p class="legal">Vos renseignements personnels servent uniquement à répondre à votre demande. Consultez notre <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</p>
+</div>
+<div class="merci" id="merci" role="status">
+<div class="rond"><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+<h2>Merci, votre demande est envoyée!</h2>
+<p class="sous">Un spécialiste Bédard vous rappelle sous 24 heures ouvrables. Une urgence? Appelez-nous tout de suite.</p>
+<a class="btn btn-m" href="tel:+14507539426" data-track="call_tracking"><span class="nw">450-753-9426</span></a>
+</div>

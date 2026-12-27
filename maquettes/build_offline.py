@@ -145,10 +145,16 @@ def grouped(name, items):
     for titre, n in HUB_GROUPES[name]:
         out += f'<h3 class="groupe-titre reveal">{titre}</h3>' + cards(items[i:i + n]); i += n
     return out
+HUB_SEO = {   # adresse, titre SEO, description, H1, pastille, sous-titre
+ 'residentiel.html': ('/residentiel/', 'Chauffage et climatisation résidentielle', 'Thermopompe, chauffage, géothermie ou échangeur d’air : trouvez la solution pour votre maison à Joliette et dans Lanaudière.', 'Chauffage et climatisation pour votre maison', 'Résidentiel', 'Que voulez-vous améliorer?'),
+ 'blogue.html': ('/blogue/', 'Blogue : conseils en chauffage et climatisation', 'Prix, comparaisons et conseils d’entretien : les guides de Bédard pour choisir votre thermopompe, votre chauffage ou votre humidificateur.', 'Conseils en chauffage et climatisation', 'Blogue', 'Nos articles et guides'),
+}
 PAGES = {}   # nom -> html
 for name, (h1, lead, intro, items) in HUBS.items():
-    body = hero(h1, lead, 'Page hub (maquette)', h1) + f'<section><div class="wrap"><div class="tete"><div><span class="eyebrow">Explorer</span><h2 class="reveal">{h1}</h2></div><p class="reveal d1">{intro}</p></div>{grouped(name, items)}</div></section>\n' + FINAL
-    PAGES[name] = shell(h1, intro, body)
+    url, titre, desc, h1_page, badge, h2 = HUB_SEO[name]
+    body = hero(h1_page, lead, badge, h1) + f'<section><div class="wrap"><div class="tete"><div><span class="eyebrow">{h1}</span><h2 class="reveal">{h2}</h2></div><p class="reveal d1">{intro}</p></div>{grouped(name, items)}</div></section>\n' + FINAL
+    ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': 'https://cbedard.com/'}, {'@type': 'ListItem', 'position': 2, 'name': h1}]}
+    PAGES[name] = shell(titre, desc, body).replace('<meta name="robots" content="noindex">', f'<link rel="canonical" href="https://cbedard.com{url}">\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', 1)
 RELATED = [('thermopompe-installation.html', 'Installation de thermopompe', 'Une page déjà maquettée.'), ('climatiseur-mural-thermopompe.html', 'Climatiseur mural et thermopompe', 'La page pilier.'), ('commercial.html', 'Services commerciaux', 'Ventilation, réfrigération, ferblanterie.'), ('plan-du-site.html', 'Plan du site', 'Toutes les pages de la maquette.')]
 for name, (h1, note) in STUBS.items():
     body = hero(h1, 'Cette page sera maquettée dans une prochaine étape, sur le même modèle que les autres.', 'Page à venir', h1) + f'<section><div class="wrap"><div class="programmes reveal"><span class="eyebrow">Maquette à venir</span><h2>{h1}</h2><p>{note}</p></div></div></section>\n<section class="fond-beige"><div class="wrap"><div class="tete"><div><span class="eyebrow">En attendant</span><h2 class="reveal">Voir les pages déjà maquettées</h2></div></div>{cards(RELATED)}</div></section>\n' + FINAL

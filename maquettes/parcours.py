@@ -220,7 +220,7 @@ PAGES = {
    + P('Avant d’accepter, comparez la durée, le taux et le coût total. Pour estimer votre budget, consultez nos ' + L('guide-remplacer-thermopompe', 'prix par type de thermopompe') + '.')),
   ('garantie', 'Garanties', 'Pièces et main-d’œuvre : deux garanties différentes',
    P('La garantie sur les <b>pièces</b> vient du fabricant. Elle couvre le remplacement d’un composant défectueux. La garantie sur la <b>main-d’œuvre</b> couvre le travail du technicien qui fait la réparation.')
-   + P('{{G_MO}}. Avant de signer, vérifiez ces points :')
+   + P('{{G_MO}} Avant de signer, vérifiez ces points :')
    + liste(['La durée pour les pièces, pour le compresseur et pour la main-d’œuvre.', 'Si l’appareil doit être enregistré, et par qui.', 'L’entretien exigé pour garder la garantie en vigueur.', 'Si la garantie suit la maison quand vous la vendez.'])),
   ('aide', 'Subventions', 'Subventions pour une thermopompe',
    P('L’admissibilité dépend du bâtiment, du modèle exact et de la date des travaux. Les programmes changent souvent, alors nous vérifions avec vous ceux qui sont en vigueur au moment de la soumission.')
