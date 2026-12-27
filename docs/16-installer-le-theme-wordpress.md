@@ -49,3 +49,12 @@ Outils > **Refonte Bédard**. Lire l'aperçu : aucune ligne « ERREUR » ne doit
 
 ## Reconstruire le zip
 `sh maquettes/construire.sh`, puis `python3 -I wordpress/exporter.py` : écrit `dist/bedard-performance.zip`.
+
+## Un seul formulaire pour les demandes de prix
+
+- Sur les pages de vente, la carte « Votre soumission gratuite » (`[bpt_depart]`) demande seulement le projet et la ville. Elle ouvre `/soumission/` à l'étape 2, déjà remplie. Le courriel, la ville, le produit et la provenance sont donc toujours ramassés.
+- Le rappel rapide (`[bpt_rappel]`, nom et téléphone) reste seulement sur Réparation, Entretien, Demander un service et Entretien préventif commercial. Il arrive par courriel, pas dans le CRM.
+- « Où avez-vous entendu parler de nous? » est à l'étape 2 : l'envoi sans détails ne le saute plus.
+- Les choix de la carte sont dans `inc/projets.json`.
+- Mesure : comparer les événements `soumission_debut` et `form_submit` (form_name `soumission`) dans Google Tag Manager.
+- LiteSpeed Cache : ajouter `bp_projet` et `bp_ville` aux paramètres d'adresse ignorés (« Drop Query String »).

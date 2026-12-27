@@ -13,7 +13,7 @@ if ($large) { echo '<section><div class="wrap bpt-boutique">' . $contenu . '</di
 <?php if (count($titres) > 1) : ?>
     <nav class="toc" aria-label="Dans cette page"><b>Dans cette page</b><?php foreach ($titres as $t) echo '<a href="#' . esc_attr($t[1]) . '">' . esc_html(wp_strip_all_tags($t[2])) . '</a>'; ?></nav>
 <?php endif; ?>
-    <?php echo do_shortcode('[bpt_rappel classe="devis-carte mini reveal d1"]'); ?>
+    <?php echo bpt_carte_cote(); ?>
   </aside>
 </div></section>
 <?php bpt_appel_final();

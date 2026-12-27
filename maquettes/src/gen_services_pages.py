@@ -1,6 +1,8 @@
 import sys
 sys.path.insert(0,'src')
 from gen_services import *
+import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import depart
 
 BTN_SOUM=f'<a class="btn btn-b reveal d2" href="#soumission">Demander une soumission {ARROW}</a>'
 SECTEURS="Nous desservons toutes les municipalités de la MRC de Joliette (Joliette, Notre-Dame-des-Prairies, Saint-Charles-Borromée, Crabtree, Saint-Paul, Saint-Thomas, Notre-Dame-de-Lourdes, Saint-Ambroise-de-Kildare, Sainte-Mélanie et Saint-Pierre), ainsi que plusieurs secteurs voisins de Lanaudière."
@@ -82,8 +84,7 @@ P3=dict(key='chauffage',hclass='hero-chauff',parent='Résidentiel',fil="Chauffag
  h1="Chauffage auxiliaire à <em>Joliette</em>",
  lead="<b>Gardez la maison confortable, même par grand froid.</b> Un chauffage auxiliaire prend le relais de votre thermopompe quand les températures chutent. Nous évaluons votre maison et recommandons la bonne combinaison.",
  cta="Demander une évaluation",signes=['Évaluation de votre maison','Combinaison adaptée','Soumission détaillée'],
- form_h='Évaluation de votre chauffage',form_sub='Un spécialiste vous rappelle rapidement.',form_label='Votre situation',
- types=["J'ai une thermopompe et je veux un appoint",'Je veux ajouter une thermopompe à ma fournaise','Je remplace mon chauffage','Je ne sais pas encore (conseillez-moi)'],form_btn='Être rappelé',
+ types=[],depart=depart.carte('Votre projet de chauffage',[('',"J’ai une thermopompe et je veux un chauffage d’appoint"),('central','Ajouter une thermopompe à ma fournaise'),('','Remplacer mon chauffage'),('',depart.INCONNU)],question='Votre situation'),
  faits=[('thermo','Par grand froid','Un relais quand le rendement baisse'),('tool','Évaluation de la maison','Avant toute recommandation'),('flame','Fournaises électriques','Vente et installation chez Bédard'),('star','4,7 sur 5','Plus de 200 avis Google')],
  urg_eyebrow='Notre évaluation',urg_h2='Ce que nous évaluons chez vous',
  urg_p="Chaque maison réagit différemment au froid. Avant de recommander, nous regardons ce qui compte.",urg_btn=BTN_SOUM,

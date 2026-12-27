@@ -44,6 +44,10 @@ def formulaire(m):
     f = m[0]; classe = re.search(r'class="([^"]+)"', f)[1]
     for marque, cle in (('id="soum"', 'soumission'), ('id="c-cv"', 'carrieres'), ('id="k-msg"', 'contact')):
         if marque in f: return f'[bpt_formulaire cle="{cle}" classe="{classe}"' + (' id="soum"' if cle == 'soumission' else '') + ']'
+    if 'data-depart' in f:
+        a = {'titre': re.search(r'<h2>(.*?)</h2>', f)[1], 'question': re.search(r'<label for="depart-projet">(.*?)</label>', f)[1], 'classe': classe, 'note': (re.search(r'<p class="note">(.*?)<a', f, re.S) or ['', ''])[1],
+             'choix': '|'.join(att(n) + '=' + H.unescape(v).split('|')[0] for v, n in re.findall(r'<option value="([^"]*)">(.*?)</option>', f))}
+        return '[bpt_depart ' + ' '.join(f'{k}="{att(v)}"' for k, v in a.items()) + ']'
     champs = re.findall(r'<label for="[^"]+">(.*?)</label>', f); options = re.findall(r'<option[^>]*>(.*?)</option>', f)
     texte = re.search(r'<p(?: class="sous")?>(.*?)</p>', f, re.S)[1]; note = re.search(r'<p class="note">(.*?)<a', f, re.S)
     a = {'titre': re.search(r'<h2>(.*?)</h2>', f)[1], 'texte': texte, 'classe': classe, 'nom': champs[0], 'note': note[1] if note else ''}

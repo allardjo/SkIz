@@ -37,6 +37,9 @@ faq=[
 ]
 faqh=''.join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(faq))
 import json
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import depart
+DEPART = depart.carte('Votre projet de ventilation', [('commercial', 'Ventilation : nouvelle installation'), ('commercial', 'Ventilation : remplacement ou modification'), ('commercial', 'Conception et dessins'), ('commercial', 'Ferblanterie et pièces sur mesure')], note='Panne ou entretien?')
 open('src/ventilation.faq.json','w',encoding='utf-8').write(json.dumps([{"q":q,"a":a} for q,a in faq],ensure_ascii=False))
 
 body=f'''<main>
@@ -54,16 +57,7 @@ body=f'''<main>
         <a class="btn btn-l" href="tel:+14507539426" data-track="call_tracking">{ic('clock')}<span>Urgence 24 h : {TEL}</span></a>
       </div>
     </div>
-    <form class="devis-carte reveal d2" id="soumission" action="#" onsubmit="return false" data-form="commercial-ventilation">
-      <h2>Soumission en ventilation</h2>
-      <p class="sous">Décrivez votre projet : un spécialiste vous rappelle sous 24 heures ouvrables.</p>
-      <div class="champ"><label for="v-nom">Nom et entreprise</label><input id="v-nom" autocomplete="organization" placeholder="Votre nom, votre entreprise"></div>
-      <div class="champ"><label for="v-tel">Téléphone</label><input id="v-tel" type="tel" autocomplete="tel" placeholder="450 000-0000"></div>
-      <div class="champ"><label for="v-type">Type de projet</label>
-        <select id="v-type"><option>Nouvelle installation</option><option>Remplacement ou modification</option><option>Conception et dessins</option><option>Ferblanterie et pièces sur mesure</option><option>Nettoyage ou entretien</option><option>Dépannage / urgence</option></select></div>
-      <button class="btn btn-r" type="submit">Être rappelé {ARROW}</button>
-      <p class="note">Urgence? <a href="tel:+14507539426" data-track="call_tracking">Appelez le {TEL}</a></p>
-    </form>
+    {DEPART}
   </div>
 </div>
 

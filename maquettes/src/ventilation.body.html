@@ -13,16 +13,7 @@
         <a class="btn btn-l" href="tel:+14507539426" data-track="call_tracking"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Urgence 24 h : 450-753-9426</span></a>
       </div>
     </div>
-    <form class="devis-carte reveal d2" id="soumission" action="#" onsubmit="return false" data-form="commercial-ventilation">
-      <h2>Soumission en ventilation</h2>
-      <p class="sous">Décrivez votre projet : un spécialiste vous rappelle sous 24 heures ouvrables.</p>
-      <div class="champ"><label for="v-nom">Nom et entreprise</label><input id="v-nom" autocomplete="organization" placeholder="Votre nom, votre entreprise"></div>
-      <div class="champ"><label for="v-tel">Téléphone</label><input id="v-tel" type="tel" autocomplete="tel" placeholder="450 000-0000"></div>
-      <div class="champ"><label for="v-type">Type de projet</label>
-        <select id="v-type"><option>Nouvelle installation</option><option>Remplacement ou modification</option><option>Conception et dessins</option><option>Ferblanterie et pièces sur mesure</option><option>Nettoyage ou entretien</option><option>Dépannage / urgence</option></select></div>
-      <button class="btn btn-r" type="submit">Être rappelé <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <p class="note">Urgence? <a href="tel:+14507539426" data-track="call_tracking">Appelez le 450-753-9426</a></p>
-    </form>
+    <form class="devis-carte reveal d2" id="depart" action="soumission.html#soum" method="get" data-depart><h2>Votre projet de ventilation</h2><p class="sous">Sans engagement, environ 2 minutes.</p><div class="champ"><label for="depart-projet">Votre projet</label><select id="depart-projet" name="bp_projet"><option value="commercial|Ventilation : nouvelle installation">Ventilation : nouvelle installation</option><option value="commercial|Ventilation : remplacement ou modification">Ventilation : remplacement ou modification</option><option value="commercial|Conception et dessins">Conception et dessins</option><option value="commercial|Ferblanterie et pièces sur mesure">Ferblanterie et pièces sur mesure</option></select></div><div class="champ"><label for="depart-ville">Ville du projet</label><input id="depart-ville" name="bp_ville" autocomplete="address-level2" maxlength="80" placeholder="Joliette"></div><button class="btn btn-r" type="submit">Commencer <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p class="note">Panne ou entretien? <a href="tel:+14507539426" data-track="call_tracking">Appelez le 450-753-9426</a></p></form>
   </div>
 </div>
 

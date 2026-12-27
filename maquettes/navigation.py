@@ -20,7 +20,7 @@ MENUS = [
  ('Commercial', [
     ('Nos métiers', [('Ventilation commerciale', 'ventilation-commerciale-joliette'), ('Réfrigération commerciale', 'refrigeration-commerciale-joliette'), ('Ferblanterie', 'ferblanterie-joliette')]),
     ('Votre bâtiment', [('Entretien préventif', 'contrats'), ('Réparation et dépannage', REPAIR)]),
-    ('Votre projet', [('Toutes nos expertises', 'commercial'), ('Soumission commerciale', 'commercial#soumission')])],
+    ('Votre projet', [('Toutes nos expertises', 'commercial'), ('Soumission commerciale', 'commercial#depart')])],
     ('Gérez-vous un bâtiment?', 'Planifiez l’entretien de vos équipements.', 'contrats', 'commercial')),
  ('Entretien et réparation', [
     ('Dépannage', [('Réparation', REPAIR), ('Demander un service', 'demande-service'), ('Urgence 24 h : 450-753-9426', PHONE)]),

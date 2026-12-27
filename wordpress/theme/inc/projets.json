@@ -1,0 +1,24 @@
+{
+ "_": "Choix de la carte « Votre soumission gratuite » (maquettes et thème). cle : voir PROJETS dans js/site.js.",
+ "choix": [["", "Choisir"], ["mural", "Thermopompe ou climatiseur mural"], ["central", "Thermopompe ou climatiseur central"],
+  ["electrique", "Fournaise électrique"], ["", "Fournaise au gaz"], ["bois", "Fournaise au bois"], ["geothermie", "Géothermie"], ["radiant", "Plancher radiant"],
+  ["echangeur", "Échangeur d’air"], ["", "Humidificateur ou purificateur"], ["commercial", "Projet commercial"], ["", "Je ne sais pas encore"]],
+ "premier": {
+  "/remplacer-thermopompe-a-quel-prix/": "Thermopompe ou climatiseur mural",
+  "/quel-est-meilleur-humidificateur-pour-maison/": "Humidificateur ou purificateur",
+  "/produits/planchers-radiants/": "Plancher radiant",
+  "/produits/qualite-de-lair/humidificateurs-deshumidificateurs/": "Humidificateur ou purificateur",
+  "/produits/chauffage/fournaises-electriques/": "Fournaise électrique",
+  "/produits/geothermie/": "Géothermie",
+  "/choisir-meilleur-purificateur-dair/": "Humidificateur ou purificateur",
+  "/quel-est-le-meilleur-systeme-de-ventilation-residentiel/": "Échangeur d’air",
+  "/produits/qualite-de-lair/purificateurs-dair/": "Humidificateur ou purificateur",
+  "/produits/climatisation-lanaudiere/": "Thermopompe ou climatiseur mural",
+  "/produits/climatisation-lanaudiere/climatiseur-central/": "Thermopompe ou climatiseur central",
+  "/echangeur-dair-au-quebec-utilisation-et-entretien/": "Échangeur d’air"
+ },
+ "service": {
+  "/demande-service/": ["Réparation ou dépannage", "Entretien ou nettoyage", "Autre demande"],
+  "/entretien-preventif-commercial/": ["Entretien préventif commercial", "Réparation ou dépannage", "Autre demande"]
+ }
+}

@@ -113,7 +113,7 @@ header.site.solid .tel{color:var(--marine)}header.site.solid .tel .ico{color:var
 .champ select{padding-right:3rem;cursor:pointer;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003650' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 1.1rem center;background-size:1.1rem}
 .champ input:focus,.champ select:focus{outline:0;border-color:var(--bleu);background:#fff;box-shadow:0 0 0 0.25rem rgba(40,176,216,.2)}
 .devis-zone{position:relative;z-index:6;margin-top:-4.5rem}
-.devis{background:#fff;border-radius:1.875rem;box-shadow:0 2.125rem 5.625rem rgba(0,40,60,.26);padding:1.75rem 2.125rem;display:grid;grid-template-columns:1fr 1fr 1fr 1.1fr auto;gap:1.125rem;align-items:end}
+.devis{background:#fff;border-radius:1.875rem;box-shadow:0 2.125rem 5.625rem rgba(0,40,60,.26);padding:1.75rem 2.125rem;display:grid;grid-template-columns:1.15fr 1.25fr 1fr auto;gap:1.125rem;align-items:end}
 .devis .tt h2{font-size:1.55rem;font-stretch:90%;margin-bottom:0.25rem}
 .devis .tt p{color:var(--doux);font-size:.9rem;line-height:1.35}
 .devis .champ{margin:0}
@@ -770,16 +770,7 @@ details.zones-tout{margin-top:1.6rem;border:0;padding:0}
         <a class="btn btn-l" href="tel:+14507539426" data-track="call_tracking"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Parler à un spécialiste : <span class="nw">450-753-9426</span></span></a>
       </div>
     </div>
-    <form class="devis-carte reveal d2" id="soumission" action="#" onsubmit="return false" data-form="commercial-ferblanterie">
-      <h2>Soumission en ferblanterie</h2>
-      <p class="sous">Décrivez votre projet : un spécialiste vous rappelle sous 24 heures ouvrables.</p>
-      <div class="champ"><label for="f-nom">Nom et entreprise</label><input id="f-nom" autocomplete="organization" placeholder="Votre nom, votre entreprise"></div>
-      <div class="champ"><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel" placeholder="450 000-0000"></div>
-      <div class="champ"><label for="f-type">Type de projet</label>
-        <select id="f-type"><option>Pièces sur mesure</option><option>Installation en chantier</option><option>Modification d'un réseau existant</option><option>Projet complet de ventilation</option><option>Autre</option></select></div>
-      <button class="btn btn-r" type="submit">Être rappelé <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <p class="note">Une question? <a href="tel:+14507539426" data-track="call_tracking">Appelez le <span class="nw">450-753-9426</span></a></p>
-    </form>
+    <form class="devis-carte reveal d2" id="depart" action="soumission.html#soum" method="get" data-depart><h2>Votre projet de ferblanterie</h2><p class="sous">Sans engagement, environ 2 minutes.</p><div class="champ"><label for="depart-projet">Votre projet</label><select id="depart-projet" name="bp_projet"><option value="commercial|Pièces sur mesure">Pièces sur mesure</option><option value="commercial|Installation en chantier">Installation en chantier</option><option value="commercial|Modification d’un réseau existant">Modification d’un réseau existant</option><option value="commercial|Projet complet de ventilation">Projet complet de ventilation</option></select></div><div class="champ"><label for="depart-ville">Ville du projet</label><input id="depart-ville" name="bp_ville" autocomplete="address-level2" maxlength="80" placeholder="Joliette"></div><button class="btn btn-r" type="submit">Commencer <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p class="note">Une question? <a href="tel:+14507539426" data-track="call_tracking">Appelez le <span class="nw">450-753-9426</span></a></p></form>
   </div>
 </div>
 

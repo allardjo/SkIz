@@ -243,7 +243,7 @@ PAGES = {
    P('Une épicerie, une école et un immeuble de bureaux n’ont pas les mêmes contraintes. Nous tenons compte de vos heures d’accès, de vos périodes de pointe et des appareils qui ne peuvent pas s’arrêter pour fixer la fréquence des visites.')),
   ('demande', 'Votre demande', 'Ce qu’il nous faut pour préparer votre soumission',
    liste(['L’adresse et le type de bâtiment.', 'Le nombre d’appareils et, si possible, leurs modèles.', 'Les heures où nous pouvons intervenir.', 'Le nom de la personne responsable sur place.'])
-   + '<div class="cta-ligne"><a class="btn btn-r" href="commercial.html#soumission">Demander une soumission commerciale</a></div>'),
+   + '<div class="cta-ligne"><a class="btn btn-r" href="commercial.html#depart">Demander une soumission commerciale</a></div>'),
   ], [
   ('À quelle fréquence faut-il entretenir un système commercial?', 'Cela dépend de l’équipement, de son utilisation et de l’environnement. Nous proposons un calendrier après avoir vu votre installation.'),
   ('Entretenez-vous des appareils que vous n’avez pas installés?', 'Nous évaluons chaque demande. Envoyez-nous la liste de vos appareils avec leur marque et leur modèle.'),
@@ -311,9 +311,7 @@ PAGES = {
 import contenus
 URLS.update(contenus.URLS); ARTICLES.update(contenus.ARTICLES); PAGES.update(contenus.PAGES)
 
-FORM = '''<form class="devis-carte mini reveal d1" id="soumission" action="#" onsubmit="return false"><h2>Soumission rapide</h2><p class="sous">Un spécialiste vous rappelle rapidement.</p>
-<div class="champ"><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom"></div><div class="champ"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="450 000-0000"></div>
-<button class="btn btn-r" type="submit">Être rappelé</button><p class="note">Urgence? <a href="tel:+14507539426">Appelez le 450-753-9426</a></p></form>'''
+import depart
 
 def generer(shell, hero, final):
     """Renvoie (nom de fichier, html) pour chaque page."""
@@ -325,7 +323,7 @@ def generer(shell, hero, final):
             art += '<div class="faq-art" id="faq"><h2>Questions fréquentes</h2>' + ''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in faq) + '</div>'
             toc += '<a href="#faq">Questions fréquentes</a>'
         body = (hero(h1, chapeau, badge, h1) + f'<section class="art-section"><div class="wrap art-layout"><article class="prose">{art}</article>'
-                f'<aside class="cote"><nav class="toc" aria-label="Dans cette page"><b>Dans cette page</b>{toc}</nav>{FORM}</aside></div></section>\n' + final)
+                f'<aside class="cote"><nav class="toc" aria-label="Dans cette page"><b>Dans cette page</b>{toc}</nav>{depart.formulaire_page(URLS[cle])}</aside></div></section>\n' + final)
         html = shell('@@TITRE@@', desc, body.replace('@@PRIX@@', prix.grille()))
         canon = 'https://cbedard.com' + URLS[cle]
         graphe = [{'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': 'https://cbedard.com/'}, {'@type': 'ListItem', 'position': 2, 'name': h1}]}]

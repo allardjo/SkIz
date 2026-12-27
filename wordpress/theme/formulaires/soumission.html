@@ -5,7 +5,7 @@
 </div>
 <div class="etape-f actif" data-e="1">
 <h2>Quel est votre projet?</h2>
-<p class="sous">Choisissez le produit qui vous intéresse.</p>
+<p class="sous">Choisissez le produit qui vous intéresse. Vous hésitez? Prenez celui qui s’en rapproche le plus : un spécialiste vous conseillera.</p>
 <p class="q">Pour quel produit aimeriez-vous de l'information?*</p>
 <div class="choix-rapide">{{cartes:your-produit}}</div>
 <div class="grille2">
@@ -22,6 +22,7 @@
 <div class="champ plein"><label for="s-nom">Prénom et nom*</label>{{champ:your-name:s-nom}}</div>
 <div class="champ"><label for="s-tel">Téléphone*</label>{{champ:your-tel:s-tel}}</div>
 <div class="champ"><label for="s-mail">Courriel*</label>{{champ:your-email:s-mail}}</div>
+<div class="champ plein"><label for="s-entendu">Où avez-vous entendu parler de nous?</label>{{liste:your-entendu:s-entendu:Choisir}}</div>
 </div>
 <p class="erreur" id="err2" role="alert">Entrez votre nom, un téléphone et un courriel valides.</p>
 {{reste}}
@@ -36,7 +37,6 @@
 <p class="q">Remplacement ou nouvelle installation?</p>
 <div class="choix-rapide">{{cartes:your-remplacement:1}}</div>
 <div class="grille2">
-<div class="champ plein"><label for="s-entendu">Où avez-vous entendu parler de nous?</label>{{liste:your-entendu:s-entendu:Choisir}}</div>
 <div class="champ plein"><label for="s-com">Commentaires</label>{{champ:your-commentaires:s-com}}</div>
 <div class="champ plein"><label>Photos ou plans (facultatif)</label><div class="fichier">{{fichiers}}</div></div>
 </div>

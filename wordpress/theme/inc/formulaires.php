@@ -12,7 +12,7 @@ function bpt_formulaire($cle, $classe, $id = '') {
 }
 /** [bpt_rappel titre="" texte="" question="" choix="A|B|C" nom="Nom" note="Urgence?" classe=""] */
 add_shortcode('bpt_rappel', function ($a) {
-    $a = shortcode_atts(array('titre' => 'Soumission rapide', 'texte' => 'Un spécialiste vous rappelle rapidement.', 'question' => '', 'choix' => '', 'nom' => 'Nom', 'note' => 'Urgence?', 'classe' => 'devis-carte reveal d2'), $a);
+    $a = shortcode_atts(array('titre' => 'Demande de service', 'texte' => 'Un technicien vous rappelle rapidement.', 'question' => '', 'choix' => '', 'nom' => 'Nom', 'note' => 'Urgence?', 'classe' => 'devis-carte reveal d2'), $a);
     static $rang = 0; $rang++;
     $h = bpt_formulaire('rappel', $a['classe'], $rang === 1 ? 'soumission' : "soumission-$rang");
     $titre = '<h2>' . esc_html($a['titre']) . '</h2><p class="sous">' . esc_html($a['texte']) . '</p>';
@@ -26,6 +26,38 @@ add_shortcode('bpt_rappel', function ($a) {
     $note = $a['note'] ? '<p class="note">' . esc_html($a['note']) . ' <a href="tel:+14507539426" data-track="call_tracking">Appelez le <span class="nw">' . BPT_TEL . '</span></a></p>' : '';
     return strtr($h, array('<!--titre-->' => $titre, '<!--besoin-->' => $besoin, '<!--note-->' => $note, '>Nom</label>' => '>' . esc_html($a['nom']) . '</label>', 'rappel-nom' => "rappel-nom-$rang", 'rappel-tel' => "rappel-tel-$rang"));
 });
+
+/** Choix de projet offerts par défaut, et pages où la carte reste une demande de service (projets.json, partagé avec les maquettes). */
+function bpt_projets() { static $p; return $p ??= json_decode(file_get_contents(get_theme_file_path('inc/projets.json')), true); }
+/**
+ * [bpt_depart titre="" question="" choix="Nom=clé|Nom=clé" note="Une panne?" classe=""]
+ * Premier pas de la soumission : projet et ville seulement, puis la page de soumission s'ouvre à l'étape suivante.
+ * Un seul formulaire ramasse donc les demandes de prix, avec toutes les informations pour le suivi.
+ */
+add_shortcode('bpt_depart', function ($a) {
+    $a = shortcode_atts(array('titre' => 'Votre soumission gratuite', 'texte' => 'Sans engagement, environ 2 minutes.', 'question' => 'Votre projet', 'choix' => '', 'note' => 'Une panne?', 'classe' => 'devis-carte reveal d2'), $a);
+    static $rang = 0; $rang++; $n = $rang === 1 ? '' : "-$rang";
+    if ($a['choix']) $choix = array_map(fn($c) => array_reverse(explode('=', $c, 2) + array('', '')), explode('|', $a['choix']));
+    else {
+        $choix = bpt_projets()['choix']; $premier = bpt_projets()['premier'][bpt_chemin_page()] ?? '';
+        if ($premier) { $choix = array_values(array_filter($choix, fn($c) => $c[1] !== 'Choisir')); usort($choix, fn($x, $y) => ($x[1] !== $premier) <=> ($y[1] !== $premier)); }
+    }
+    $o = '';
+    foreach ($choix as [$cle, $nom]) $o .= '<option value="' . esc_attr(in_array($nom, array('Choisir', 'Je ne sais pas encore'), true) ? $cle : "$cle|$nom") . '">' . esc_html($nom) . '</option>';
+    $t = '<h2>' . esc_html($a['titre']) . '</h2>';
+    $t = str_starts_with($a['classe'], 'devis ') ? '<div class="tt">' . $t . '<p>' . esc_html($a['texte']) . '</p></div>' : $t . '<p class="sous">' . esc_html($a['texte']) . '</p>';
+    return '<form class="' . esc_attr($a['classe']) . '" id="depart' . $n . '" action="' . esc_url(home_url('/soumission/#soum')) . '" method="get" data-depart>' . $t
+        . '<div class="champ"><label for="depart-projet' . $n . '">' . esc_html($a['question']) . '</label><select id="depart-projet' . $n . '" name="bp_projet">' . $o . '</select></div>'
+        . '<div class="champ"><label for="depart-ville' . $n . '">Ville du projet</label><input id="depart-ville' . $n . '" name="bp_ville" autocomplete="address-level2" maxlength="80" placeholder="Joliette"></div>'
+        . '<button class="btn btn-r" type="submit">Commencer <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'
+        . ($a['note'] ? '<p class="note">' . esc_html($a['note']) . ' <a href="tel:+14507539426" data-track="call_tracking">Appelez le <span class="nw">' . BPT_TEL . '</span></a></p>' : '') . '</form>';
+});
+function bpt_chemin_page() { return (string) wp_parse_url((string) get_permalink(get_queried_object_id()), PHP_URL_PATH); }
+/** Colonne de droite des pages de texte et des articles. */
+function bpt_carte_cote() {
+    $service = bpt_projets()['service'][bpt_chemin_page()] ?? null; $classe = 'devis-carte mini reveal d1';
+    return do_shortcode($service ? '[bpt_rappel titre="Demande de service" texte="Un technicien vous rappelle rapidement." question="Votre besoin" choix="' . implode('|', $service) . "\" classe=\"$classe\"]" : "[bpt_depart classe=\"$classe\"]");
+}
 add_shortcode('bpt_formulaire', fn($a) => bpt_formulaire(sanitize_key($a['cle'] ?? ''), $a['classe'] ?? '', $a['id'] ?? ''));
 
 /**

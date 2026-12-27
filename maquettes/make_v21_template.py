@@ -142,7 +142,6 @@ _i = t.index('</style>'); t = t[:_i] + CSS_IMG + t[_i:]
 
 # --- thermopompe murale : le mot « climatiseur mural » reste là où les gens le cherchent (article prix, page pilier);
 #     ailleurs on parle de ce qu'on installe vraiment : la thermopompe murale
-rep('<option>Une thermopompe</option><option>Un climatiseur mural</option>', '<option>Une thermopompe murale</option><option>Une thermopompe centrale</option>')
 rep('Thermopompes, climatisation murale, chauffage et ventilation :', 'Thermopompes murales et centrales, chauffage et ventilation :')
 rep('<li>Thermopompe</li><li>Climatiseur mural</li><li>Chauffage</li>', '<li>Thermopompe murale</li><li>Thermopompe centrale</li><li>Chauffage</li>')
 rep('<h3 style="font-size:2.4rem">Thermopompe</h3><p>Murale ou centrale : installation, remplacement et conversion de votre système actuel. Moins de consommation, plus de confort, été comme hiver.</p>',

@@ -24,6 +24,17 @@ TEL='450-753-9426'
 TELLINK=f'<a href="tel:+14507539426" data-track="call_tracking">{TEL}</a>'
 ETOILES='{{ETOILES}}'
 
+def rappel(p,opts):
+    return f'''<form class="devis-carte reveal d2" id="soumission" action="#" onsubmit="return false" data-form="{p['key']}">
+      <h2>{p['form_h']}</h2>
+      <p class="sous">{p['form_sub']}</p>
+      <div class="champ"><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom"></div>
+      <div class="champ"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="450 000-0000"></div>
+      <div class="champ"><label for="type">{p['form_label']}</label><select id="type">{opts}</select></div>
+      <button class="btn btn-r" type="submit">{p['form_btn']} {ARROW}</button>
+      <p class="note">Urgence? <a href="tel:+14507539426" data-track="call_tracking">Appelez le {TEL}</a></p>
+    </form>'''
+
 def hero(p):
     opts=''.join(f'<option>{o}</option>' for o in p['types'])
     return f'''<main>
@@ -41,15 +52,7 @@ def hero(p):
       </div>
       <div class="signes reveal d4">{''.join(f'<span>{CHECK}{x}</span>' for x in p['signes'])}</div>
     </div>
-    <form class="devis-carte reveal d2" id="soumission" action="#" onsubmit="return false" data-form="{p['key']}">
-      <h2>{p['form_h']}</h2>
-      <p class="sous">{p['form_sub']}</p>
-      <div class="champ"><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom"></div>
-      <div class="champ"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="450 000-0000"></div>
-      <div class="champ"><label for="type">{p['form_label']}</label><select id="type">{opts}</select></div>
-      <button class="btn btn-r" type="submit">{p['form_btn']} {ARROW}</button>
-      <p class="note">Urgence? <a href="tel:+14507539426" data-track="call_tracking">Appelez le {TEL}</a></p>
-    </form>
+    {p.get('depart') or rappel(p,opts)}
   </div>
 </div>
 '''

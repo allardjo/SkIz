@@ -38,6 +38,9 @@ faq=[
 ]
 faqh=''.join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(faq))
 import json
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import depart
+DEPART = depart.carte('Votre projet de réfrigération', [('commercial', 'Réfrigération : nouvelle installation'), ('commercial', 'Réfrigération : remplacement ou modification'), ('commercial', 'Climatisation commerciale')], note='Panne ou entretien?')
 open('src/refrigeration.faq.json','w',encoding='utf-8').write(json.dumps([{"q":q,"a":a} for q,a in faq],ensure_ascii=False))
 
 body=f'''<main>
@@ -55,16 +58,7 @@ body=f'''<main>
         <a class="btn btn-l" href="tel:+14507539426" data-track="call_tracking">{ic('clock')}<span>Urgence 24 h : {TEL}</span></a>
       </div>
     </div>
-    <form class="devis-carte reveal d2" id="soumission" action="#" onsubmit="return false" data-form="commercial-refrigeration">
-      <h2>Soumission en réfrigération</h2>
-      <p class="sous">Décrivez votre besoin : un spécialiste vous rappelle sous 24 heures ouvrables.</p>
-      <div class="champ"><label for="r-nom">Nom et entreprise</label><input id="r-nom" autocomplete="organization" placeholder="Votre nom, votre entreprise"></div>
-      <div class="champ"><label for="r-tel">Téléphone</label><input id="r-tel" type="tel" autocomplete="tel" placeholder="450 000-0000"></div>
-      <div class="champ"><label for="r-type">Type de besoin</label>
-        <select id="r-type"><option>Nouvelle installation</option><option>Remplacement ou modification</option><option>Entretien préventif</option><option>Climatisation commerciale</option><option>Dépannage / urgence</option></select></div>
-      <button class="btn btn-r" type="submit">Être rappelé {ARROW}</button>
-      <p class="note">Panne? <a href="tel:+14507539426" data-track="call_tracking">Appelez le {TEL}</a></p>
-    </form>
+    {DEPART}
   </div>
 </div>
 

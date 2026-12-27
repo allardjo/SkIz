@@ -150,7 +150,7 @@ soum=f'''<main>
 
     <div class="etape-f actif" data-e="1">
       <h2>Quel est votre projet?</h2>
-      <p class="sous">Choisissez le produit qui vous intéresse.</p>
+      <p class="sous">Choisissez le produit qui vous intéresse. Vous hésitez? Prenez celui qui s’en rapproche le plus : un spécialiste vous conseillera.</p>
       <p class="q">Pour quel produit aimeriez-vous de l'information?*</p>
       {grp('produit',produits)}
       <div class="grille2">
@@ -169,6 +169,7 @@ soum=f'''<main>
         <div class="champ plein"><label for="s-nom">Prénom et nom*</label><input id="s-nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
         <div class="champ"><label for="s-tel">Téléphone*</label><input id="s-tel" name="tel" type="tel" autocomplete="tel" placeholder="450 000-0000"></div>
         <div class="champ"><label for="s-mail">Courriel*</label><input id="s-mail" name="courriel" type="email" autocomplete="email" placeholder="vous@exemple.com"></div>
+        <div class="champ plein"><label for="s-entendu">Où avez-vous entendu parler de nous?</label><select id="s-entendu" name="entendu"><option value="">Choisir</option>{opt}</select></div>
       </div>
       <p class="erreur" id="err2" role="alert" style="color:var(--rouille);font-weight:600;display:none">Entrez votre nom, un téléphone et un courriel valides.</p>
       <div class="soum-nav"><button class="btn-retour" type="button" data-next="1">← Retour</button><button class="btn btn-r" type="button" data-next="3">Continuer {ARROW}</button></div>
@@ -183,7 +184,6 @@ soum=f'''<main>
       <p class="q">Remplacement ou nouvelle installation?</p>
       {grp('remplacement',['Remplacement d\'un équipement','Nouvelle installation'])}
       <div class="grille2">
-        <div class="champ plein"><label for="s-entendu">Où avez-vous entendu parler de nous?</label><select id="s-entendu" name="entendu"><option value="">Choisir</option>{opt}</select></div>
         <div class="champ plein"><label for="s-com">Commentaires</label><textarea id="s-com" name="commentaires" placeholder="Superficie, équipement actuel, échéancier…"></textarea></div>
         <div class="champ plein"><label for="s-file">Photos ou plans (facultatif)</label><div class="fichier"><input id="s-file" name="fichier" type="file" accept=".jpg,.jpeg,.png,.gif,.tiff,.bmp,.pdf" multiple></div></div>
       </div>
@@ -245,6 +245,13 @@ soum=f'''<main>
     va(n)}}
     if(ev.target.closest('[data-envoyer]')){{ev.preventDefault();envoi()}}}});
   f.addEventListener('submit',envoi);
+  // Arrivée depuis la carte « Votre soumission gratuite » (même code dans wordpress/theme/js/site.js)
+  var q=new URLSearchParams(location.search),v=(q.get('bp_projet')||'').split('|');
+  if(q.has('bp_projet')){{
+    var mot={{mural:/mural/i,central:/centralis/i,echangeur:/changeur/i,electrique:/lectrique/i,bois:/bois/i,geothermie:/othermie/i,radiant:/radiant/i,commercial:/commercial/i}}[v[0]];
+    if(mot)[].some.call(f.querySelectorAll('[name=produit]'),function(r){{return mot.test(r.value)&&(r.checked=true)}});
+    f.ville.value=(q.get('bp_ville')||'').slice(0,80);if(v[1])f.commentaires.value='Projet : '+v[1].slice(0,100);
+    if(ok1())va(2)}}
 }})();
 </script>
 <!-- ================= APPEL FINAL ================= -->

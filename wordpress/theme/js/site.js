@@ -9,6 +9,10 @@
     window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'form_submit',form_name:nom,page_path:location.pathname});
   });
 
+  // La carte « Votre soumission gratuite » : à comparer avec form_submit pour mesurer les abandons.
+  document.addEventListener('submit',function(e){if(!e.target.matches('[data-depart]'))return;
+    window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'soumission_debut',page_path:location.pathname})});
+
   // Soumission en trois étapes
   var f=document.getElementById('soum');
   if(f){
@@ -27,6 +31,16 @@
       if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.target.type==='submit')return;
       var n=+e.target.closest('.etape-f').dataset.e;if(n<3){e.preventDefault();if(verifie(n))va(n+1)}});
     document.addEventListener('submit',function(e){if(e.target===f&&!verifie(2)){e.preventDefault();e.stopImmediatePropagation()}},true);
+    // Arrivée depuis la carte : projet et ville déjà remplis, on ouvre l'étape 2. Les paramètres sont ensuite retirés de l'adresse.
+    var q=new URLSearchParams(location.search),v=(q.get('bp_projet')||'').split('|');
+    if(q.has('bp_projet')){
+      var PROJETS={mural:/mural/i,central:/centralis/i,echangeur:/changeur/i,electrique:/lectrique/i,bois:/bois/i,geothermie:/othermie/i,radiant:/radiant/i,commercial:/commercial/i},mot=PROJETS[v[0]];
+      if(mot)[].some.call(f.querySelectorAll('[name="your-produit"]'),function(r){return mot.test(r.value)&&(r.checked=true)});
+      champ('your-ville').value=(q.get('bp_ville')||'').slice(0,80);
+      if(v[1]&&champ('your-commentaires'))champ('your-commentaires').value='Projet : '+v[1].slice(0,100);
+      if(ok[1]())va(2);
+      q.delete('bp_projet');q.delete('bp_ville');q=q.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);
+    }
     document.addEventListener('wpcf7mailsent',function(e){if(!e.target.contains(f)&&e.target!==f)return;
       etapes.forEach(function(x){x.classList.remove('actif')});f.querySelector('.progres').style.display='none';document.getElementById('merci').classList.add('actif');f.scrollIntoView({behavior:'smooth',block:'start'})});
     document.addEventListener('wpcf7invalid',function(e){if(!e.target.contains(f)&&e.target!==f)return;

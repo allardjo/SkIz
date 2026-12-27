@@ -35,6 +35,9 @@ faq=[
 ]
 faqh=''.join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(faq))
 import json, re
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import depart
+DEPART = depart.carte('Votre projet de ferblanterie', [('commercial', 'Pièces sur mesure'), ('commercial', 'Installation en chantier'), ('commercial', 'Modification d’un réseau existant'), ('commercial', 'Projet complet de ventilation')], note='Une question?')
 open('src/ferblanterie.faq.json','w',encoding='utf-8').write(json.dumps([{"q":q,"a":re.sub(r"\s*\[[^\]]*\]","",a)} for q,a in faq],ensure_ascii=False))
 
 body=f'''<main>
@@ -52,16 +55,7 @@ body=f'''<main>
         <a class="btn btn-l" href="tel:+14507539426" data-track="call_tracking">{ic('clock')}<span>Parler à un spécialiste : {TEL}</span></a>
       </div>
     </div>
-    <form class="devis-carte reveal d2" id="soumission" action="#" onsubmit="return false" data-form="commercial-ferblanterie">
-      <h2>Soumission en ferblanterie</h2>
-      <p class="sous">Décrivez votre projet : un spécialiste vous rappelle sous 24 heures ouvrables.</p>
-      <div class="champ"><label for="f-nom">Nom et entreprise</label><input id="f-nom" autocomplete="organization" placeholder="Votre nom, votre entreprise"></div>
-      <div class="champ"><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel" placeholder="450 000-0000"></div>
-      <div class="champ"><label for="f-type">Type de projet</label>
-        <select id="f-type"><option>Pièces sur mesure</option><option>Installation en chantier</option><option>Modification d'un réseau existant</option><option>Projet complet de ventilation</option><option>Autre</option></select></div>
-      <button class="btn btn-r" type="submit">Être rappelé {ARROW}</button>
-      <p class="note">Une question? <a href="tel:+14507539426" data-track="call_tracking">Appelez le {TEL}</a></p>
-    </form>
+    {DEPART}
   </div>
 </div>
 
