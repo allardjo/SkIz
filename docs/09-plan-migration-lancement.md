@@ -1,6 +1,6 @@
 # Plan de migration et de lancement
 
-> **Mise à jour du 2026-12-24** : les consignes SEO de `15-consignes-seo.md` ont priorité sur cette page. Tableau complet et à jour des URL : `data/table-urls.csv`. L'intégration WordPress prévue du 16 nov. au 4 déc. et le gel du 18 déc. sont passés sans site de préproduction dans ce dépôt : la date du 12 janvier est à revoir.
+> **Priorité** : les consignes SEO de `15-consignes-seo.md` l'emportent sur cette page. Tableau complet et à jour des URL : `data/table-urls.csv`.
 
 Mis à jour le 2026-10-27. Complète `03-migration-seo.md` (principes) avec les chiffres réels, la carte des URL du nouveau site, le protocole de test, la surveillance et le retour arrière.
 
@@ -46,30 +46,27 @@ Autres décisions déjà prises : `/404-2/`, `/panier/`, `/commande/`, `/mon-com
 ### D. Risque de cannibalisation (à surveiller, ne pas régler avant le lancement)
 « Thermopompe murale / climatiseur mural » sera visée par 3 pages : la catégorie de produits (173 clics), la page pilier (106) et la page d'installation (nouvelle). Règle : chacune garde son rôle (catalogue, information et comparaison, service et soumission), avec des liens croisés. Décision à 90 jours selon les positions.
 
-## 3. Calendrier (lancement visé : janvier 2027)
+## 3. Calendrier (lancement visé : 16 février 2027)
 
-**Décisions du 2026-10-27** : lancement visé en janvier 2027; **responsable du retour arrière : le propriétaire de l'entreprise** (à nommer aussi un suppléant joignable pendant les 7 premiers jours).
+**Décision du 2026-12-27** : le 12 janvier est abandonné, le montage WordPress n'étant pas commencé. **Responsable du retour arrière : le propriétaire de l'entreprise** (à nommer aussi un suppléant joignable pendant les 7 premiers jours).
 
-**Date cible : mardi 12 janvier 2027**, début de matinée. Date de repli : mardi 19 janvier. Cette fenêtre laisse 90 jours de stabilisation avant la haute saison (mars à juillet) et évite les fêtes (20 décembre au 5 janvier).
+**Date cible : mardi 16 février 2027**, début de matinée. **Dernière date avant la haute saison : mardi 23 février.** Si elle est ratée, on reporte à octobre : on ne change pas de site pendant les mois les plus payants (mars à juillet).
 
 | Période | Étape | Responsable |
 |---|---|---|
-| 27 oct. à 13 nov. | Valider les textes « [à valider] »; fournir : vraies photos, avis réels de la fiche Google, licence web de la police Ballinger, accès à l'hébergement et au domaine, ventes de filtres (voir `10-fiches-filtres.md`) | Client |
-| 27 oct. à 13 nov. | Terminer les pages manquantes (produits aux URL actuelles, politique de confidentialité) | Agence |
-| 16 nov. à 4 déc. | Intégration WordPress en préproduction (gabarits, URL, redirections, données structurées) | Agence |
-| 16 nov. à 4 déc. | Fiche Google : catégorie principale, services, description (avant le lancement) | Client |
-| 7 à 18 déc. | Protocole de test complet (§5) et corrections; **11 déc. : exports de référence** (Search Console, GA4, positions, PageSpeed) | Agence |
-| 18 déc. | **Gel du développement** | Agence |
-| 21 déc. à 4 janv. | Pause. Seulement les validations finales de contenu | Client |
-| 5 à 8 janv. | Sauvegarde finale, répétition de la restauration, **décision go / no-go le vendredi 8 janvier** | Agence + responsable |
-| **12 janv.** | **Lancement** (§6) | Agence; responsable du retour arrière disponible toute la journée |
-| 19 janv. | Contrôle à 7 jours | Agence |
-| 19 à 26 janv. | Changement du nom de la fiche Google, si l'enseigne, les camions et les factures sont prêts (jamais le jour du lancement) | Client |
-| 11 fév. | Contrôle à 30 jours | Agence |
-| 13 mars | Contrôle à 60 jours | Agence |
-| 12 avril | Contrôle à 90 jours; décisions sur les filtres, la cannibalisation et les pages locales | Agence + client |
+| D'ici le 8 janv. | Choisir qui monte le site dans WordPress; donner l'accès à l'hébergement; trancher la police (Ballinger ou Mona Sans) | Client |
+| D'ici le 22 janv. | Écrire les pages existantes qui n'ont pas de nouvelle version (voir `15-consignes-seo.md`) et la politique de confidentialité | Rédaction |
+| D'ici le 22 janv. | Vraies photos, avis réels, droits sur les photos des fabricants, textes « [à valider] » | Client |
+| 11 janv. au 5 févr. | Montage WordPress en préproduction : gabarits, contenus, redirections, `wordpress/` | Intégrateur |
+| 1er au 5 févr. | Exports de référence (Search Console, GA4, positions, PageSpeed); installation de la provenance dans le CRM | Intégrateur + client |
+| 8 au 11 févr. | Protocole de test complet (§5), sauvegarde et essai de restauration | Intégrateur |
+| 12 févr. | **Décision go / no-go** | Responsable du retour arrière |
+| **16 févr.** | **Lancement** (§6) | Intégrateur; responsable disponible toute la journée |
+| 23 févr. | Contrôle à 7 jours (ou lancement de repli) | Intégrateur |
+| Après le 23 févr. | Changement du nom de la fiche Google, si l'enseigne et les camions sont prêts | Client |
+| 18 mars, 17 avril, 17 mai | Contrôles à 30, 60 et 90 jours; décisions sur les filtres, la cannibalisation et les pages locales | Client |
 
-**Risques de calendrier** : les éléments qui dépendent du client (photos, avis, licence de police, accès hébergement, nom d'usage) sont le chemin critique. Si un élément n'est pas livré le 4 décembre, on le remplace par une solution temporaire (photos d'archive, police de remplacement) plutôt que de reporter la date.
+**Chemin critique** : l'intégrateur. Sans nom et sans accès le 8 janvier, le 16 février ne tient pas. Une photo ou un avis manquant n'arrête rien : on met une solution temporaire.
 
 ## 4. Avant le lancement (T-30 à T-1)
 
@@ -144,7 +141,7 @@ Les fluctuations de 2 à 4 semaines après une migration sont normales; un seuil
 
 ## 10. Décisions et informations à obtenir
 
-1. ~~Date de lancement~~ : janvier 2027, cible le 12 janvier (décidé le 2026-10-27).
+1. ~~Date de lancement~~ : 16 février 2027, repli le 23 février (décidé le 2026-12-27 de repousser).
 2. ~~Responsable du retour arrière~~ : le propriétaire (décidé le 2026-10-27). Reste à nommer un suppléant.
 3. Hébergement : accès, procédure de sauvegarde et de restauration, DNS.
 4. Confirmer que les URL de la section A sont toutes conservées (surtout les catégories de produits).

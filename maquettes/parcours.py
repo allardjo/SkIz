@@ -9,6 +9,7 @@ import prix
 URLS = {
  'choisir': '/thermopompe-murale-ou-centrale/', 'guide-remplacer-thermopompe': '/remplacer-thermopompe-a-quel-prix/',
  'financement': '/financement/', 'contrats': '/entretien-preventif-commercial/', 'demande-service': '/demande-service/',
+ 'guide-humidificateur': '/quel-est-meilleur-humidificateur-pour-maison/', 'services': '/services/', 'chauffage': '/produits/chauffage/',
  'bedard': '/entreprise/', 'qualite-de-l-air': '/produits/qualite-de-lair/',
 }
 CSS = '''
@@ -26,6 +27,11 @@ CSS = '''
 .prose .cta-ligne{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.8rem 0}
 .prose .cta-ligne a.btn{color:#fff}
 .prose .cta-ligne a.btn-m{color:#fff}
+.bp-tuiles{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.4rem 0}
+.prose .bp-tuiles a{display:grid;gap:.35rem;padding:1.4rem 1.5rem;background:#fff;border:1px solid #dbe6ea;border-radius:1.4rem;text-decoration:none;color:var(--doux);transition:border-color .2s,transform .2s}
+.prose .bp-tuiles a:hover,.prose .bp-tuiles a:focus-visible{border-color:var(--cyan);transform:translateY(-2px)}
+.prose .bp-tuiles b{color:var(--marine);font-size:1.12rem;line-height:1.25}
+@media (max-width:640px){.bp-tuiles{grid-template-columns:1fr}}
 .prose .frise-c{display:grid;gap:0;margin:1.4rem 0 2rem;padding:0;list-style:none}
 .prose .frise-c li{display:grid;grid-template-columns:5.2rem 1fr;gap:1.2rem;padding:1.05rem 0;border-top:1px solid #dbe6ea}
 .prose .frise-c li>b{font-family:var(--font-titre);font-size:1.7rem;line-height:1.1;color:var(--bleu)}
@@ -42,13 +48,112 @@ def table(entete, lignes):
             + ''.join('<tr>' + ''.join(f'<{"th" if i == 0 else "td"}>{c}</{"th" if i == 0 else "td"}>' for i, c in enumerate(l)) + '</tr>' for l in lignes) + '</tbody></table>')
 def liste(items): return '<ul class="liste-check">' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
 
+def tuiles(items): return '<div class="bp-tuiles">' + ''.join(f'<a href="{p}.html"><b>{t}</b><span>{d}</span></a>' for p, t, d in items) + '</div>'
+
 GARANTIE_Q = ('Quelle garantie couvre la main-d’œuvre?', '{{G_MO}} Votre soumission précise les durées, pièces et main-d’œuvre, pour le modèle choisi.')
 FINANCEMENT_Q = ('Puis-je financer mon installation?', 'Oui. Nous offrons du financement avec Financeit, sous réserve d’approbation. Mentionnez-le au moment de la soumission.')
 
 # clé : titre SEO, description, h1, chapeau, pastille, sections [(ancre, titre court, titre, html)], FAQ
 # guides balisés Article : (date de publication d'origine, dernière mise à jour)
-ARTICLES = {'guide-remplacer-thermopompe': ('2022-11-15', '2026-12-24'), 'choisir': (None, '2026-12-24')}
+ARTICLES = {'guide-humidificateur': ('2023-07-20', '2026-12-27'), 'guide-remplacer-thermopompe': ('2022-11-15', '2026-12-24'), 'choisir': (None, '2026-12-24')}
 PAGES = {
+ 'guide-humidificateur': (
+  'Quel est le meilleur humidificateur pour la maison?',
+  'Humidificateur portatif, central à évaporation ou à vapeur : comment choisir le meilleur pour votre maison, quel taux d’humidité viser et comment l’entretenir.',
+  'Quel est le meilleur humidificateur pour la maison?',
+  'Le bon choix dépend surtout de votre système de chauffage. Voici comment vous décider, sans vous tromper d’appareil.', 'Conseils', [
+  ('reponse', 'La réponse courte', 'Le meilleur humidificateur, selon votre maison',
+   table(['Votre situation', 'Le meilleur choix'], [
+    ['Maison à air pulsé (fournaise ou thermopompe centrale)', '<b>Humidificateur central à vapeur</b>'],
+    ['Maison à air pulsé, budget plus serré', 'Humidificateur central à évaporation'],
+    ['Plinthes électriques ou thermopompe murale', 'Humidificateur portatif, dans les pièces où l’air est le plus sec']])
+   + P('Un humidificateur central se raccorde à des conduits. Sans conduits, il n’a rien pour distribuer l’humidité : l’appareil portatif devient alors la solution logique.')),
+  ('taux', 'Quel taux viser', 'Quel taux d’humidité viser l’hiver?',
+   P('Santé Canada recommande de garder l’humidité relative de la maison entre 30 % et 50 %. L’hiver, restez dans le bas de cette plage. La Société canadienne d’hypothèques et de logement conseille de ne pas dépasser 45 % l’hiver et de descendre à environ 30 % pendant les grands froids, pour éviter la condensation dans les fenêtres.')
+   + P('Avant d’acheter quoi que ce soit, mesurez. Un hygromètre se vend quelques dollars en quincaillerie. Si votre taux est déjà à 35 % en janvier, vous n’avez probablement pas besoin d’un humidificateur.')
+   + '<h3>Les signes d’un air trop sec</h3>' + liste(['La peau, les yeux ou la gorge irrités au réveil.', 'Beaucoup d’électricité statique.', 'Des planchers et des meubles en bois qui craquent ou se fendillent.'])
+   + '<h3>Les signes d’un air trop humide</h3>' + liste(['De la buée ou de la glace au bas des fenêtres.', 'Des taches sombres dans les coins ou derrière les meubles.', 'Une odeur de renfermé.'])
+   + P('Dans ce deuxième cas, n’ajoutez pas d’humidité. Regardez plutôt du côté de l’' + L('echangeurs-d-air', 'échangeur d’air') + '.')),
+  ('types', 'Les trois types', 'Portatif, à évaporation ou à vapeur?',
+   table(['', 'Portatif', 'Central à évaporation', 'Central à vapeur'], [
+    ['Couvre', 'Une pièce', 'Toute la maison', 'Toute la maison'],
+    ['Conduits', 'Non requis', 'Requis', 'Requis'],
+    ['Électricité', 'Faible', 'Faible', 'Plus élevée'],
+    ['Entretien', 'Très fréquent', 'Tampon à remplacer', 'Réservoir à nettoyer']])
+   + '<h3>L’humidificateur portatif</h3>' + P('Il coûte peu et ne demande aucune installation. En échange, il faut le remplir souvent et le nettoyer rigoureusement : une eau qui stagne devient vite un nid à bactéries et à moisissures, que l’appareil souffle ensuite dans la pièce.')
+   + '<h3>L’humidificateur central à évaporation</h3>' + P('Aussi appelé humidificateur à rideau d’eau. L’air des conduits traverse un tampon mouillé et se charge d’humidité. C’est simple et peu énergivore, mais l’appareil a besoin d’air chaud pour bien travailler. Il est donc moins efficace avec une thermopompe, qui souffle un air plus tiède qu’une fournaise.')
+   + '<h3>L’humidificateur central à vapeur</h3>' + P('Il fait bouillir l’eau et envoie la vapeur dans les conduits. Il ne dépend pas de la température de l’air : il fonctionne aussi bien avec une ' + L('thermopompes-centrales', 'thermopompe centrale') + ' qu’avec une fournaise. Il consomme plus d’électricité et coûte plus cher à l’achat, mais c’est le plus rapide et le plus précis.')),
+  ('modele', 'Notre choix', 'Le modèle que nous installons : Thermolec Acu-Steam',
+   P('Pour un système central, nous installons l’humidificateur à vapeur Acu-Steam de Thermolec, un fabricant de Montréal. Voici pourquoi :')
+   + liste(['Un humidistat mesure l’humidité et l’appareil ajuste sa production tout seul.', 'L’élément chauffant est autonettoyant et le réservoir se retire sans toucher à l’électricité ni à la plomberie.', 'Plusieurs capacités sont offertes, jusqu’à 12,8 lb de vapeur par heure.', 'La garantie du fabricant couvre 2 ans les composants électriques, 5 ans le réservoir et 10 ans les éléments.'])
+   + P('La bonne capacité dépend du volume de la maison et de son étanchéité. Une maison ancienne, où l’air s’infiltre, en demande plus qu’une maison neuve de la même taille.')),
+  ('entretien', 'Entretien', 'Comment entretenir votre humidificateur',
+   liste(['<b>Portatif :</b> videz et rincez le réservoir chaque jour. Nettoyez-le à fond au moins une fois par semaine.', '<b>À évaporation :</b> remplacez le tampon selon les indications du fabricant, avant le début de la saison de chauffage.', '<b>À vapeur :</b> faites nettoyer le réservoir. Une eau dure, comme celle de plusieurs puits, demande des nettoyages plus fréquents.', '<b>Tous les modèles centraux :</b> coupez l’eau et arrêtez l’appareil au printemps.'])
+   + P('Nous pouvons le vérifier pendant l’' + L('entretien-nettoyage-thermopompe-climatiseur-joliette', 'entretien de votre système') + '.')),
+  ], [
+  ('Peut-on installer un humidificateur central avec une thermopompe?', 'Oui, avec une thermopompe centrale. Choisissez de préférence un modèle à vapeur, qui ne dépend pas de la température de l’air dans les conduits. Une thermopompe murale n’a pas de conduits : il faut alors un appareil portatif.'),
+  ('Quel est le meilleur humidificateur pour la peau sèche?', 'Le type d’appareil change peu de choses pour la peau. Ce qui compte, c’est de garder un taux stable, entre 30 % et 45 % l’hiver. Si l’irritation persiste, consultez un professionnel de la santé.'),
+  ('Un humidificateur peut-il causer de la moisissure?', 'Oui, s’il est mal réglé ou mal entretenu. Baissez le réglage dès que de la buée apparaît dans les fenêtres.'),
+  ('Combien coûte un humidificateur central installé?', 'Le prix dépend du type d’appareil, de sa capacité, de l’arrivée d’eau et du circuit électrique. Nous vous remettons un prix ferme après avoir vu votre système.')]),
+
+ 'services': (
+  'Services de chauffage et climatisation à Joliette',
+  'Installation, réparation et entretien de thermopompes, ventilation, réfrigération et ferblanterie à Joliette et dans Lanaudière. Urgence 24 h : 450-753-9426.',
+  'Des services complets d’installation et d’entretien',
+  'De la première visite au dépannage, nos propres employés s’occupent de tout, à la maison comme au travail.', 'Nos services', [
+  ('besoin', 'De quoi avez-vous besoin?', 'De quoi avez-vous besoin?',
+   tuiles([('reparation-thermopompe-climatiseur-joliette', 'Réparer un appareil en panne', 'Thermopompe, climatiseur ou chauffage. Urgence 24 h.'),
+    ('entretien-nettoyage-thermopompe-climatiseur-joliette', 'Faire nettoyer ma thermopompe', 'Entretien périodique, mural ou central.'),
+    ('thermopompe-installation', 'Installer ou remplacer un système', 'Thermopompe murale, multizone ou centrale.'),
+    ('contrats', 'Entretenir un bâtiment commercial', 'Visites planifiées selon vos équipements.')])),
+  ('installation', 'Installation et remplacement', 'Installation et remplacement',
+   P('Votre thermopompe s’arrête sans raison, votre climatiseur ne refroidit plus ou votre fournaise au mazout arrive en fin de vie? Nous évaluons ce qui peut être gardé, puis nous vous proposons un système adapté à la maison.')
+   + liste([L('climatiseur-mural-thermopompe', 'Climatiseur mural et thermopompe murale'), L('thermopompes-centrales', 'Thermopompe centrale') + ' et ' + L('fournaises-electriques', 'fournaise électrique'), L('geothermie', 'Géothermie') + ' : conception et installation', L('planchers-radiants', 'Planchers radiants') + ' à l’eau chaude', L('echangeurs-d-air', 'Échangeur d’air') + ' et ' + L('qualite-de-l-air', 'qualité de l’air')])
+   + P('Vous voulez d’abord un ordre de grandeur? Consultez nos ' + L('guide-remplacer-thermopompe', 'prix par capacité') + '.')),
+  ('entretien', 'Entretien et réparation', 'Entretien et réparation',
+   P('Un appareil encrassé chauffe moins bien, consomme plus et s’use plus vite. Nos techniciens nettoient et vérifient les thermopompes murales, les systèmes centraux et les échangeurs d’air. En cas de panne, le service d’urgence répond 24 heures sur 24, 7 jours sur 7.')
+   + '<div class="cta-ligne"><a class="btn btn-r" href="demande-service.html">Demander un service</a></div>'),
+  ('commercial', 'Commerces et industries', 'Commerces, industries et institutions',
+   P('Nous concevons, installons et entretenons les systèmes des bâtiments commerciaux, industriels et institutionnels de Lanaudière.')
+   + liste([L('ventilation-commerciale-joliette', 'Ventilation commerciale') + ' : conception, installation et mise en service', L('refrigeration-commerciale-joliette', 'Réfrigération commerciale') + ' : chambres froides et équipements d’épicerie', L('ferblanterie-joliette', 'Ferblanterie') + ' : installation de conduits en chantier'])),
+  ('equipe', 'Qui vient chez vous', 'Qui vient chez vous?',
+   P('Des employés de Bédard, pas des sous-traitants. Plus de 65 personnes travaillent à Joliette : frigoristes, ferblantiers, dessinateurs et chargés de projets. ' + L('bedard', 'Découvrez notre équipe') + ' ou ' + L('avis', 'lisez les avis de nos clients') + '.')),
+  ], [
+  ('Quels secteurs desservez-vous?', 'Joliette, toute la MRC et une bonne partie de Lanaudière. La <a href="contact-climatisation-joliette.html#secteurs">liste des secteurs</a> est sur la page Contact.'),
+  ('Réparez-vous un appareil installé par une autre entreprise?', 'Nous évaluons chaque demande. Ayez en main la marque et le modèle de l’appareil au moment d’appeler.'),
+  ('Offrez-vous un service d’urgence?', 'Oui, 24 heures sur 24, 7 jours sur 7, au 450-753-9426.')]),
+
+ 'chauffage': (
+  'Système de chauffage à Joliette : comment choisir',
+  'Thermopompe, fournaise électrique, au gaz ou au bois, géothermie, plancher radiant : comparez les systèmes de chauffage et choisissez le bon pour votre maison.',
+  'Quel système de chauffage pour votre maison?',
+  'Tout part d’une question : avez-vous des conduits? Voici les systèmes que nous installons à Joliette et dans Lanaudière.', 'Chauffage résidentiel', [
+  ('comparer', 'Comparer les systèmes', 'Comparer les systèmes de chauffage',
+   table(['Système', 'Conduits', 'Climatise aussi', 'Idéal pour'], [
+    [L('thermopompes-murales', 'Thermopompe murale'), 'Non', 'Oui', 'Une maison à plinthes électriques'],
+    [L('thermopompes-centrales', 'Thermopompe centrale'), 'Oui', 'Oui', 'Une maison déjà à air pulsé'],
+    [L('fournaises-electriques', 'Fournaise'), 'Oui', 'Non', 'Le chauffage principal, seul ou avec une thermopompe'],
+    [L('geothermie', 'Géothermie'), 'Oui, le plus souvent', 'Oui', 'Un projet à long terme, avec un terrain adapté'],
+    [L('planchers-radiants', 'Plancher radiant'), 'Non', 'Non', 'Une construction neuve ou une rénovation majeure']])),
+  ('thermopompes', 'Thermopompes', 'Thermopompes : chauffer et climatiser avec un seul appareil',
+   P('La thermopompe déplace la chaleur au lieu de la produire. C’est pourquoi elle consomme moins qu’un chauffage électrique classique pendant une bonne partie de l’hiver.')
+   + '<h3>Sans conduits : murale, cassette ou console</h3>' + P('Une ' + L('thermopompes-murales', 'thermopompe murale') + ' s’installe en hauteur sur un mur. La cassette se loge dans le plafond et la console se place près du plancher. Pour plusieurs pièces, un ' + L('thermopompes-multizones', 'système multizone') + ' relie plusieurs unités intérieures à une seule unité extérieure. Gardez vos plinthes : elles prennent le relais par grand froid.')
+   + '<h3>Avec conduits : la thermopompe centrale</h3>' + P('La ' + L('thermopompes-centrales', 'thermopompe centrale') + ' travaille avec la fournaise et dessert toute la maison. ' + L('choisir', 'Comparer murale, multizone et centrale') + '.')),
+  ('fournaises', 'Fournaises', 'Fournaises : électrique, au gaz ou au bois',
+   P('La fournaise est le cœur d’un système à air pulsé : un ventilateur pousse l’air chaud dans les conduits.')
+   + liste(['<b>Électrique :</b> la plus simple à installer et à entretenir. Elle se combine très bien avec une thermopompe.', '<b>Au gaz :</b> beaucoup de puissance par grand froid. Il faut un accès au gaz naturel ou un réservoir de propane.', '<b>Au bois ou combinée bois et électricité :</b> utile en cas de panne de courant si l’appareil est prévu pour cela, mais elle demande de la manutention.'])
+   + P('Pour aider un système qui ne suffit plus par grand froid, voyez plutôt le ' + L('chauffage-auxiliaire-joliette', 'chauffage d’appoint') + '.')),
+  ('mazout', 'Vous chauffez au mazout?', 'Vous chauffez au mazout? Planifiez le remplacement',
+   P('Depuis le 31 décembre 2023, le Québec interdit de remplacer un appareil au mazout par un autre appareil au mazout ou à un autre combustible fossile dans la plupart des maisons existantes. Certaines réparations majeures sont aussi interdites sur les appareils de plus de 20 ans. Les règles et les exceptions sont expliquées sur le <a href="https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/chauffage-mazout" rel="noopener">site du gouvernement du Québec</a>.')
+   + P('N’attendez pas la panne en plein mois de janvier. Vos conduits peuvent souvent servir à une fournaise électrique jumelée à une thermopompe centrale.')),
+  ('choisir', 'Bien choisir', 'Les cinq questions à se poser',
+   liste(['Ma maison a-t-elle des conduits, et sont-ils en bon état?', 'Est-ce que je veux aussi la climatisation?', 'Quelles pièces sont difficiles à chauffer?', 'Mon panneau électrique peut-il recevoir un nouvel appareil?', 'Combien de temps est-ce que je compte garder la maison?'])
+   + P('Un conseiller répond à ces questions avec vous pendant la visite. Nous offrons aussi du ' + L('financement', 'financement avec Financeit') + ', sous réserve d’approbation.')),
+  ], [
+  ('Quel est le système de chauffage le plus économique au Québec?', 'Pour la plupart des maisons chauffées à l’électricité, ajouter une thermopompe réduit la consommation. L’économie réelle dépend de l’isolation, du climat et de vos habitudes.'),
+  ('Une thermopompe suffit-elle comme seul chauffage?', 'Au Québec, gardez un chauffage d’appoint : plinthes, fournaise ou éléments électriques. La capacité d’une thermopompe diminue quand il fait très froid.'),
+  ('Combien coûte une thermopompe installée?', 'Comptez {{P_MUR}} pour une murale et {{P_CEN_2}} pour une centrale de 2 tonnes. {{P_COND}}')]),
+
  'guide-remplacer-thermopompe': (
   'Remplacer une thermopompe : à quel prix? Murale et centrale',
   'Prix pour remplacer une thermopompe murale, multizone ou centrale, installation standard incluse. Facteurs de coût et signes qu’il est temps de remplacer.',

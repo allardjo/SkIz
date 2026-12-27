@@ -7,10 +7,10 @@ Ces 14 consignes font autorité. En cas de conflit avec une note plus ancienne, 
 | 1 | Conserver les URL qui génèrent du trafic | `data/table-urls.csv` | Fait : aucune page active ne change d'adresse |
 | 2 | Tableau de correspondance complet | `data/table-urls.csv` (81 anciennes, 16 nouvelles) | Fait, régénéré par `verifier_seo.py` |
 | 3 | Redirections 301 individuelles | `wordpress/redirections.csv` (importation dans l'extension Redirection) | Prêt : 7, en un seul saut |
-| 4 | Garder et actualiser les articles | `data/contenu-actuel/` | Prix (2 articles) réécrits; 5 articles à actualiser |
+| 4 | Garder et actualiser les articles | `data/contenu-actuel/` | 3 articles réécrits; 4 à actualiser |
 | 5 | Pages distinctes installation, réparation, entretien | `/services/installation-…`, `/reparation-…`, `/entretien-…` | Fait |
 | 6 | Référencement local par municipalité | Section « Pages par municipalité » ci-dessous | Architecture prévue, aucune page créée |
-| 7 | Titre, description, canonique, H1 par page | Yoast dans WordPress; valeurs de départ dans le tableau | Fait pour les 27 pages maquettées |
+| 7 | Titre, description, canonique, H1 par page | Yoast dans WordPress; valeurs de départ dans le tableau | Fait pour les 30 pages maquettées |
 | 8 | Données structurées | HVACBusiness partout, BreadcrumbList partout sauf l'accueil, Article sur les guides | Fait |
 | 9 | Vitesse mobile | Section « Vitesse » | Seuils respectés sur les maquettes; à reprendre dans WordPress |
 | 10 | Sitemap XML et robots.txt | Yoast (`/sitemap_index.xml`) et `wordpress/robots.txt` | Prêt |
@@ -23,8 +23,12 @@ Ces 14 consignes font autorité. En cas de conflit avec une note plus ancienne, 
 Aucune page n'est supprimée, fusionnée, redirigée ou mise en `noindex` sans que l'historique (clics, affichages, liens externes du tableau) ait été montré au propriétaire **et approuvé par écrit**. Cela vaut aussi pour le regroupement des fiches de filtres proposé dans `10-fiches-filtres.md` : ce n'est qu'une proposition.
 
 ## Pages existantes sans nouvelle version (bloquant pour le lancement)
-16 pages, 613 clics sur 4 936 en 16 mois (12 %). Les « ébauches » du site de test sont vides : les publier effacerait du contenu qui se classe. Au lancement, chacune a sa nouvelle version **ou** garde son texte actuel dans le nouveau gabarit. Ordre de travail, par clics :
-humidificateur (305), services (68), chauffage (56), types de chauffage (34), planchers radiants (33), humidificateurs (27), fournaises (26), géothermie (23), purificateur (article, 18), ventilation (13), purificateurs (5), conditions (3), climatisation (2), climatiseur central, échangeur d'air (article) et blogue.
+13 pages, 184 clics sur 4 936 en 16 mois (4 %). Au départ, le 2026-12-24 : 16 pages et 613 clics. Les « ébauches » du site de test sont vides : les publier effacerait du contenu qui se classe. Au lancement, chacune a sa nouvelle version **ou** garde son texte actuel dans le nouveau gabarit.
+
+Fait le 2026-12-27 : humidificateur, services, chauffage.
+Ordre de travail pour la suite, par clics : types de chauffage (34), planchers radiants (33), humidificateurs (27), fournaises (26), géothermie (23), purificateur (article, 18), ventilation (13), purificateurs (5), conditions (3), climatisation (2), climatiseur central, échangeur d'air (article) et blogue.
+
+**À corriger sur le site en ligne sans attendre la refonte** : l'article `/tout-savoir-sur-differents-types-systemes-chauffage/` contient deux notes internes publiées par erreur (« J'ajoute une section unité murale ci-dessous », « donc je crois qu'il faudrait l'enlever »).
 
 Le texte actuel de chaque page (relevé du 2026-12-24) est dans `data/contenu-actuel/`. La page Avis n'y est pas : elle contient des noms de clients et ce dépôt est public.
 

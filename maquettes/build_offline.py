@@ -44,10 +44,6 @@ SRC = {
 }
 # ---------- pages générées ----------
 HUBS = {
- 'chauffage.html': ('Chauffage', 'Chauffage résidentiel', 'Comparez les systèmes selon les conduits et les pièces à chauffer.',
-   [('thermopompes-murales.html', 'Thermopompes murales', 'Sans conduits.'),
-    ('thermopompes-centrales.html', 'Thermopompes centrales', 'Avec conduits.'),
-    ('fournaises-electriques.html', 'Fournaises électriques', 'Chauffage à air pulsé.')]),
  'residentiel.html': ('Résidentiel', "Votre maison, tout confort, toute l'année.", 'Chauffage, climatisation, qualité de l\'air et services pour votre maison.',
    [('thermopompes-murales.html', 'Thermopompe murale', 'Chauffe et climatise sans conduits.'),
     ('thermopompes-multizones.html', 'Thermopompe multizone', 'Plusieurs pièces avec une seule unité extérieure.'),
@@ -59,16 +55,10 @@ HUBS = {
     ('planchers-radiants.html', 'Planchers radiants', 'Une chaleur douce et uniforme.'),
     ('echangeurs-d-air.html', "Échangeur d'air", "Un air neuf et sain, sans perdre la chaleur : VRC et VRE."),
     ('purificateurs-d-air.html', "Purificateur d'air", "Réduire les particules et les odeurs dans l'air de la maison.")]),
- 'services.html': ('Services', "Des services complets d'installation et d'entretien.", 'Réparation, entretien, installation et chauffage : pour la maison comme pour le commerce.',
-   [('reparation-thermopompe-climatiseur-joliette.html', 'Réparation et dépannage', 'Thermopompe, climatiseur. Urgence 24 h.'),
-    ('entretien-nettoyage-thermopompe-climatiseur-joliette.html', 'Entretien et nettoyage', 'Un entretien périodique personnalisé.'),
-    ('thermopompe-installation.html', 'Installation de thermopompe', 'Murale ou centrale.'),
-    ('commercial.html', 'Services commerciaux', 'Ventilation, réfrigération et ferblanterie.'),
-    ('residentiel.html', 'Résidentiel', 'Tout pour la maison.')]),
  'blogue.html': ('Blogue', 'Conseils et guides de nos experts.', 'Articles informatifs et guides de prix pour comprendre, comparer et bien choisir.',
    [('prix-climatiseur-mural.html', "Climatiseur mural : à quel prix s'attendre?", 'Article phare, mis à jour en 2026.'),
     ('guide-remplacer-thermopompe.html', 'Remplacer sa thermopompe : à quel prix?', 'Nos fourchettes de prix par capacité.'),
-    ('guide-humidificateur.html', 'Quel est le meilleur humidificateur?', '(à venir)'),
+    ('guide-humidificateur.html', 'Quel est le meilleur humidificateur?', 'Portatif, à évaporation ou à vapeur : comment choisir.'),
     ('choisir.html', 'Thermopompe murale, multizone ou centrale?', 'Le bon système selon votre maison.'),
     ('climatiseur-mural-thermopompe.html', 'Climatiseur mural et thermopompe', 'Comparer les deux et choisir.')]),
 }
@@ -79,7 +69,6 @@ STUBS = {
  'geothermie.html': ('Géothermie', 'Page produit : conception et installation de systèmes géothermiques (URL actuelle /produits/geothermie/, à garder).'),
  'planchers-radiants.html': ('Planchers radiants', 'Page produit : planchers chauffants (URL actuelle /produits/planchers-radiants/, à garder; 21 000 impressions).'),
  'purificateurs-d-air.html': ("Purificateurs d'air", "Page produit à venir : purificateurs d'air (URL actuelle /produits/qualite-de-lair/purificateurs-dair/, à garder)."),
- 'guide-humidificateur.html': ('Quel est le meilleur humidificateur?', 'Guide à rafraîchir (système de ventilation résidentiel : 5 378 impressions).'),
  'conditions-utilisation.html': ('Conditions d\'utilisation', 'Page légale existante du site actuel, à reprendre (hors menu principal).'),
  'politique-de-confidentialite.html': ('Politique de confidentialité', 'À rédiger (Loi 25) : responsable de la protection des renseignements personnels, finalités, conservation.'),
 }
