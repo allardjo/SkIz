@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr-CA"><head><meta charset="utf-8">
+<title>Aperçu du nouveau site Bédard</title>
+<meta name="claude:search" content="Aperçu navigable d'un site web de chauffage et climatisation avant son lancement. On clique dans les vraies pages, on choisit une page dans le menu et on compare l'affichage ordinateur et téléphone. Barre bleu marine en haut, site complet dessous. Maquette de site, prototype, démo.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#d9dcd8;color:#003650;font:15px/1.4 system-ui,sans-serif}
+header{flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px;background:#000014;color:#fff}
+button{font:600 15px/1 system-ui,sans-serif;color:inherit;background:none;border:0;border-radius:8px;min-height:44px;padding:0 13px;cursor:pointer}
+header button:hover{background:#ffffff1f}
+button:focus-visible,input:focus-visible{outline:3px solid #28b0d8;outline-offset:-2px}
+#retour{font-size:20px}#retour:disabled{opacity:.35;cursor:default}
+#pages{background:#fff;color:#003650}#pages:hover{background:#e5e4d9}
+#titre{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 8px}
+.vues{display:flex;background:#ffffff1a;border-radius:9px}.vues [aria-pressed=true]{background:#fff;color:#003650}
+main{flex:1;position:relative;overflow:hidden;display:flex;justify-content:center}
+iframe{border:0;background:#fff;display:block;flex:none;width:100%;height:100%;transform-origin:0 0}
+main.tel iframe{width:390px;height:min(844px,calc(100% - 32px));margin:16px 0;border:9px solid #000014;border-radius:34px;box-sizing:content-box}
+#menu{position:absolute;inset:0;z-index:2;overflow:auto;background:#fff;padding:18px max(16px,calc(50% - 600px)) 40px}
+#menu[hidden]{display:none}
+#menu input{width:100%;max-width:420px;font:16px system-ui,sans-serif;min-height:46px;padding:0 14px;border:1px solid #7d93a0;border-radius:9px;color:inherit;background:#fff}
+#liste{columns:4 230px;column-gap:28px;margin-top:20px}
+section{break-inside:avoid;margin:0 0 22px}h2{font-size:16px;margin:0 0 4px;color:#8a4d3a}
+#liste button{display:block;width:100%;text-align:left;font-weight:500;line-height:1.25;padding:6px 10px;margin-left:-10px}
+#liste button:hover{background:#e5e4d9}#liste [aria-current]{background:#003650;color:#fff}
+@media(max-width:700px){header button{padding:0 10px}#titre{font-size:13px}.vues button{padding:0 9px;font-size:13px}main.tel iframe{width:100%;height:100%;margin:0;border:0;border-radius:0}}
+</style></head><body>
+<header><button id="retour" aria-label="Page précédente" disabled>←</button><button id="pages" aria-expanded="false" aria-controls="menu">Pages</button><span id="titre" aria-live="polite"></span>
+<div class="vues" role="group" aria-label="Affichage"><button data-vue="ordi">Ordinateur</button><button data-vue="tel">Téléphone</button></div></header>
+<main><div id="menu" hidden><input id="cherche" type="search" placeholder="Chercher une page" aria-label="Chercher une page"><div id="liste"></div></div><iframe id="site" title="Nouveau site Bédard"></iframe></main>
+<script>{
+const GROUPES=/*GROUPES*/;
+const $=i=>document.getElementById(i),noms={};GROUPES.forEach(g=>g[1].forEach(p=>noms[p[0]]=p[1]));
+const cadre=$('site'),scene=document.querySelector('main');let page='',pile=[],vue=innerWidth<700?'tel':'ordi';
+const depuisHash=()=>{const h=location.hash.slice(1);return noms[h]?h:'accueil'};
+const menu=o=>{$('menu').hidden=!o;$('pages').setAttribute('aria-expanded',o);$('pages').textContent=o?'Fermer':'Pages';if(o&&innerWidth>700)$('cherche').focus()};
+const aller=p=>{menu(false);cadre.src='site/'+p+'.html'};
+const arrivee=p=>{if(!noms[p])return;if(p!==page){if(page)pile.push(page);page=p}
+  $('retour').disabled=!pile.length;$('titre').textContent=noms[p];
+  document.querySelectorAll('#liste button').forEach(b=>b.dataset.p===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(depuisHash()!==p)location.replace('#'+p)};
+const taille=()=>{scene.className=vue;const w=scene.clientWidth,h=scene.clientHeight,s=cadre.style;
+  if(vue==='ordi'&&w<1280){const k=w/1280;s.width='1280px';s.height=h/k+'px';s.transform=`scale(${k})`;scene.style.justifyContent='flex-start'}
+  else{s.width=s.height=s.transform='';scene.style.justifyContent=''}
+  document.querySelectorAll('[data-vue]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vue===vue))};
+$('liste').innerHTML=GROUPES.map(g=>`<section><h2>${g[0]}</h2>${g[1].map(p=>`<button data-p="${p[0]}">${p[1]}</button>`).join('')}</section>`).join('');
+$('liste').addEventListener('click',e=>{const b=e.target.closest('button');if(b)aller(b.dataset.p)});
+const net=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+$('cherche').addEventListener('input',e=>{const q=net(e.target.value.trim());document.querySelectorAll('#liste section').forEach(s=>{let n=0;s.querySelectorAll('button').forEach(b=>{b.hidden=!net(b.textContent).includes(q);b.style.display=b.hidden?'none':'';n+=!b.hidden});s.hidden=!n;s.style.display=n?'':'none'})});
+$('pages').addEventListener('click',()=>menu($('menu').hidden));
+$('retour').addEventListener('click',()=>{const p=pile.pop();if(p){page='';aller(p)}});
+document.querySelectorAll('[data-vue]').forEach(b=>b.addEventListener('click',()=>{vue=b.dataset.vue;taille()}));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+addEventListener('message',e=>{if(e.source===cadre.contentWindow&&e.data&&typeof e.data.bedard==='string')arrivee(e.data.bedard)});
+addEventListener('hashchange',()=>{const p=depuisHash();if(p!==page)aller(p)});
+const observe=new ResizeObserver(taille);observe.observe(scene);taille();aller(depuisHash());
+}</script></body></html>
