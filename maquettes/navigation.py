@@ -21,7 +21,7 @@ MENUS = [
     ('Qualité de l’air', [('Échangeurs d’air', 'echangeurs-d-air'), ('Purificateurs d’air', 'purificateurs-d-air'), ('Humidificateurs', 'humidificateurs'), ('Boutique de filtres', 'boutique'), ('Quelle solution choisir?', 'qualite-de-l-air')])],
     ('Murale ou centrale?', 'Comparez les systèmes selon votre maison.', 'choisir', 'residentiel')),
  ('Commercial', [
-    ('Nos spécialités', [('Ventilation et ferblanterie', 'ventilation-commerciale-joliette'), ('Réfrigération', 'refrigeration-commerciale-joliette'), ('Climatisation', 'commercial#climatisation'), ('Chauffage', 'commercial#chauffage'), ('Contrôles de ventilation', 'commercial#controles')]),
+    ('Nos spécialités', [('Ventilation commerciale', 'ventilation-commerciale-joliette'), ('Réfrigération commerciale', 'refrigeration-commerciale-joliette'), ('Contrôle de bâtiment', 'commercial#controle')]),
     ('Service et entretien', [('Entretien préventif', 'contrats'), ('Réparation et dépannage', REPAIR), ('Urgence 24 h : 450-753-9426', PHONE)])],
     ('Gérez-vous un bâtiment?', 'Planifiez l’entretien de vos équipements.', 'contrats', 'commercial')),
  ('Entretien et réparation', [

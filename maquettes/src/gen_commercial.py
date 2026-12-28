@@ -1,7 +1,7 @@
 """Génère le corps HTML du hub Commercial (maquettes/src/commercial.body.html)."""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import depart
-DEPART = depart.carte('Votre projet commercial', [('commercial', x) for x in ('Ventilation et ferblanterie', 'Réfrigération commerciale', 'Climatisation commerciale', 'Chauffage commercial', 'Contrôles de ventilation')], note='Panne ou entretien?')
+DEPART = depart.carte('Votre projet commercial', [('commercial', x) for x in ('Ventilation commerciale', 'Réfrigération commerciale', 'Climatisation ou chauffage', 'Contrôle de bâtiment')], note='Panne ou entretien?')
 ARROW='<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 CHECK='<svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>'
 I={
@@ -11,9 +11,7 @@ I={
 'tool':'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
 'snow':'<path d="M12 2v20M4.9 6l14.2 12M19.1 6L4.9 18M2 12h20"/>',
 'wind':'<path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>',
-'flame':'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
 'sliders':'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
-'fan':'<circle cx="12" cy="12" r="1.6"/><path d="M12 10.4C12 6 10 3 7.5 4.200 5 5.400 7 9 10.500 11.500M13.600 12C18 12 21 10 19.800 7.500 18.600 5 15 7 12.500 10.500M12 13.600C12 18 14 21 16.500 19.800 19 18.600 17 15 13.500 12.500M10.400 12C6 12 3 14 4.200 16.500 5.400 19 9 17 11.500 13.500"/>',
 'layers':'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
 }
 def ic(n,c='ico'): return f'<svg class="{c}" viewBox="0 0 24 24">{I[n]}</svg>'
@@ -22,12 +20,9 @@ def carte(n,ident,icone,titre,texte,points,url,lien,fonce=False):
     return (f'<a class="metier{" metier-fonce" if fonce else ""} reveal d{n%3}" id="{ident}" href="{url}"><span class="num">0{n+1}</span><span class="ico-g">{ic(icone)}</span><h3>{titre}</h3><p>{texte}</p><ul>'
             + ''.join(f'<li>{x}</li>' for x in points) + f'</ul><span class="go">{lien} {ARROW}</span></a>')
 SPECIALITES=''.join([
- carte(0,'ventilation','wind','Ventilation et ferblanterie','Conception et installation de systèmes de ventilation. Nos ferblantiers installent et ajustent les conduits sur votre chantier.',["Conception et dessins d'atelier",'Conduits et pièces sur mesure, au besoin','Nettoyage et entretien des systèmes'],'ventilation-commerciale-joliette.html','Découvrir la ventilation',True),
- carte(1,'refrigeration','snow','Réfrigération','Nos frigoristes installent, entretiennent et dépannent vos systèmes de réfrigération commerciale.',['Installation de systèmes','Entretien préventif','Dépannage 24 h'],'refrigeration-commerciale-joliette.html','Découvrir la réfrigération'),
- carte(2,'climatisation','fan','Climatisation','La climatisation des commerces, des industries et des institutions, du choix du système à son entretien.',['Installation et remplacement','Entretien et service','Commercial et institutionnel'],'refrigeration-commerciale-joliette.html#climatisation','En savoir plus'),
- carte(3,'chauffage','flame','Chauffage','Le chauffage de votre bâtiment, pris en charge par la même équipe que la ventilation et la climatisation.',['Installation et remplacement','Entretien préventif','Dépannage 24 h'],'#depart','Parler de votre projet'),
- carte(4,'controles','sliders','Contrôles de ventilation','Le contrôle de vos systèmes de ventilation, pour fournir l\'air au bon endroit et au bon moment.',['Contrôle de la ventilation','Climatisation et réfrigération','Nouveau système ou système existant'],'#depart','Parler de votre projet'),
- carte(5,'entretien','cal','Entretien préventif','Des visites planifiées selon vos équipements et vos heures d\'activité, pour éviter les pannes au pire moment.',['Calendrier adapté à votre bâtiment','Suivi de vos équipements','Urgence 24 h'],'contrats.html','Planifier l\'entretien'),
+ carte(0,'ventilation','wind','Ventilation commerciale','Conception et installation de systèmes de ventilation adaptés à votre bâtiment, par nos propres ferblantiers.',["Conception et dessins d'atelier",'Installation et mise en service','Nettoyage et entretien des systèmes'],'ventilation-commerciale-joliette.html','Découvrir la ventilation'),
+ carte(1,'refrigeration','snow','Réfrigération commerciale','Nos frigoristes installent, entretiennent et dépannent vos systèmes de réfrigération et de climatisation.',['Installation et remplacement','Entretien préventif','Dépannage 24 h'],'refrigeration-commerciale-joliette.html','Découvrir la réfrigération',True),
+ carte(2,'controle','sliders','Contrôle de bâtiment','Un contrôle centralisé de la température dans tout votre bâtiment : le chauffage, la climatisation et la ventilation travaillent ensemble.',['Température selon les zones','Horaires selon vos activités','Chauffage, climatisation et ventilation'],'#depart','Parler de votre projet'),
 ])
 body=f'''<main>
 <!-- ================= HERO COMMERCIAL ================= -->
@@ -61,7 +56,7 @@ body=f'''<main>
 <!-- ================= NOS SPÉCIALITÉS ================= -->
 <section><div class="wrap">
   <div class="tete">
-    <div><span class="eyebrow">Nos spécialités</span><h2 class="reveal">Tout le confort de votre bâtiment, une seule équipe</h2></div>
+    <div><span class="eyebrow">Nos spécialités</span><h2 class="reveal">Trois spécialités, une seule équipe</h2></div>
     <p class="reveal d1">Nos ferblantiers et nos frigoristes travaillent sous le même toit : un seul interlocuteur pour coordonner votre projet.</p>
   </div>
   <div class="metiers">{SPECIALITES}</div>
