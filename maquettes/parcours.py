@@ -115,7 +115,7 @@ PAGES = {
    + '<div class="cta-ligne"><a class="btn btn-r" href="demande-service.html">Demander un service</a></div>'),
   ('commercial', 'Commerces et industries', 'Commerces, industries et institutions',
    P('Nous concevons, installons et entretenons les systèmes des bâtiments commerciaux, industriels et institutionnels de Lanaudière.')
-   + liste([L('ventilation-commerciale-joliette', 'Ventilation commerciale') + ' : conception, installation et mise en service', L('refrigeration-commerciale-joliette', 'Réfrigération commerciale') + ' : chambres froides et équipements d’épicerie', L('ferblanterie-joliette', 'Ferblanterie') + ' : installation de conduits en chantier'])),
+   + liste([L('ventilation-commerciale-joliette', 'Ventilation commerciale') + ' : conception, installation et mise en service', L('refrigeration-commerciale-joliette', 'Réfrigération commerciale') + ' : chambres froides et équipements d’épicerie', L('controle-de-batiment-joliette', 'Contrôle de bâtiment') + ' : température et état des équipements à distance', L('ferblanterie-joliette', 'Ferblanterie') + ' : installation de conduits en chantier'])),
   ('equipe', 'Qui vient chez vous', 'Qui vient chez vous?',
    P('Des employés de Bédard, pas des sous-traitants. Plus de 65 personnes travaillent à Joliette : frigoristes, ferblantiers, dessinateurs et chargés de projets. ' + L('bedard', 'Découvrez notre équipe') + ' ou ' + L('avis', 'lisez les avis de nos clients') + '.')),
   ], [

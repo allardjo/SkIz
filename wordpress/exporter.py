@@ -14,7 +14,7 @@ SRC, WP, OUT = SITE / 'dist/site-bedard-offline', SITE / 'wordpress', SITE / 'di
 DOM, IMG = 'https://cbedard.com', '/wp-content/themes/bedard-performance/img/'
 FEUILLES = {'choisir': 'standard', 'thermopompes-murales': 'produits', 'reparation-thermopompe-climatiseur-joliette': 'services', 'climatiseur-mural-thermopompe': 'pilier',
             'commercial': 'commercial', 'contact-climatisation-joliette': 'contact', 'avis': 'avis', 'carrieres': 'carrieres', 'ferblanterie-joliette': 'ferblanterie',
-            'index': 'accueil', 'refrigeration-commerciale-joliette': 'refrigeration'}
+            'index': 'accueil', 'refrigeration-commerciale-joliette': 'refrigeration', 'controle-de-batiment-joliette': 'controle'}
 ARTICLES = {'/air-climatise-mural-a-quel-prix-sattendre/', '/remplacer-thermopompe-a-quel-prix/', '/quel-est-meilleur-humidificateur-pour-maison/',
             '/tout-savoir-sur-differents-types-systemes-chauffage/', '/choisir-meilleur-purificateur-dair/',
             '/quel-est-le-meilleur-systeme-de-ventilation-residentiel/', '/echangeur-dair-au-quebec-utilisation-et-entretien/'}

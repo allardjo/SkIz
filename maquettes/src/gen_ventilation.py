@@ -152,7 +152,7 @@ body=f'''<main>
     <a class="lie reveal" href="#"><b>Services commerciaux</b><span>Tous nos services pour les bâtiments commerciaux.</span><i>{ic('layers')}</i></a>
     <a class="lie reveal d1" href="#"><b>Réfrigération commerciale</b><span>Installation, service et entretien de vos systèmes.</span><i>{ic('wind')}</i></a>
     <a class="lie reveal d2" href="#"><b>Ferblanterie</b><span>Conduits et pièces sur mesure.</span><i>{ic('tool')}</i></a>
-    <a class="lie reveal d3" href="#"><b>Échangeurs d'air</b><span>Pour les maisons : choix, installation et entretien.</span><i>{ic('refresh')}</i></a>
+    <a class="lie reveal d3" href="controle-de-batiment-joliette.html"><b>Contrôle de bâtiment</b><span>État des équipements et température à distance.</span><i>{ic('refresh')}</i></a>
   </div>
 </div></section>
 

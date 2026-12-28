@@ -32,7 +32,8 @@ Règles d'infrastructure à appliquer à la migration :
 ├── /commercial/                          NOUVEAU : hub commercial
 │   ├── /commercial/refrigeration-commerciale/      NOUVEAU
 │   ├── /commercial/ventilation-commerciale-joliette/   NOUVEAU (2 943 impressions)
-│   └── /commercial/ferblanterie/         NOUVEAU
+│   ├── /commercial/controle-de-batiment/   NOUVEAU
+│   └── /commercial/ferblanterie/         NOUVEAU (hors menu, accessible par Ventilation)
 ├── /services/                            Hub des services (garder l'URL)
 │   ├── /services/installation-thermopompe-joliette/   NOUVEAU (14 379 impressions)
 │   ├── /services/reparation-thermopompe-climatiseur-joliette/   NOUVEAU (7 491 + 1 166)
@@ -279,6 +280,12 @@ Photo du héros : image « refrigeration-commerciale-opt.jpg » de la bibliothè
 ## Correctif visuel : chiffres des étapes (13 octobre 2026)
 
 Les gros chiffres en contour (01 à 04 des déroulements, 01 à 06 des cartes commerciales, chiffres de l'accueil) montraient des traits parasites à l'intérieur du « 4 » : la police variable Mona Sans a des tracés qui se chevauchent, et un contour (`-webkit-text-stroke`) les dessine tous. Remplacé par des chiffres pleins en teinte pâle, sans contour. Toutes les pages ont été reconstruites. Quand Ballinger (police statique) sera installée, on pourra reconsidérer un contour, à tester sur chaque chiffre.
+
+## Sous-page Contrôle de bâtiment (maquette)
+
+Fichier : `maquettes/controle-de-batiment-joliette.html` (sources : `src/gen_controle.py`, `src/controle-extra.css`). URL cible : `/commercial/controle-de-batiment/`. Remplace la ferblanterie dans le menu Commercial (demande du 27 décembre 2026).
+
+Fourni par Bédard : contrôle à distance, état des équipements, changement de température à distance, réparation à distance. À confirmer avant publication : installation et mise à niveau de contrôles, marques, équipements raccordables, accès du client à l'écran. L'écran montré est un exemple fictif, annoncé comme tel.
 
 ## Sous-page Ferblanterie (maquette)
 

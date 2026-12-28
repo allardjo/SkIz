@@ -32,6 +32,7 @@ SRC = {
  'ventilation-commerciale-joliette.html': ('ventilation-commerciale-joliette.html', 'Ventilation commerciale'),
  'refrigeration-commerciale-joliette.html': ('refrigeration-commerciale-joliette.html', 'Réfrigération commerciale'),
  'ferblanterie-joliette.html': ('ferblanterie-joliette.html', 'Ferblanterie'),
+ 'controle-de-batiment-joliette.html': ('controle-de-batiment-joliette.html', 'Contrôle de bâtiment'),
  'carrieres.html': ('carrieres.html', 'Carrières'),
  'avis.html': ('avis.html', 'Avis clients'),
  'thermopompes-murales.html': ('produits-thermopompes-murales.html', 'Produit : thermopompes murales'),

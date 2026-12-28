@@ -55,6 +55,14 @@ PAGES = {
      {"@type":"Service","@id":"https://cbedard.com/commercial/ferblanterie/#service","name":"Ferblanterie en ventilation","serviceType":"Installation de conduits et de pièces de ferblanterie, pièces sur mesure au besoin","provider":{"@id":"https://cbedard.com/#entreprise"},"areaServed":{"@type":"AdministrativeArea","name":"Lanaudière"}},
      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://cbedard.com/"},{"@type":"ListItem","position":2,"name":"Commercial","item":"https://cbedard.com/commercial/"},{"@type":"ListItem","position":3,"name":"Ferblanterie"}]},
      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":x["q"],"acceptedAnswer":{"@type":"Answer","text":x["a"]}} for x in json.load(open('/home/user/SkIz/maquettes/src/ferblanterie.faq.json',encoding='utf-8'))]}]}, ensure_ascii=False)),
+ 'controle': dict(BODY='controle.body.html', OUT='controle-de-batiment-joliette.html', CANON='https://cbedard.com/commercial/controle-de-batiment/',
+   title='Contrôle de bâtiment à Joliette | Bédard',
+   desc="Contrôle de bâtiment à Joliette : état des équipements, température et diagnostic à distance pour commerces, industries et institutions. Soumission.",
+   ld=json.dumps({"@context":"https://schema.org","@graph":[
+     {"@type":"WebPage","@id":"https://cbedard.com/commercial/controle-de-batiment/#page","url":"https://cbedard.com/commercial/controle-de-batiment/","name":"Contrôle de bâtiment à Joliette","about":{"@id":"https://cbedard.com/#entreprise"}},
+     {"@type":"Service","@id":"https://cbedard.com/commercial/controle-de-batiment/#service","name":"Contrôle de bâtiment","serviceType":"Contrôle centralisé et à distance des systèmes de ventilation, de climatisation et de chauffage","provider":{"@id":"https://cbedard.com/#entreprise"},"areaServed":{"@type":"AdministrativeArea","name":"Lanaudière"}},
+     {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://cbedard.com/"},{"@type":"ListItem","position":2,"name":"Commercial","item":"https://cbedard.com/commercial/"},{"@type":"ListItem","position":3,"name":"Contrôle de bâtiment"}]},
+     {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":x["q"],"acceptedAnswer":{"@type":"Answer","text":x["a"]}} for x in json.load(open('/home/user/SkIz/maquettes/src/controle.faq.json',encoding='utf-8'))]}]}, ensure_ascii=False)),
  'reparation': dict(BODY='reparation.body.html', OUT='reparation-thermopompe-climatiseur-joliette.html', CANON='https://cbedard.com/services/reparation-thermopompe-climatiseur-joliette/',
    title='Réparation de thermopompe à Joliette | Bédard',
    desc='Réparation de thermopompe et de climatiseur à Joliette : diagnostic précis, soumission claire avant les travaux, urgence 24 h. Appelez-nous.',
@@ -86,7 +94,7 @@ PAGES = {
 for key, P in PAGES.items():
     BODY, OUT, CANON, title, desc, ld = P['BODY'], P['OUT'], P['CANON'], P['title'], P['desc'], P['ld']
     json.loads(ld)
-    extra = extra_base + (open(ROOT + 'src/commercial-extra.css', encoding='utf-8').read() if key in ('commercial', 'ventilation', 'refrigeration', 'ferblanterie') else '') + (open(ROOT + 'src/refrigeration-extra.css', encoding='utf-8').read() if key == 'refrigeration' else '') + (open(ROOT + 'src/ferblanterie-extra.css', encoding='utf-8').read() if key == 'ferblanterie' else '') + (open(ROOT + 'src/services-extra.css', encoding='utf-8').read() if key in ('reparation', 'entretien', 'chauffage') else '')
+    extra = extra_base + (open(ROOT + 'src/commercial-extra.css', encoding='utf-8').read() if key in ('commercial', 'ventilation', 'refrigeration', 'ferblanterie', 'controle') else '') + (open(ROOT + 'src/refrigeration-extra.css', encoding='utf-8').read() if key == 'refrigeration' else '') + (open(ROOT + 'src/ferblanterie-extra.css', encoding='utf-8').read() if key == 'ferblanterie' else '') + (open(ROOT + 'src/controle-extra.css', encoding='utf-8').read() if key == 'controle' else '') + (open(ROOT + 'src/services-extra.css', encoding='utf-8').read() if key in ('reparation', 'entretien', 'chauffage') else '')
     body = open(ROOT + 'src/' + BODY, encoding='utf-8').read()
     css2 = re.sub(r'url\(\{\{IMG_[A-Z]+\}\}\)', 'none', css)
     assert len(title) <= 60 and len(desc) <= 160, (key, len(title), len(desc))

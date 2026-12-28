@@ -22,7 +22,7 @@ def carte(n,ident,icone,titre,texte,points,url,lien,fonce=False):
 SPECIALITES=''.join([
  carte(0,'ventilation','wind','Ventilation commerciale','Conception et installation de systèmes de ventilation adaptés à votre bâtiment, par nos propres ferblantiers.',["Conception et dessins d'atelier",'Installation et mise en service','Nettoyage et entretien des systèmes'],'ventilation-commerciale-joliette.html','Découvrir la ventilation'),
  carte(1,'refrigeration','snow','Réfrigération commerciale','Nos frigoristes installent, entretiennent et dépannent vos systèmes de réfrigération et de climatisation.',['Installation et remplacement','Entretien préventif','Dépannage 24 h'],'refrigeration-commerciale-joliette.html','Découvrir la réfrigération',True),
- carte(2,'controle','sliders','Contrôle de bâtiment',"Le contrôle centralisé et à distance des composantes du système qui gère l'environnement intérieur de votre bâtiment.",["Voir l'état des équipements à distance",'Changer la température à distance','Diagnostic et réparation à distance, quand la panne le permet'],'#depart','Parler de votre projet'),
+ carte(2,'controle','sliders','Contrôle de bâtiment',"Le contrôle centralisé et à distance des composantes du système qui gère l'environnement intérieur de votre bâtiment.",["Voir l'état des équipements à distance",'Changer la température à distance','Diagnostic et réparation à distance, quand la panne le permet'],'controle-de-batiment-joliette.html','Découvrir le contrôle à distance'),
 ])
 body=f'''<main>
 <!-- ================= HERO COMMERCIAL ================= -->

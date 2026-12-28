@@ -152,7 +152,7 @@ body=f'''<main>
   <div class="lies">
     <a class="lie reveal" href="#"><b>Services commerciaux</b><span>Tous nos services pour les bâtiments commerciaux.</span><i>{ic('layers')}</i></a>
     <a class="lie reveal d1" href="#"><b>Ventilation commerciale</b><span>Conception, ferblanterie et installation.</span><i>{ic('wind')}</i></a>
-    <a class="lie reveal d2" href="#"><b>Ferblanterie</b><span>Conduits et pièces sur mesure.</span><i>{ic('tool')}</i></a>
+    <a class="lie reveal d2" href="controle-de-batiment-joliette.html"><b>Contrôle de bâtiment</b><span>État des équipements et température à distance.</span><i>{ic('tool')}</i></a>
     <a class="lie reveal d3" href="#"><b>Carrières</b><span>Devenez frigoriste chez Bédard.</span><i>{ic('users')}</i></a>
   </div>
 </div></section>
