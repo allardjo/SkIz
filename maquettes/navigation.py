@@ -32,9 +32,8 @@ MENUS = [
     ('Ressources', [('Tous les articles', 'blogue'), ('Questions fréquentes', 'index#faq')])],
     ('Combien ça coûte?', 'Nos fourchettes de prix par capacité.', 'guide-remplacer-thermopompe', 'guide-thermopompe')),
  ('Bédard', [
-    ('Notre entreprise', [('Notre histoire et notre équipe', 'bedard'), ('Tous nos services', 'services'), ('Licences et affiliations', 'bedard#licences'), ('Carrières', 'carrieres')]),
-    ('Nos clients', [('Avis clients', 'avis'), ('Nos marques', 'bedard#marques')]),
-    ('Nous joindre', [('Coordonnées et heures', 'contact-climatisation-joliette'), ('Secteurs desservis', 'contact-climatisation-joliette#secteurs')])],
+    ('Notre entreprise', [('Notre histoire et notre équipe', 'bedard'), ('Tous nos services', 'services'), ('Nos marques', 'bedard#marques'), ('Licences et affiliations', 'bedard#licences'), ('Avis clients', 'avis')]),
+    ('Nous joindre', [('Coordonnées et heures', 'contact-climatisation-joliette'), ('Secteurs desservis', 'contact-climatisation-joliette#secteurs'), ('Carrières', 'carrieres')])],
     ('À Joliette depuis 1983', 'Les métiers derrière nos installations.', 'bedard', 'equipe')),
 ]
 
