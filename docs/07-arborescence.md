@@ -285,7 +285,7 @@ Les gros chiffres en contour (01 à 04 des déroulements, 01 à 06 des cartes co
 
 Fichier : `maquettes/controle-de-batiment-joliette.html` (sources : `src/gen_controle.py`, `src/controle-extra.css`). URL cible : `/commercial/controle-de-batiment/`. Remplace la ferblanterie dans le menu Commercial (demande du 27 décembre 2026).
 
-Fourni par Bédard : contrôle à distance, état des équipements, changement de température à distance, réparation à distance. À confirmer avant publication : installation et mise à niveau de contrôles, marques, équipements raccordables, accès du client à l'écran. L'écran montré est un exemple fictif, annoncé comme tel.
+Fourni par Bédard : contrôle à distance, état des équipements, changement de température à distance, réparation à distance. Confirmé par Bédard : installation et mise à niveau de contrôles, horaires et zones, raccordement de la ventilation, de la climatisation, du chauffage et des unités de toit, vérification à distance avant de se déplacer, formation du client. Reste à recevoir : marques installées, vraie capture d'écran, exemple de bâtiment, photo d'un panneau de contrôle. L'écran montré est un exemple fictif, annoncé comme tel.
 
 ## Sous-page Ferblanterie (maquette)
 
