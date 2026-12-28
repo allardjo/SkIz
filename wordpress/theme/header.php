@@ -19,6 +19,8 @@
             if (in_array('carte', (array) $colonne->classes, true)) :
                 $photo = get_post_meta($colonne->ID, '_bpt_photo', true); ?>
         <a class="bn-card" href="<?php echo esc_url($colonne->url); ?>"><?php if ($photo) : ?><img alt="" loading="lazy" src="<?php echo esc_url(get_theme_file_uri($photo)); ?>"><?php endif; ?><b><?php echo esc_html($colonne->title); ?></b><span><?php echo esc_html($colonne->description); ?></span></a>
+<?php       elseif (!$colonne->enfants) : ?>
+        <a class="bn-tout" href="<?php echo esc_url($colonne->url); ?>"><?php echo esc_html($colonne->title); ?></a>
 <?php       else : ?>
         <div><strong><?php echo esc_html($colonne->title); ?></strong><?php foreach ($colonne->enfants as $lien) echo '<a href="' . esc_url($lien->url) . '">' . esc_html($lien->title) . '</a>'; ?></div>
 <?php       endif;

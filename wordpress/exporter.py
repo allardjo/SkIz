@@ -174,7 +174,8 @@ for e in soup.select_one('#bn-nav').children:
     if e.name == 'a': principal.append({'titre': e.get_text(strip=True), 'url': url(e)}); continue
     r = {'titre': e.summary.get_text(strip=True), 'url': '#', 'enfants': []}
     for c in e.select_one('.bn-panel').find_all(recursive=False):
-        if c.name == 'a': r['enfants'].append({'titre': c.b.get_text(strip=True), 'url': url(c), 'texte': c.span.get_text(strip=True), 'photo': c.img['src']})
+        if 'bn-tout' in c.get('class', []): r['enfants'].append({'titre': c.get_text(strip=True), 'url': url(c)})
+        elif c.name == 'a': r['enfants'].append({'titre': c.b.get_text(strip=True), 'url': url(c), 'texte': c.span.get_text(strip=True), 'photo': c.img['src']})
         else: r['enfants'].append({'titre': c.strong.get_text(strip=True), 'url': '#', 'enfants': [{'titre': a.get_text(strip=True), 'url': url(a)} for a in c.find_all('a')]})
     principal.append(r)
 pied = soup.select('footer.pied .grille > div'); liens_pied = lambda d: [{'titre': a.get_text(strip=True), 'url': url(a)} for a in d.select('li a')]
