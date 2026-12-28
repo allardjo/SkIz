@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Services commerciaux CVAC-R à Joliette | Bédard</title>
-    <meta name="description" content="Ventilation, réfrigération et ferblanterie pour commerces, industries et institutions à Joliette et Lanaudière. Conception, entretien, urgence 24 h.">
+    <meta name="description" content="Ventilation, réfrigération et climatisation pour commerces, industries et institutions à Joliette et Lanaudière. Conception, entretien, urgence 24 h.">
     <link rel="canonical" href="https://cbedard.com/commercial/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -477,7 +477,7 @@ header.site.solid .burger{background:rgba(255,255,255,.14);color:#fff}
   .duo,.prix,.faq-zone{grid-template-columns:1fr;gap:2.4rem}
   .avis3{grid-template-columns:1fr}
   .lies{grid-template-columns:1fr 1fr}
-  .carte-sombre{position:static}
+  .carte-sombre{position:relative;top:0}
 }
 @media (max-width:720px){
   .faits{margin-top:-2rem}
@@ -756,14 +756,14 @@ details.zones-tout{margin-top:1.6rem;border:0;padding:0}
     <div>
       <nav class="fil" aria-label="Fil d'Ariane"><a href="#">Accueil</a><span>›</span><b>Commercial</b></nav>
       <div class="pastille reveal"><b><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></b>Commercial · Industriel · Institutionnel</div>
-      <h1 class="reveal d1">Ventilation, réfrigération et ferblanterie pour <em>votre bâtiment</em></h1>
+      <h1 class="reveal d1">Ventilation, réfrigération et climatisation pour <em>votre bâtiment</em></h1>
       <p class="lead reveal d2"><b>Une seule équipe, de la conception à l'entretien.</b> Plus de 40 ans d'expertise dans Lanaudière, une équipe de plus de 65 employés et un service d'urgence 24 h pour les commerces, les industries et les institutions.</p>
       <div class="cta reveal d3">
         <a class="btn btn-b" href="#soumission">Demander une soumission <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-l" href="tel:+14507539426" data-track="call_tracking"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Urgence 24 h : <span class="nw">450-753-9426</span></span></a>
       </div>
     </div>
-    <form class="devis-carte reveal d2" id="depart" action="soumission.html#soum" method="get" data-depart><h2>Votre projet commercial</h2><p class="sous">Sans engagement, environ 2 minutes.</p><div class="champ"><label for="depart-projet">Votre projet</label><select id="depart-projet" name="bp_projet"><option value="commercial|Réfrigération commerciale">Réfrigération commerciale</option><option value="commercial|Ventilation">Ventilation</option><option value="commercial|Ferblanterie et pièces sur mesure">Ferblanterie et pièces sur mesure</option><option value="commercial|Climatisation commerciale">Climatisation commerciale</option></select></div><div class="champ"><label for="depart-ville">Ville du projet</label><input id="depart-ville" name="bp_ville" autocomplete="address-level2" maxlength="80" placeholder="Joliette"></div><button class="btn btn-r" type="submit">Commencer <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p class="note">Panne ou entretien? <a href="tel:+14507539426" data-track="call_tracking">Appelez le <span class="nw">450-753-9426</span></a></p></form>
+    <form class="devis-carte reveal d2" id="depart" action="soumission.html#soum" method="get" data-depart><h2>Votre projet commercial</h2><p class="sous">Sans engagement, environ 2 minutes.</p><div class="champ"><label for="depart-projet">Votre projet</label><select id="depart-projet" name="bp_projet"><option value="commercial|Ventilation et ferblanterie">Ventilation et ferblanterie</option><option value="commercial|Réfrigération commerciale">Réfrigération commerciale</option><option value="commercial|Climatisation commerciale">Climatisation commerciale</option><option value="commercial|Chauffage commercial">Chauffage commercial</option><option value="commercial|Contrôles de ventilation">Contrôles de ventilation</option></select></div><div class="champ"><label for="depart-ville">Ville du projet</label><input id="depart-ville" name="bp_ville" autocomplete="address-level2" maxlength="80" placeholder="Joliette"></div><button class="btn btn-r" type="submit">Commencer <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p class="note">Panne ou entretien? <a href="tel:+14507539426" data-track="call_tracking">Appelez le <span class="nw">450-753-9426</span></a></p></form>
   </div>
 </div>
 
@@ -777,29 +777,13 @@ details.zones-tout{margin-top:1.6rem;border:0;padding:0}
   </div>
 </div></div>
 
-<!-- ================= LES TROIS MÉTIERS ================= -->
+<!-- ================= NOS SPÉCIALITÉS ================= -->
 <section><div class="wrap">
   <div class="tete">
-    <div><span class="eyebrow">Nos expertises</span><h2 class="reveal">Trois métiers, une seule équipe</h2></div>
-    <p class="reveal d1">Ventilation, réfrigération et ferblanterie sous le même toit : un seul interlocuteur pour coordonner votre projet.</p>
+    <div><span class="eyebrow">Nos spécialités</span><h2 class="reveal">Tout le confort de votre bâtiment, une seule équipe</h2></div>
+    <p class="reveal d1">Nos ferblantiers et nos frigoristes travaillent sous le même toit : un seul interlocuteur pour coordonner votre projet.</p>
   </div>
-  <div class="metiers">
-    <a class="metier reveal" href="#"><span class="num">01</span><span class="ico-g"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20M4.9 6l14.2 12M19.1 6L4.9 18M2 12h20"/></svg></span>
-      <h3>Réfrigération commerciale</h3>
-      <p>Des techniciens spécialisés installent et entretiennent vos systèmes de réfrigération avec minutie, efficacité et professionnalisme.</p>
-      <ul><li>Installation de systèmes</li><li>Service et dépannage</li><li>Climatisation et contrôle</li></ul>
-      <span class="go">Découvrir la réfrigération <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="metier metier-fonce reveal d1" href="#"><span class="num">02</span><span class="ico-g"><svg class="ico" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg></span>
-      <h3>Ventilation commerciale et institutionnelle</h3>
-      <p>Design, conception et installation de systèmes de ventilation personnalisés, par des experts qualifiés.</p>
-      <ul><li>Conception et dessins d'atelier</li><li>Installation et mise en service</li><li>Nettoyage et entretien des systèmes</li></ul>
-      <span class="go">Découvrir la ventilation <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="metier reveal d2" href="#"><span class="num">03</span><span class="ico-g"><svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-      <h3>Ferblanterie</h3>
-      <p>Des ferblantiers spécialisés en ventilation installent et ajustent les conduits. Pour un besoin spécifique, nous faisons fabriquer des pièces sur mesure.</p>
-      <ul><li>Installation en chantier</li><li>Pièces sur mesure, au besoin</li><li>Résidentiel, commercial, industriel et institutionnel</li></ul>
-      <span class="go">Découvrir la ferblanterie <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  </div>
+  <div class="metiers"><a class="metier metier-fonce reveal d0" id="ventilation" href="ventilation-commerciale-joliette.html"><span class="num">01</span><span class="ico-g"><svg class="ico" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg></span><h3>Ventilation et ferblanterie</h3><p>Conception et installation de systèmes de ventilation. Nos ferblantiers installent et ajustent les conduits sur votre chantier.</p><ul><li>Conception et dessins d'atelier</li><li>Conduits et pièces sur mesure, au besoin</li><li>Nettoyage et entretien des systèmes</li></ul><span class="go">Découvrir la ventilation <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="metier reveal d1" id="refrigeration" href="refrigeration-commerciale-joliette.html"><span class="num">02</span><span class="ico-g"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20M4.9 6l14.2 12M19.1 6L4.9 18M2 12h20"/></svg></span><h3>Réfrigération</h3><p>Nos frigoristes installent, entretiennent et dépannent vos systèmes de réfrigération commerciale.</p><ul><li>Installation de systèmes</li><li>Entretien préventif</li><li>Dépannage 24 h</li></ul><span class="go">Découvrir la réfrigération <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="metier reveal d2" id="climatisation" href="refrigeration-commerciale-joliette.html#climatisation"><span class="num">03</span><span class="ico-g"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4C12 6 10 3 7.5 4.200 5 5.400 7 9 10.500 11.500M13.600 12C18 12 21 10 19.800 7.500 18.600 5 15 7 12.500 10.500M12 13.600C12 18 14 21 16.500 19.800 19 18.600 17 15 13.500 12.500M10.400 12C6 12 3 14 4.200 16.500 5.400 19 9 17 11.500 13.500"/></svg></span><h3>Climatisation</h3><p>La climatisation des commerces, des industries et des institutions, du choix du système à son entretien.</p><ul><li>Installation et remplacement</li><li>Entretien et service</li><li>Commercial et institutionnel</li></ul><span class="go">En savoir plus <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="metier reveal d0" id="chauffage" href="#depart"><span class="num">04</span><span class="ico-g"><svg class="ico" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span><h3>Chauffage</h3><p>Le chauffage de votre bâtiment, pris en charge par la même équipe que la ventilation et la climatisation.</p><ul><li>Installation et remplacement</li><li>Entretien préventif</li><li>Dépannage 24 h</li></ul><span class="go">Parler de votre projet <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="metier reveal d1" id="controles" href="#depart"><span class="num">05</span><span class="ico-g"><svg class="ico" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><h3>Contrôles de ventilation</h3><p>Le contrôle de vos systèmes de ventilation, pour fournir l'air au bon endroit et au bon moment.</p><ul><li>Contrôle de la ventilation</li><li>Climatisation et réfrigération</li><li>Nouveau système ou système existant</li></ul><span class="go">Parler de votre projet <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="metier reveal d2" id="entretien" href="contrats.html"><span class="num">06</span><span class="ico-g"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>Entretien préventif</h3><p>Des visites planifiées selon vos équipements et vos heures d'activité, pour éviter les pannes au pire moment.</p><ul><li>Calendrier adapté à votre bâtiment</li><li>Suivi de vos équipements</li><li>Urgence 24 h</li></ul><span class="go">Planifier l'entretien <svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
 </div></section>
 
 <!-- ================= POUR QUI ================= -->

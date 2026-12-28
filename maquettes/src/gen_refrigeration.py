@@ -16,7 +16,7 @@ I={
 def ic(n,c='ico'): return f'<svg class="{c}" viewBox="0 0 24 24">{I[n]}</svg>'
 TEL='450-753-9426'
 def carte(n,i,t,p,ul,fonce=False):
-    return f'<div class="metier{" metier-fonce" if fonce else ""} reveal d{n%3}"><span class="num">0{n+1}</span><span class="ico-g">{ic(i)}</span><h3>{t}</h3><p>{p}</p><ul>'+''.join(f'<li>{x}</li>' for x in ul)+'</ul></div>'
+    return f'<div class="metier{" metier-fonce" if fonce else ""} reveal d{n%3}"{' id="climatisation"' if t.startswith('Climatisation') else ''}><span class="num">0{n+1}</span><span class="ico-g">{ic(i)}</span><h3>{t}</h3><p>{p}</p><ul>'+''.join(f'<li>{x}</li>' for x in ul)+'</ul></div>'
 cartes=''.join([
  carte(0,'tool','Installation de systèmes','Installation de systèmes de réfrigération commerciale avec minutie, efficacité et professionnalisme.',['Évaluation de vos besoins','Installation en chantier','Mise en service']),
  carte(1,'clock','Service et dépannage 24 h','Une panne de réfrigération menace votre marchandise : une équipe est disponible jour et nuit.',['Diagnostic et réparation','Urgence 24 h sur 24','Suivi après intervention'],True),

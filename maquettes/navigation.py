@@ -8,7 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / 'src'
 # Liens à part, au bas du panneau
-BAS = {'Résidentiel': [('Tout le résidentiel', 'residentiel'), ('Installation de thermopompe', 'thermopompe-installation')]}
+BAS = {'Résidentiel': [('Tout le résidentiel', 'residentiel'), ('Installation de thermopompe', 'thermopompe-installation')],
+       'Commercial': [('Tout le commercial', 'commercial'), ('Soumission commerciale', 'commercial#depart')]}
 REPAIR = 'reparation-thermopompe-climatiseur-joliette'
 CARE = 'entretien-nettoyage-thermopompe-climatiseur-joliette'
 PHONE = 'tel:+14507539426'
@@ -20,9 +21,8 @@ MENUS = [
     ('Qualité de l’air', [('Échangeurs d’air', 'echangeurs-d-air'), ('Purificateurs d’air', 'purificateurs-d-air'), ('Humidificateurs', 'humidificateurs'), ('Boutique de filtres', 'boutique'), ('Quelle solution choisir?', 'qualite-de-l-air')])],
     ('Murale ou centrale?', 'Comparez les systèmes selon votre maison.', 'choisir', 'residentiel')),
  ('Commercial', [
-    ('Nos métiers', [('Ventilation commerciale', 'ventilation-commerciale-joliette'), ('Réfrigération commerciale', 'refrigeration-commerciale-joliette'), ('Ferblanterie', 'ferblanterie-joliette')]),
-    ('Votre bâtiment', [('Entretien préventif', 'contrats'), ('Réparation et dépannage', REPAIR)]),
-    ('Votre projet', [('Toutes nos expertises', 'commercial'), ('Soumission commerciale', 'commercial#depart')])],
+    ('Nos spécialités', [('Ventilation et ferblanterie', 'ventilation-commerciale-joliette'), ('Réfrigération', 'refrigeration-commerciale-joliette'), ('Climatisation', 'commercial#climatisation'), ('Chauffage', 'commercial#chauffage'), ('Contrôles de ventilation', 'commercial#controles')]),
+    ('Service et entretien', [('Entretien préventif', 'contrats'), ('Réparation et dépannage', REPAIR), ('Urgence 24 h : 450-753-9426', PHONE)])],
     ('Gérez-vous un bâtiment?', 'Planifiez l’entretien de vos équipements.', 'contrats', 'commercial')),
  ('Entretien et réparation', [
     ('Dépannage', [('Réparation', REPAIR), ('Demander un service', 'demande-service'), ('Urgence 24 h : 450-753-9426', PHONE)]),

@@ -68,7 +68,7 @@
   .duo,.prix,.faq-zone{grid-template-columns:1fr;gap:2.4rem}
   .avis3{grid-template-columns:1fr}
   .lies{grid-template-columns:1fr 1fr}
-  .carte-sombre{position:static}
+  .carte-sombre{position:relative;top:0}
 }
 @media (max-width:720px){
   .faits{margin-top:-2rem}
