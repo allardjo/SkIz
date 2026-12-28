@@ -8,6 +8,7 @@
 #bn-nav details:not([open]) .bn-panel,#bn-nav .bn-mobile{display:none}
 #bn-nav :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .bn-panel{position:absolute;inset:calc(100% - .3rem) 0 auto;margin:auto;width:min(94%,76rem);display:grid;grid-template-columns:1fr 1.1fr 1fr 1.22fr;gap:clamp(1rem,2.2vw,2.5rem);background:#fff;padding:2rem;color:var(--marine);border-radius:1.55rem;box-shadow:0 1.3rem 3.6rem #001f3645;max-height:calc(100dvh - 7rem);overflow:auto}
+.bn-panel:not(:has(>div:nth-of-type(3))){grid-template-columns:1fr 1.1fr 1.3fr;width:min(94%,60rem)}
 .bn-panel strong{display:block;color:var(--bleu);font-size:.8rem;font-weight:700;letter-spacing:.065em;text-transform:uppercase;margin:.55rem 0 1rem}
 .bn-panel a,.bn-mobile{display:block;font-weight:550;padding:.55rem 0;line-height:1.38;font-size:1rem;text-decoration:none;color:var(--marine)}
 .bn-panel a:not(.bn-card):hover,.bn-mobile:not(.btn):hover{color:var(--bleu);text-decoration:underline;text-underline-offset:4px}

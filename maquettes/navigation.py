@@ -13,7 +13,7 @@ PHONE = 'tel:+14507539426'
 # Titre, colonnes, carte mise en évidence (titre, texte, page, photo)
 MENUS = [
  ('Résidentiel', [
-    ('Chauffer et climatiser', [('Thermopompe murale', 'thermopompes-murales'), ('Climatiseur mural', 'climatiseur-mural-thermopompe'), ('Thermopompe multizone', 'thermopompes-multizones'), ('Thermopompe centrale', 'thermopompes-centrales'), ('Géothermie', 'geothermie')]),
+    ('Chauffer et climatiser', [('Thermopompe murale', 'thermopompes-murales'), ('Climatiseur mural', 'climatiseur-mural-thermopompe'), ('Thermopompe multizone', 'thermopompes-multizones'), ('Thermopompe centrale', 'thermopompes-centrales'), ('Géothermie', 'geothermie'), ('Installation de thermopompe', 'thermopompe-installation')]),
     ('Chauffage', [('Fournaises électriques', 'fournaises-electriques'), ('Chauffage d’appoint', 'chauffage-auxiliaire-joliette'), ('Planchers radiants', 'planchers-radiants'), ('Tout le résidentiel', 'residentiel')]),
     ('Qualité de l’air', [('Échangeurs d’air', 'echangeurs-d-air'), ('Purificateurs d’air', 'purificateurs-d-air'), ('Humidificateurs', 'humidificateurs'), ('Boutique de filtres', 'boutique'), ('Quelle solution choisir?', 'qualite-de-l-air')])],
     ('Murale ou centrale?', 'Comparez les systèmes selon votre maison.', 'choisir', 'residentiel')),
@@ -24,8 +24,7 @@ MENUS = [
     ('Gérez-vous un bâtiment?', 'Planifiez l’entretien de vos équipements.', 'contrats', 'commercial')),
  ('Entretien et réparation', [
     ('Dépannage', [('Réparation', REPAIR), ('Demander un service', 'demande-service'), ('Urgence 24 h : 450-753-9426', PHONE)]),
-    ('Entretien', [('Entretien et nettoyage', CARE), ('Entretien préventif commercial', 'contrats'), ('Boutique de filtres', 'boutique')]),
-    ('Installation', [('Installer ou remplacer', 'thermopompe-installation'), ('Tous nos services', 'services')])],
+    ('Entretien', [('Entretien et nettoyage', CARE), ('Entretien préventif commercial', 'contrats'), ('Boutique de filtres', 'boutique')])],
     ('Un appareil en panne?', 'Joignez la bonne équipe du premier coup.', 'demande-service', 'entretien')),
  ('Conseils', [
     ('Prix', [('Prix d’un climatiseur mural', 'prix-climatiseur-mural'), ('Prix pour remplacer une thermopompe', 'guide-remplacer-thermopompe'), ('Financement et garanties', 'financement')]),
@@ -33,7 +32,7 @@ MENUS = [
     ('Ressources', [('Tous les articles', 'blogue'), ('Questions fréquentes', 'index#faq')])],
     ('Combien ça coûte?', 'Nos fourchettes de prix par capacité.', 'guide-remplacer-thermopompe', 'guide-thermopompe')),
  ('Bédard', [
-    ('Notre entreprise', [('Notre histoire et notre équipe', 'bedard'), ('Licences et affiliations', 'bedard#licences'), ('Carrières', 'carrieres')]),
+    ('Notre entreprise', [('Notre histoire et notre équipe', 'bedard'), ('Tous nos services', 'services'), ('Licences et affiliations', 'bedard#licences'), ('Carrières', 'carrieres')]),
     ('Nos clients', [('Avis clients', 'avis'), ('Nos marques', 'bedard#marques')]),
     ('Nous joindre', [('Coordonnées et heures', 'contact-climatisation-joliette'), ('Secteurs desservis', 'contact-climatisation-joliette#secteurs')])],
     ('À Joliette depuis 1983', 'Les métiers derrière nos installations.', 'bedard', 'equipe')),
