@@ -37,6 +37,9 @@ Outils > **Refonte Bédard**. Lire l'aperçu : aucune ligne « ERREUR » ne doit
 | Destinataire des courriels | Contact > formulaires |
 
 ## À savoir
+- Versions essayées ensemble le 27 décembre 2026 (essai local) : WordPress 7.0.9, WooCommerce 11.2.3, Stripe 11.2.0, Contact Form 7 6.1.7, Yoast 29.1, Elementor 4.4.4, Jupiter X Core 4.65.0, ACF 6.8.13.1, Code Snippets 4.2.0. Importation, liens, formulaires, panier et commande par chèque : aucun problème. Le paiement Stripe, WPML et LiteSpeed restent à essayer sur la copie de test.
+- LiteSpeed : garder « Load JS Deferred » à OFF (il bloquait le menu mobile de l'ancien thème), ou revérifier le menu si on le rallume.
+- Garder Stripe et WooCommerce compatibles : Stripe 11.2.0 demande WooCommerce 11.0 ou plus, Stripe 11.3.0 demande 11.1 ou plus.
 - La copie de test est cachée de Google automatiquement. Le blocage tombe seul sur cbedard.com.
 - Le thème inclut déjà les modules `bedard-refonte.php` et `bedard-avis-google.php` : ne pas les copier dans `mu-plugins`.
 - Les 7 redirections 301 sont incluses. L'extension Redirection n'est pas nécessaire.
