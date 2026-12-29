@@ -37,6 +37,10 @@ faq=[
  ("Pouvez-vous réparer une panne à distance?","Oui, quand le problème vient d'un réglage ou d'une commande. Une pièce brisée demande une visite, mais le diagnostic à distance aide à préparer l'intervention."),
  ("Peut-on ajouter un contrôle à un système existant?","Souvent, oui. Cela dépend de l'âge, du modèle et de l'état de vos équipements. Nous les vérifions avant de vous proposer une solution."),
  ("Quelle est la différence avec un thermostat intelligent?","Un thermostat règle une pièce ou un appareil. Un contrôle de bâtiment coordonne plusieurs équipements et plusieurs zones au même endroit."),
+ ("Quelle marque de contrôles installez-vous?","Nous installons les contrôles Prolon. C'est un fabricant établi à Mirabel, dont les produits sont conçus pour les bâtiments commerciaux."),
+ ("Faut-il payer un abonnement pour l'accès à distance?","Non. Prolon offre gratuitement son logiciel, son application mobile et son service de connexion à distance. Il faut une connexion Internet dans le bâtiment."),
+ ("J'ai déjà un système Prolon. Pouvez-vous le moderniser?","Souvent, oui, et sans tout remplacer. Par exemple, la nouvelle sonde à écran tactile fonctionne aussi avec les régulateurs Prolon des générations précédentes. Nous vérifions d'abord ce que vous avez."),
+ ("Est-ce que je serai obligé de toujours faire affaire avec vous?","Non. Le système Prolon n'est pas lié à un seul entrepreneur. Vous pouvez choisir qui s'en occupe, ou le confier à votre équipe."),
  ("Combien coûte un système de contrôle de bâtiment?","Le prix dépend du nombre de zones, des équipements à raccorder et du système en place. Nous évaluons votre bâtiment, puis nous vous remettons une soumission détaillée."),
  ("Avez-vous un service d'urgence?",f"Oui, un service d'urgence est offert 24 heures sur 24. Appelez le {TEL}."),
 ]

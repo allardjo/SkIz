@@ -3,7 +3,9 @@ Direction demandée le 29 décembre 2026 : plus d'air, lettrage mince, fonds cla
 Appelé par apercu.py. Ne touche ni aux pages du site ni au thème WordPress."""
 import re, shutil
 from pathlib import Path
+from PIL import Image
 LOGOS = Path(__file__).resolve().parent / 'img/produits/marques'
+PROLON = LOGOS.parent / 'prolon'
 MARQUES = [('mitsubishi-electric.svg', 'Mitsubishi Electric', 166, 49, 2.9), ('daikin.svg', 'Daikin', 183, 39, 1.75), ('carrier.svg', 'Carrier', 288, 116, 3.1), ('stelpro.webp', 'Stelpro', 252, 40, 1.45), ('aldes.webp', 'Aldes', 245, 44, 1.5)]
 T = '450-753-9426'
 F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -129,6 +131,13 @@ CSS += """<style>
 .ep .fin p,.ep footer.pied,.ep footer.pied a,.ep footer.pied p,.ep footer.pied .legal,.ep footer.pied .legal *{color:rgba(229,228,217,.8)}.ep footer.pied a:hover{color:var(--beige)}
 .ep .fin .btn{background:var(--beige);color:var(--marine)}.ep .fin .btn:hover{background:#fff}
 .ep footer.pied,.ep footer.pied .legal{border-color:rgba(229,228,217,.2)}
+</style>"""
+
+CSS += """<style>
+.ep .prolon{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5rem}.ep .prolon img{display:block;height:13rem;width:auto;max-width:100%;object-fit:contain;margin-bottom:2rem}.ep .prolon h3{margin-bottom:.6rem}.ep .prolon p{color:var(--doux)}
+.ep .raccord{display:grid;grid-template-columns:1fr 1fr;gap:0 5rem;margin-top:2.2rem}
+.ep .appli img{display:block;width:100%;height:auto;border-radius:1.25rem}.ep .appli figcaption{margin-top:.9rem;color:var(--doux);font-size:.95rem}
+@media(max-width:1000px){.ep .prolon{grid-template-columns:1fr;gap:3rem}.ep .prolon img{height:11rem;margin-bottom:1.4rem}.ep .raccord{grid-template-columns:1fr}}
 </style>"""
 
 def rangs(L):
@@ -260,7 +269,7 @@ def ouverture(t):
 def controle(t):
     depart = pris(r'<form class="devis-carte.*?</form>', t).replace(' reveal d2"', '"', 1)
     depart = re.sub(r'(<h2>.*?</h2><p class="sous">.*?</p>)', r'<div>\1</div>', depart, count=1, flags=re.S)
-    fig = pris(r'<figure class="reveal d1">.*?</figure>', t).replace(' class="reveal d1"', '', 1)
+    fig = '<figure class="appli">' + img('prolon/application', "L'application Focus de Prolon sur une tablette et deux cellulaires, avec l'état d'une unité de toit", 1000, 661) + "<figcaption>L'application Focus de Prolon, sur tablette et cellulaire.</figcaption></figure>"
     faq = pris(r'(<details.*</details>)', t, 1)
     return f'''<main>
 <div class="hero"><div class="wrap">
@@ -281,15 +290,26 @@ def controle(t):
     <h2>Savoir ce qui se passe, sans faire le tour du bâtiment</h2>
     <p class="tx">Il fait trop chaud à l'étage, trop froid dans l'entrepôt, ou un appareil arrête la fin de semaine. Sans contrôle centralisé, vous l'apprenez souvent quand quelqu'un se plaint.</p>
     <p class="tx">Avec un contrôle de bâtiment, vous voyez les zones et les appareils au même endroit. Vous changez une température, vous réglez un horaire, et vous savez où est le problème.</p>
+    <p class="tx">Ça se fait de votre ordinateur, de votre tablette ou de votre cellulaire.</p>
   </div>
   {fig}
 </div></section>
 
-<section class="pale"><div class="wrap deux">
+<section class="pale"><div class="wrap">
+  <div class="entete"><h2>Nous installons les contrôles Prolon</h2><p class="tx">Prolon est un fabricant établi à Mirabel. Ses produits sont conçus pour les bâtiments commerciaux et couvrent tout le système, de la sonde au mur jusqu'à l'application.</p></div>
+  <div class="prolon">
+    <div>{img('prolon/sonde', 'Sonde de pièce Prolon PL-S500 à écran tactile, 22,2 °C', *taille('sonde'))}<h3>Dans la pièce</h3><p>Une sonde à écran tactile mesure la température. Les occupants peuvent l'ajuster eux-mêmes.</p></div>
+    <div>{img('prolon/regulateur', 'Régulateur Prolon M2000', *taille('regulateur'))}<h3>Sur l'appareil</h3><p>Un régulateur fait fonctionner l'unité de toit ou la thermopompe selon les besoins des zones.</p></div>
+    <div>{img('prolon/reseau', 'Régulateur de réseau Prolon NC2000', *taille('reseau'))}<h3>Pour tout relier</h3><p>Le régulateur de réseau garde les horaires, envoie les alertes et donne l'accès à distance.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap deux">
   <div><h2>À distance</h2>
     <ul class="liste">
       <li><b>État des équipements</b>Ce qui marche, ce qui est arrêté et ce qu'il faut vérifier.</li>
-      <li><b>Température</b>Par local ou par zone, avec des horaires selon l'occupation.</li>
+      <li><b>Température et horaires</b>Par local ou par zone, selon les heures d'occupation, les fins de semaine et les congés.</li>
+      <li><b>Alertes</b>Un courriel ou une notification quand quelque chose sort des limites choisies.</li>
       <li><b>Diagnostic et réparation</b>La cause est cherchée à distance. Un réglage ou une commande peut se corriger tout de suite.</li>
     </ul></div>
   <div><h2>Sur place</h2>
@@ -298,6 +318,18 @@ def controle(t):
       <li><b>Mise à niveau</b>Nous vérifions ce qui peut être gardé dans votre système actuel.</li>
       <li><b>Entretien et service</b>Sondes, commandes et appareils. Une pièce brisée demande une visite.</li>
     </ul></div>
+</div></section>
+
+<section class="pale"><div class="wrap">
+  <h2>Ce qui peut être raccordé</h2>
+  <ul class="liste raccord">
+    <li><b>Unités de toit</b>Chauffage, climatisation et air extérieur quand il est assez frais.</li>
+    <li><b>Thermopompes</b>Air-air ou eau-air, avec le chauffage d'appoint.</li>
+    <li><b>Zones de ventilation</b>Des volets motorisés dosent l'air envoyé dans chaque local.</li>
+    <li><b>Apport d'air frais</b>Réglé selon l'horaire ou le taux de CO₂.</li>
+    <li><b>Chauffage à l'eau</b>Chaudières, pompes et planchers radiants.</li>
+    <li><b>Appareils d'autres marques</b>Ceux qui communiquent en BACnet peuvent être reliés au système.</li>
+  </ul>
 </div></section>
 
 <section><div class="wrap">
@@ -344,9 +376,11 @@ def controle(t):
 
 {fin('Parlez-nous de votre bâtiment', 'Une visite permet de voir vos zones, vos équipements et vos besoins.')}'''
 
+def taille(nom): return Image.open(PROLON / f'{nom}.webp').size
+
 def creer(site):
     assert len(list(LOGOS.glob('*.*'))) == len(MARQUES), 'lancer logos_marques.py'
-    shutil.copytree(LOGOS, site / 'img/marques')
+    shutil.copytree(LOGOS, site / 'img/marques'); shutil.copytree(PROLON, site / 'img/prolon')
     for (a, n), f in zip(PAIRES.items(), (accueil, controle)):
         t = (site / f'{a}.html').read_text(encoding='utf-8')
         m = re.search(r'<main>.*</main>', t, re.S); assert m, a

@@ -285,7 +285,17 @@ Les gros chiffres en contour (01 à 04 des déroulements, 01 à 06 des cartes co
 
 Fichier : `maquettes/controle-de-batiment-joliette.html` (sources : `src/gen_controle.py`, `src/controle-extra.css`). URL cible : `/commercial/controle-de-batiment/`. Remplace la ferblanterie dans le menu Commercial (demande du 27 décembre 2026).
 
-Fourni par Bédard : contrôle à distance, état des équipements, changement de température à distance, réparation à distance. Confirmé par Bédard : installation et mise à niveau de contrôles, horaires et zones, raccordement de la ventilation, de la climatisation, du chauffage et des unités de toit, vérification à distance avant de se déplacer, formation du client. Reste à recevoir : marques installées, vraie capture d'écran, exemple de bâtiment, photo d'un panneau de contrôle. L'écran montré est un exemple fictif, annoncé comme tel.
+Fourni par Bédard : contrôle à distance, état des équipements, changement de température à distance, réparation à distance. Confirmé par Bédard : installation et mise à niveau de contrôles, horaires et zones, raccordement de la ventilation, de la climatisation, du chauffage et des unités de toit, vérification à distance avant de se déplacer, formation du client. Reste à recevoir : vraie capture d'écran d'un client, exemple de bâtiment, photo d'un panneau de contrôle installé. L'écran de la version initiale est un exemple fictif, annoncé comme tel.
+
+**Marque installée : Prolon** (confirmé par Bédard le 29 décembre 2026). Contenu tiré du site du fabricant, consulté le même jour :
+- siège social à Mirabel, produits pour bâtiments commerciaux : https://www.proloncontrols.com/fr
+- horaires, alertes par courriel ou notification, accès à distance par le service gratuit de Prolon : https://www.proloncontrols.com/fr/produits/reseautage-integration/regulateur-de-reseau
+- logiciel et application mobile gratuits : https://www.proloncontrols.com/fr/produits/logiciels-applications/telecharger-focus
+- sonde compatible avec les régulateurs des générations précédentes : https://www.proloncontrols.com/fr/produits/sondes-temperature/sondes-de-piece-communicantes-pl-s500
+- choix libre de l'entrepreneur : https://www.proloncontrols.com/fr/partenaires/proprietaires-immobilier
+- interface BACnet : https://www.proloncontrols.com/fr/produits/reseautage-integration/interface-pont-equipement-bacnet
+
+Écarté volontairement : les promesses chiffrées du fabricant (30 % d'économies, 90 % moins de polluants, etc.), qui n'ont pas été vérifiées. Photos : `maquettes/photos_prolon.py`, hors du dépôt public. À confirmer par Bédard : droit d'utiliser les photos, raccordement des chaudières et du chauffage à l'eau, frais éventuels de Bédard pour l'accès à distance.
 
 ## Sous-page Ferblanterie (maquette)
 

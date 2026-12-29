@@ -57,7 +57,7 @@ PAGES = {
      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":x["q"],"acceptedAnswer":{"@type":"Answer","text":x["a"]}} for x in json.load(open('/home/user/SkIz/maquettes/src/ferblanterie.faq.json',encoding='utf-8'))]}]}, ensure_ascii=False)),
  'controle': dict(BODY='controle.body.html', OUT='controle-de-batiment-joliette.html', CANON='https://cbedard.com/commercial/controle-de-batiment/',
    title='Contrôle de bâtiment à Joliette | Bédard',
-   desc="Contrôle de bâtiment à Joliette : état des équipements, température et diagnostic à distance pour commerces, industries et institutions. Soumission.",
+   desc="Contrôle de bâtiment à Joliette avec les produits Prolon : température, horaires, alertes et diagnostic à distance pour commerces et institutions.",
    ld=json.dumps({"@context":"https://schema.org","@graph":[
      {"@type":"WebPage","@id":"https://cbedard.com/commercial/controle-de-batiment/#page","url":"https://cbedard.com/commercial/controle-de-batiment/","name":"Contrôle de bâtiment à Joliette","about":{"@id":"https://cbedard.com/#entreprise"}},
      {"@type":"Service","@id":"https://cbedard.com/commercial/controle-de-batiment/#service","name":"Contrôle de bâtiment","serviceType":"Contrôle centralisé et à distance des systèmes de ventilation, de climatisation et de chauffage","provider":{"@id":"https://cbedard.com/#entreprise"},"areaServed":{"@type":"AdministrativeArea","name":"Lanaudière"}},
