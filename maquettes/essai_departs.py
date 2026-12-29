@@ -55,3 +55,54 @@ def departs(hero, outils):
         'F': bloc(f'{texte}<div class="hd">{anneau("", CIEL)}<div class="c gr">{photo}</div>{anneau("x", MARINE)}{anneau("", PALE)}{anneau("x", BEIGE)}<div class="c">{outil}</div>{anneau("", CIEL)}{anneau("", MARINE)}<div class="c p2 x">{maison}</div></div>'),
         'G': bloc(f'{texte}<div class="hd"><div class="c un">{photo}</div><a href="climatisation.html">Au frais l\'été{F}</a><a class="b" href="chauffage.html">Au chaud l\'hiver{F}</a><div class="c de">{chaleur}</div></div>'),
     }
+
+
+# ---- Variantes de B : symbole plus petit (il suit la hauteur de l'écran), sans la cliente, dégradé de la charte ----
+W, H, PW, PH = 82.812, 81.844, 38.496, 38.496
+COINS = [(0, 0), (W - PW, 0), (0, H - PH), (W - PW, H - PH)]
+def trace(x, y, l=1, h=1):
+    a, b = PW / l, PH / h; x, y = x / l, y / h; n = lambda v: f'{v:.5g}'
+    return f'M{n(x)} {n(y+b/2)}A{n(a/2)} {n(b/2)} 0 0 0 {n(x+a/2)} {n(y)}H{n(x+a)}A{n(a)} {n(b)} 0 0 1 {n(x)} {n(y+b)}Z'
+CSS += """<style>
+.sy{--s:clamp(17.5rem,calc(100svh - 21.5rem),28rem)}
+.ep.sy .hero{padding:8.1rem 0 2.6rem}.ep.sy .hero .wrap{grid-template-columns:1.1fr .9fr;gap:3rem}.ep.sy .hero .wrap>div:first-child{position:relative;z-index:2}
+.sy .hd{width:var(--s);aspect-ratio:82.812/81.844;justify-self:end;margin-right:2rem}
+.ep.sy .hd svg{animation:none}.sy .hd .vue{inset:0;width:100%;height:100%}.sy .hd .defs{width:0;height:0}
+.sy .hd .fen{position:absolute;inset:0;overflow:hidden}.sy .hd .fen.t{clip-path:url(#symb)}.sy .hd .fen.a{clip-path:url(#symb-a)}.sy .hd .fen.d{clip-path:url(#symb-d)}
+.ep.sy .hd .fen img{position:absolute;max-width:none;height:auto;animation:none}
+.sy .fond{position:absolute;right:0;top:5.75rem;bottom:0;width:59%;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000 0,#000 34%);mask:linear-gradient(90deg,#0000 0,#000 34%)}.sy .fond img{position:absolute;right:0;top:50%;width:176%;max-width:none;height:auto;transform:translateY(-60%)}
+.ep.dB2 .hero{position:relative;margin-bottom:2rem}.dB2 .hero .wrap{position:relative}.dB2 .hd{margin-right:0;width:calc(var(--s)*.86)}
+@media(min-width:1001px) and (max-width:1250px){.sy .fond{width:52%}.sy .fond img{width:210%}}
+@media(min-width:1001px) and (max-height:720px){.ep.sy .hero{padding:6.9rem 0 1.5rem}.ep.dB2 .hero{margin-bottom:1rem;padding-bottom:.9rem}}
+@media(prefers-reduced-motion:no-preference){@keyframes sy-m{from{opacity:0;transform:translate(-1.4rem,-1.4rem)}}.sy .hd{animation:sy-m 1s cubic-bezier(.2,.7,.2,1) backwards}}
+@media(max-width:1000px){.sy{--s:min(100%,24rem)}.ep.sy .hero{padding:7.4rem 0 2.4rem}.ep.sy .hero .wrap{grid-template-columns:1fr;gap:2.4rem}.sy .hd{justify-self:start;margin:0}
+.ep.dB2 .hero{padding-bottom:0;margin-bottom:2rem}.ep.dB2 .hero .wrap{gap:4.6rem}.dB2 .fond{width:100%;top:auto;height:19rem;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}.dB2 .fond img{width:max(190%,46rem);transform:translateY(-58%)}.dB2 .hd{width:11rem;margin:0 0 2.6rem;justify-self:end}}
+</style>"""
+
+def variantes_b(hero, outils):
+    h1, lead, cta, fine, _ = hero
+    img, anneau, F = outils
+    texte = f'<div>{h1}{lead}{cta}{fine}</div>'
+    def bloc(x, avant=''): return f'<div class="hero">{avant}<div class="wrap">{texte}<div class="hd">{x}</div></div></div>'
+    def clip(i, quels): return f'<clipPath id="{i}" clipPathUnits="objectBoundingBox"><path d="{"".join(trace(*COINS[q], W, H) for q in quels)}"/></clipPath>'
+    # dégradés le long de la courbe : (couleur, opacité) au départ et à l'arrivée ; jamais à zéro, sinon la forme du logo se perd
+    def deg(i, a, b): return f'<linearGradient id="{i}" x1="0" y1="1" x2="1" y2="0"><stop stop-color="{a[0]}" stop-opacity="{a[1]}"/><stop offset="1" stop-color="{b[0]}" stop-opacity="{b[1]}"/></linearGradient>'
+    def vue(coul): return ('<svg class="vue" viewBox="0 0 82.812 81.844" aria-hidden="true"><defs>' + ''.join(deg(f'dg{k}', *c) for k, c in enumerate(coul) if c) + '</defs>'
+                           + ''.join(f'<path d="{trace(*COINS[k])}" fill="url(#dg{k})"/>' for k, c in enumerate(coul) if c) + '</svg>')
+    def defs(*c): return '<svg class="defs" aria-hidden="true">' + ''.join(c) + '</svg>'
+    def cadre(cl, photo, l, bx, by, c, quel=None):
+        """photo de largeur l ; (bx, by) coin et c largeur du carré gardé, pour le symbole entier ou pour un seul morceau"""
+        if quel is not None:
+            e = c / PW; bx, by, c = bx - COINS[quel][0] * e, by - COINS[quel][1] * e, W * e
+        return f'<div class="fen {cl}">' + photo.replace('<img ', f'<img style="width:{l/c:.2%};left:{-bx/c:.2%};top:{-by/(c*H/W):.2%}" ', 1) + '</div>'
+    P = 'fetchpriority="high" decoding="async"'
+    maison = img('depart-maison', "Thermopompe installée à l'extérieur d'une maison", 1200, 801, P)
+    brique = img('photo-d1f8c845b3', 'Unité extérieure de thermopompe sur une dalle de béton', 1000, 750, P)
+    outil = img('photo-3c2b884ea4', 'Technicien avec ses manomètres de réfrigération', 1400, 934, 'decoding="async"')
+    marine, bleu, ciel, pale = '#003650', '#0974a1', '#28b0d8', '#bbe4eb'
+    return {
+        'B1': bloc(cadre('a', brique, 1000, 130, 0, 700, 0) + cadre('d', outil, 1400, 366, 353, 580, 3)
+                   + vue([None, ((ciel, .95), (pale, .75)), ((marine, 1), (bleu, .85)), None]) + defs(clip('symb-a', [0]), clip('symb-d', [3]))),
+        'B2': bloc(vue([((marine, .92), (bleu, .5)), ((bleu, .75), (pale, .45)), ((marine, .95), (marine, .6)), ((ciel, .8), (pale, .35))]), f'<div class="fond">{maison}</div>'),
+        'B3': bloc(cadre('t', brique, 1000, 118, 0, 755) + vue([None, ((ciel, .9), (pale, .5)), ((marine, .96), (bleu, .55)), None]) + defs(clip('symb', range(4)))),
+    }
