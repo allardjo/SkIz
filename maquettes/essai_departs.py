@@ -106,3 +106,33 @@ def variantes_b(hero, outils):
         'B2': bloc(vue([((marine, .92), (bleu, .5)), ((bleu, .75), (pale, .45)), ((marine, .95), (marine, .6)), ((ciel, .8), (pale, .35))]), f'<div class="fond">{maison}</div>'),
         'B3': bloc(cadre('t', brique, 1000, 118, 0, 755) + vue([None, ((ciel, .9), (pale, .5)), ((marine, .96), (bleu, .55)), None]) + defs(clip('symb', range(4)))),
     }
+
+
+# ---- Variantes de C : même grande photo en courbe, autres photos ; la hauteur suit l'écran pour laisser voir le formulaire ----
+CSS += """<style>
+.cx{--h:clamp(24rem,calc(100svh - 17.6rem),39rem)}
+.ep.cx .hero{padding:5.75rem 0 0;margin-bottom:1.6rem}.ep.cx .hero .wrap{grid-template-columns:.84fr 1.16fr;gap:2.6rem;min-height:var(--h);align-items:center}
+.cx .hd{height:var(--h);isolation:isolate;margin-right:calc(-1*max(var(--gut),(100vw - var(--max))/2))}
+.cx .hd .b1,.cx .hd .b2,.cx .hd .cadre{position:absolute;border-radius:0 0 0 calc(var(--h)*.62)}
+.cx .hd .b1{inset:-.6rem 0 0;background:linear-gradient(200deg,#f6fafb,#dfeef2)}.cx .hd .b2{inset:-.6rem 0 1.5rem 1.5rem;background:linear-gradient(215deg,#bbe4eb 10%,#28b0d8 60%,#0974a1);border-bottom-left-radius:calc(var(--h)*.6)}
+.cx .hd .cadre{inset:-.6rem 0 3rem 3rem;overflow:hidden;border-bottom-left-radius:calc(var(--h)*.57)}.cx .hd img{width:100%;height:100%}
+@media(min-width:1001px) and (max-width:1400px){.ep.cx .hero .wrap{grid-template-columns:1fr 1.08fr;gap:2rem}}
+@media(min-width:1001px) and (max-height:720px){.ep.cx{--h:clamp(22rem,calc(100svh - 16.6rem),39rem)}.ep.cx .hero{margin-bottom:1.2rem}.ep.cx .hero h1{font-size:2.6rem}.ep.cx .hero .fine{margin-top:1.2rem}}
+@media(max-width:1000px){.cx{--h:21rem}.ep.cx .hero{padding:7.4rem 0 0;margin-bottom:2.2rem}.ep.cx .hero .wrap{grid-template-columns:1fr;gap:2.2rem}.cx .hd .b2{inset:0 0 .8rem .8rem}.cx .hd .cadre{inset:0 0 1.6rem 1.6rem}}
+</style>"""
+
+def variantes_c(hero, outils):
+    h1, lead, cta, fine, _ = hero
+    img = outils[0]
+    # (photo, texte de remplacement, largeur, hauteur, point gardé au cadrage)
+    PHOTOS = {
+        'C1': ('depart-maison', "Thermopompe installée à l'extérieur d'une maison", 1200, 801, '100% 72%'),
+        'C2': ('photo-3c2b884ea4', 'Technicien avec ses manomètres de réfrigération', 1400, 934, '40% 78%'),
+        'C3': ('photo-28ee1dbd68', 'Femme au chaud à la maison avec son chat', 1000, 667, '50% 45%'),
+        'C4': ('photo-d1f8c845b3', 'Unité extérieure de thermopompe sur une dalle de béton', 1000, 750, '50% 50%'),
+        'C5': ('photo-bb01d62047', "Salle mécanique d'un bâtiment commercial", 900, 1200, '50% 38%'),
+    }
+    def bloc(n, alt, l, h, ou):
+        photo = img(n, alt, l, h, 'fetchpriority="high" decoding="async"').replace('<img ', f'<img style="object-position:{ou}" ', 1)
+        return f'<div class="hero"><div class="wrap"><div>{h1}{lead}{cta}{fine}</div><div class="hd"><span class="b1"></span><span class="b2"></span><div class="cadre">{photo}</div></div></div></div>'
+    return {k: bloc(*v) for k, v in PHOTOS.items()}
