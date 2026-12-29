@@ -2,13 +2,14 @@
 Direction demandée le 29 décembre 2026 : plus d'air, lettrage mince, fonds clairs, ton moins agressif.
 Appelé par apercu.py. Ne touche ni aux pages du site ni au thème WordPress."""
 import re, shutil
+import essai_departs
 from pathlib import Path
 LOGOS = Path(__file__).resolve().parent / 'img/produits/marques'
 MARQUES = [('mitsubishi-electric.svg', 'Mitsubishi Electric', 166, 49, 2.9), ('daikin.svg', 'Daikin', 183, 39, 1.75), ('carrier.svg', 'Carrier', 288, 116, 3.1), ('stelpro.webp', 'Stelpro', 252, 40, 1.45), ('aldes.webp', 'Aldes', 245, 44, 1.5)]
 T = '450-753-9426'
 F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 TEL = f'<a class="nw" href="tel:+14507539426">{T}</a>'
-FAMILLES = [[['accueil', 'Actuelle'], ['accueil-epuree', 'Épurée'], ['accueil-epuree-a', 'A'], ['accueil-epuree-b', 'B'], ['accueil-epuree-c', 'C']], [['controle-de-batiment-joliette', 'Actuelle'], ['controle-epuree', 'Épurée']]]
+FAMILLES = [[['accueil', 'Actuelle'], ['accueil-epuree', 'Épurée'], ['accueil-epuree-a', 'A'], ['accueil-epuree-b', 'B'], ['accueil-epuree-c', 'C'], ['accueil-epuree-d', 'D'], ['accueil-epuree-e', 'E'], ['accueil-epuree-f', 'F'], ['accueil-epuree-g', 'G']], [['controle-de-batiment-joliette', 'Actuelle'], ['controle-epuree', 'Épurée']]]
 PAIRES = {'accueil': 'accueil-epuree', 'controle-de-batiment-joliette': 'controle-epuree'}
 
 CSS = '''<style>
@@ -353,6 +354,9 @@ def creer(site):
         (site / f'{n}.html').write_text(t, encoding='utf-8')
         if a != 'accueil': continue
         bloc = re.search(r'<div class="ph">(<img src="img/photo-30919bf4c7[^>]*>)</div>', t); assert bloc
-        for v, h in departs(bloc.group(1)).items():
-            u = t.replace(bloc.group(0), h).replace('</head>', CSS_DEPART + '</head>').replace('<body class="ep">', f'<body class="ep d{v}">')
+        entier = re.search(r'<div class="hero">.*?(?=\n\n<div class="dep">)', t, re.S).group(0)
+        morceaux = [re.search(m, entier, re.S).group(0) for m in (r'<h1>.*?</h1>', r'<p class="lead">.*?</p>', r'<div class="cta">.*?</div>', r'<p class="fine">.*?</p>')] + [bloc.group(1)]
+        hauts = {v: entier.replace(bloc.group(0), h) for v, h in departs(bloc.group(1)).items()} | essai_departs.departs(morceaux, (img, anneau, F))
+        for v, h in hauts.items():
+            u = t.replace(entier, h).replace('</head>', essai_departs.CSS + '</head>').replace('</head>', CSS_DEPART + '</head>').replace('<body class="ep">', f'<body class="ep d{v}">')
             (site / f'{n}-{v.lower()}.html').write_text(u.replace(f'href="{n}.html"', f'href="{n}-{v.lower()}.html"'), encoding='utf-8')
