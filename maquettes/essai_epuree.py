@@ -10,7 +10,7 @@ MARQUES = [('mitsubishi-electric.svg', 'Mitsubishi Electric', 166, 49, 2.9), ('d
 T = '450-753-9426'
 F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 TEL = f'<a class="nw" href="tel:+14507539426">{T}</a>'
-FAMILLES = [[['accueil', 'Actuelle'], ['accueil-epuree-c', 'C'], ['accueil-epuree-toit', 'C toit'], ['accueil-epuree-chantier', 'C chantier']], [[f'accueil-epuree-c{i}', f'C{i}'] for i in range(1, 6)], [['accueil-epuree-b', 'B'], ['accueil-epuree-b1', 'B1'], ['accueil-epuree-b2', 'B2'], ['accueil-epuree-b3', 'B3']], [['accueil-epuree', 'Épurée'], ['accueil-epuree-a', 'A'], ['accueil-epuree-d', 'D'], ['accueil-epuree-e', 'E'], ['accueil-epuree-f', 'F'], ['accueil-epuree-g', 'G']], [['controle-de-batiment-joliette', 'Actuelle'], ['controle-epuree', 'Épurée']]]
+FAMILLES = [[['accueil', 'Actuelle'], ['accueil-epuree-c', 'C'], ['accueil-epuree-video', 'C vidéo'], ['accueil-epuree-toit', 'C toit'], ['accueil-epuree-chantier', 'C chantier']], [[f'accueil-epuree-c{i}', f'C{i}'] for i in range(1, 6)], [['accueil-epuree-b', 'B'], ['accueil-epuree-b1', 'B1'], ['accueil-epuree-b2', 'B2'], ['accueil-epuree-b3', 'B3']], [['accueil-epuree', 'Épurée'], ['accueil-epuree-a', 'A'], ['accueil-epuree-d', 'D'], ['accueil-epuree-e', 'E'], ['accueil-epuree-f', 'F'], ['accueil-epuree-g', 'G']], [['controle-de-batiment-joliette', 'Actuelle'], ['controle-epuree', 'Épurée']]]
 PAIRES = {'accueil': 'accueil-epuree', 'controle-de-batiment-joliette': 'controle-epuree'}
 
 CSS = '''<style>
@@ -373,7 +373,10 @@ def creer(site):
             shutil.copy(LOGOS.parent / f'videos/{v}.webp', site / f'img/video-{v}.webp')
             photo = img(f'video-{v}', alt, 1080, 1920, 'fetchpriority="high" decoding="async"').replace('<img ', f'<img style="object-position:{ou}" ', 1)
             hauts[v] = hauts['C'].replace(bloc.group(1), photo)
+        shutil.copy(LOGOS.parent / 'videos/accueil.mp4', site / 'img/video-accueil.mp4'); shutil.copy(LOGOS.parent / 'videos/accueil.webp', site / 'img/video-accueil.webp')
+        photo = img('video-accueil', "L'équipe Bédard installe une unité de toit à la grue", 960, 800, 'fetchpriority="high" decoding="async"')
+        hauts['video'] = hauts['C'].replace(bloc.group(1), essai_departs.video(photo.replace('<img ', '<img style="object-position:50% 50%" ', 1)))
         for v, h in hauts.items():
-            classe = {'toit': 'dC', 'chantier': 'dC'}.get(v) or f'd{v}' + (' sy' if v[0] == 'B' and v[1:] else ' cx' if v[1:] else '')
+            classe = {'video': 'dC', 'toit': 'dC', 'chantier': 'dC'}.get(v) or f'd{v}' + (' sy' if v[0] == 'B' and v[1:] else ' cx' if v[1:] else '')
             u = t.replace(entier, h).replace('</head>', essai_departs.CSS + '</head>').replace('</head>', CSS_DEPART + '</head>').replace('<body class="ep">', f'<body class="ep {classe}">')
             (site / f'{n}-{v.lower()}.html').write_text(u.replace(f'href="{n}.html"', f'href="{n}-{v.lower()}.html"'), encoding='utf-8')
