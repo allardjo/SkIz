@@ -328,7 +328,7 @@ CSS_COULEURS = """<style>
 .k-marine .rep b{color:var(--bleu)}.k-marine .fort{background:var(--marine);color:#fff}.k-marine .fort h2,.k-marine .fort blockquote,.k-marine .fort .liste b{color:#fff}.k-marine .fort p,.k-marine .fort cite,.k-marine .fort .liste li{color:#c9dbe1}.k-marine .fort .liste li{border-color:rgba(255,255,255,.18)}
 .k-marine .fin{background:var(--bleu)}.k-marine .fin p{color:#dcebf1}
 /* beige : la version bleu, avec les textes blancs dans le beige du logo ; les textes secondaires prennent le même beige, adouci */
-.k-beige .btn:not(.fin .btn),.k-beige #entete #bn-nav .btn,.k-beige .barre-mobile a:last-child,.k-beige .fin h2,.k-beige .fin .act>a:last-child,.k-beige footer.pied h4,.k-beige .bn-panel .bn-card b{color:var(--beige)}
+.k-beige .btn:not(.fin .btn),.k-beige #entete #bn-nav .bn-mobile.btn.btn-r,.k-beige .barre-mobile a:last-child,.k-beige .fin h2,.k-beige .fin .act>a:last-child,.k-beige footer.pied h4,.k-beige .bn-panel .bn-card b{color:var(--beige)}
 .k-beige .fin p,.k-beige footer.pied,.k-beige footer.pied a,.k-beige footer.pied p,.k-beige footer.pied .legal,.k-beige footer.pied .legal *,.k-beige .bn-panel .bn-card span{color:rgba(229,228,217,.8)}.k-beige footer.pied a:hover{color:var(--beige)}
 .k-beige .fin .btn{background:var(--beige);color:var(--marine)}.k-beige .fin .btn:hover{background:#fff}
 .k-beige .fin+*,.k-beige footer.pied,.k-beige footer.pied .legal{border-color:rgba(229,228,217,.2)}
