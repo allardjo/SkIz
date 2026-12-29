@@ -14,6 +14,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #28b0d8;outline-offse
 #retour{font-size:20px}#retour:disabled{opacity:.35;cursor:default}
 #pages{background:#fff;color:#003650}#pages:hover{background:#e5e4d9}
 #titre{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 8px}
+.vues[hidden]{display:none}#versions [aria-pressed=true]{background:#28b0d8;color:#000014}
 .vues{display:flex;background:#ffffff1a;border-radius:9px}.vues [aria-pressed=true]{background:#fff;color:#003650}
 main{flex:1;position:relative;overflow:hidden;display:flex;justify-content:center}
 iframe{border:0;background:#fff;display:block;flex:none;width:100%;height:100%;transform-origin:0 0}
@@ -25,13 +26,14 @@ main.tel iframe{width:390px;height:min(844px,calc(100% - 32px));margin:16px 0;bo
 section{break-inside:avoid;margin:0 0 22px}h2{font-size:16px;margin:0 0 4px;color:#8a4d3a}
 #liste button{display:block;width:100%;text-align:left;font-weight:500;line-height:1.25;padding:6px 10px;margin-left:-10px}
 #liste button:hover{background:#e5e4d9}#liste [aria-current]{background:#003650;color:#fff}
-@media(max-width:700px){header button{padding:0 10px}#titre{font-size:13px}.vues button{padding:0 9px;font-size:13px}main.tel iframe{width:100%;height:100%;margin:0;border:0;border-radius:0}}
+@media(max-width:700px){header{flex-wrap:wrap}#versions{order:9;width:100%}#versions button{flex:1}header button{padding:0 10px}#titre{font-size:13px}.vues button{padding:0 9px;font-size:13px}main.tel iframe{width:100%;height:100%;margin:0;border:0;border-radius:0}}
 </style></head><body>
 <header><button id="retour" aria-label="Page précédente" disabled>←</button><button id="pages" aria-expanded="false" aria-controls="menu">Pages</button><span id="titre" aria-live="polite"></span>
+<div class="vues" id="versions" role="group" aria-label="Version" hidden><button data-v="0">Actuelle</button><button data-v="1">Nouvelle</button></div>
 <div class="vues" role="group" aria-label="Affichage"><button data-vue="ordi">Ordinateur</button><button data-vue="tel">Téléphone</button></div></header>
 <main><div id="menu" hidden><input id="cherche" type="search" placeholder="Chercher une page" aria-label="Chercher une page"><div id="liste"></div></div><iframe id="site" title="Nouveau site Bédard"></iframe></main>
 <script>{
-const GROUPES=/*GROUPES*/;
+const GROUPES=/*GROUPES*/,PAIRES=/*PAIRES*/;
 const $=i=>document.getElementById(i),noms={};GROUPES.forEach(g=>g[1].forEach(p=>noms[p[0]]=p[1]));
 const cadre=$('site'),scene=document.querySelector('main');let page='',pile=[],vue=innerWidth<700?'tel':'ordi';
 const depuisHash=()=>{const h=location.hash.slice(1);return noms[h]?h:'accueil'};
@@ -40,6 +42,7 @@ const aller=p=>{menu(false);cadre.src='site/'+p+'.html'};
 const arrivee=p=>{if(!noms[p])return;if(p!==page){if(page)pile.push(page);page=p}
   $('retour').disabled=!pile.length;$('titre').textContent=noms[p];
   document.querySelectorAll('#liste button').forEach(b=>b.dataset.p===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const d=Object.entries(PAIRES).find(x=>x.includes(p));$('versions').hidden=!d;if(d)document.querySelectorAll('[data-v]').forEach(b=>{b.setAttribute('aria-pressed',d[b.dataset.v]===p);b.onclick=()=>{if(d[b.dataset.v]!==page)aller(d[b.dataset.v])}});
   if(depuisHash()!==p)location.replace('#'+p)};
 const taille=()=>{scene.className=vue;const w=scene.clientWidth,h=scene.clientHeight,s=cadre.style;
   if(vue==='ordi'&&w<1280){const k=w/1280;s.width='1280px';s.height=h/k+'px';s.transform=`scale(${k})`;scene.style.justifyContent='flex-start'}
