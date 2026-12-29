@@ -510,3 +510,13 @@ Précision du client (2026-11-13) : les 65 personnes sont l'ensemble de l'entrep
 
 Ancienne liste (héritée du site de départ, sans logique d'ensemble) : Thermopompe, Thermopompe murale, Réparation et dépannage, Entretien et nettoyage, Ventilation, Commercial — deux liens se chevauchaient (thermopompe / thermopompe murale) et la liste mélangeait un produit, des types de service et des domaines.
 Nouvelle liste, classée par besoin : **Thermopompes et climatisation** (→ installation de thermopompe), **Chauffage** (→ chauffage d'appoint / fournaises), **Ventilation et qualité de l'air**, **Réparation et dépannage**, **Entretien et nettoyage**, **Commercial**. Le mot « thermopompe » reste dans le premier lien (« installation thermopompe joliette » : 14 379 impressions; « thermopompe joliette » : 7 441). Les liens du pied de page sont des liens internes sur toutes les pages : le texte du lien doit décrire la page visée.
+
+## Géothermie : marques vendues
+
+Confirmé par Bédard le 29 décembre 2026 : **Carrier, WaterFurnace et Hydron Module**. Gammes relevées le même jour sur les sites des fabricants :
+- Carrier (Canada, en français) : https://www.carrier.com/residential/fr/ca/products/geothermal-heat-pumps/ (GCA, GBA, GWA, GZA)
+- WaterFurnace : https://www.waterfurnace.com/residential/products/geothermal-heat-pumps/ (séries 7, 5 et 3)
+- Enertech : https://enertechusa.com/geothermal-product-catalog (YT, VS/VT, ZS/ZT, WV, WS, WT, BS/BT)
+- Fin du nom Hydron Module en 2025 : https://enertechusa.com/enertech-brands
+
+Les rendements annoncés (COP, EER) ne sont pas dans la page : ce sont des maximums en laboratoire, et les fabricants ne précisent pas tous les conditions au même endroit. À confirmer par Bédard : les modèles réellement offerts au Québec par ses distributeurs.

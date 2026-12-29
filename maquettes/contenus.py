@@ -181,7 +181,7 @@ PAGES = {
 
  'geothermie': (
   'Géothermie résidentielle dans Lanaudière',
-  'Géothermie résidentielle à Joliette et dans Lanaudière : fonctionnement, boucle ouverte ou fermée, terrain requis, coûts et aide financière.',
+  'Géothermie résidentielle dans Lanaudière : appareils Carrier, WaterFurnace et Hydron Module, boucle ouverte ou fermée, coûts et aide financière.',
   'Géothermie résidentielle dans Lanaudière',
   'Chauffer, climatiser et préchauffer l’eau avec la chaleur du sol. Un gros investissement, à faire pour les bonnes raisons.', 'Chauffer et climatiser', [
   ('fonctionnement', 'Comment ça fonctionne', 'Comment fonctionne la géothermie?',
@@ -204,11 +204,16 @@ PAGES = {
    table(['Étape', 'Par qui'], [
     ['Évaluation de la maison et choix de l’appareil', 'Bédard'], ['Forage', '<b>Un foreur externe spécialisé</b>'], ['Installation et mise en marche de l’appareil', 'Bédard'], ['Entretien et réparation de l’appareil', 'Bédard']])
    + P('Le forage est un métier à part, avec sa propre machinerie. C’est la seule étape que nos équipes ne font pas elles-mêmes, et la soumission le précise.')),
-  ('appareils', 'Nos appareils', 'Les thermopompes géothermiques Carrier',
-   P('Nous installons les thermopompes géothermiques Carrier. L’appareil se place à l’intérieur, là où irait une fournaise, et utilise les conduits de la maison. Rien ne paraît dehors, et il n’y a pas de ventilateur dans la cour.')
+  ('appareils', 'Nos appareils', 'Carrier, WaterFurnace et Hydron Module',
+   P('Nous installons trois marques de thermopompes géothermiques. Le plus souvent, l’appareil se place à l’intérieur, là où irait une fournaise, et utilise les conduits de la maison. Rien ne paraît dehors, et il n’y a pas de ventilateur dans la cour.')
+   + table(['Marque', 'Air chaud et climatisation par les conduits', 'Eau chaude pour un plancher radiant', 'Avec une fournaise existante'], [
+    ['Carrier', 'Infinity GCA et Comfort GBA', 'GWA', 'Infinity GZA'],
+    ['<span style="hyphens:manual;-webkit-hyphens:manual">Water<wbr>Furnace</span>', 'Séries 7, 5 et 3', 'Série 5 hydronique. La série 5 3D fait aussi l’air chaud.', 'Série 5 bibloc'],
+    ['Hydron Module (Enertech)', 'YT, VS/VT et ZS/ZT', 'WV, WS et WT', 'BS/BT']])
+   + P('Depuis 2025, le fabricant de Hydron Module vend ses appareils sous les noms Enertech et GeoComfort.')
    + P('Voici ce qu’il faut comparer d’un modèle à l’autre :')
    + liste(['<b>La capacité,</b> calculée selon les pertes de chaleur de la maison.', '<b>Le COP :</b> la chaleur produite pour chaque kWh d’électricité. Un COP de 4 veut dire 4 kWh de chaleur pour 1 kWh consommé, dans les conditions d’essai.', '<b>Le compresseur :</b> à plusieurs vitesses, il tient une température plus stable.', '<b>Le préchauffage de l’eau domestique,</b> selon le modèle.'])
-   + P('La gamme Carrier évolue. La soumission précise le modèle offert, son rendement et ses garanties.')),
+   + P('Les gammes évoluent. La soumission précise la marque et le modèle offerts, leur rendement et leurs garanties.')),
   ('cout', 'Coût et aide financière', 'Combien coûte la géothermie?',
    P('Plus cher à l’installation qu’une thermopompe à air, parce que le forage s’ajoute à la mécanique. Le prix dépend de la profondeur à forer, du type de sol, de la capacité requise et des conduits. Il n’y a pas de prix sérieux sans visite.')
    + P('Hydro-Québec offre une aide financière pour les thermopompes géothermiques admissibles. Les montants et les conditions changent : consultez le ' + EXT(LOGISVERT, 'programme LogisVert') + ' avant de signer quoi que ce soit.')
@@ -216,6 +221,7 @@ PAGES = {
   ], [
   ('Faut-il un grand terrain?', 'Pas nécessairement. Un forage vertical prend peu de place, mais la foreuse doit pouvoir se rendre à l’endroit prévu.'),
   ('La géothermie climatise-t-elle?', 'Oui. L’été, l’appareil retire la chaleur de la maison et la renvoie dans le sol.'),
+  ('J’ai déjà un appareil Hydron Module. Pouvez-vous l’entretenir?', 'Oui. Le nom a changé, mais nous entretenons et réparons les appareils déjà installés.'),
   ('Peut-on l’utiliser avec un plancher radiant?', 'Oui, avec un appareil conçu pour chauffer de l’eau. Le plancher radiant demande une eau peu chaude, ce qui convient bien à la géothermie.'),
   FINANCEMENT_Q]),
 

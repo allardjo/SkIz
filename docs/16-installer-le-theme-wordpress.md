@@ -46,7 +46,7 @@ Outils > **Refonte Bédard**. Lire l'aperçu : aucune ligne « ERREUR » ne doit
 - Les petits formulaires de rappel et de contact envoient un courriel, mais **ne créent pas encore de demande dans le CRM**. Le formulaire de soumission garde son lien actuel.
 - La politique de confidentialité est créée en brouillon : la faire valider, puis la publier. Son lien apparaîtra partout.
 - Toutes les pages publiques ont leur nouveau texte. Il reste la boutique et ses fiches de filtres, qui gardent leur contenu actuel dans le nouvel habillage.
-- À confirmer avant le lancement : Hydron (retirée de la page Géothermie en attendant), les nouveaux modèles géothermiques Carrier, et les composantes des pages Planchers radiants, Humidificateurs et Purificateurs, qui viennent du site actuel (2022 à 2024).
+- À confirmer avant le lancement : le nom à utiliser pour Hydron Module (son fabricant, Enertech, a regroupé la marque sous Enertech et GeoComfort en 2025), et les composantes des pages Planchers radiants, Humidificateurs et Purificateurs, qui viennent du site actuel (2022 à 2024).
 - La « limite de froid » des thermopompes est la température où l'appareil cesse de chauffer (vérifié sur les fiches Mitsubishi : -36,7 °C pour le GX), pas celle où le chauffage est garanti.
 - Les sections « Projets de référence » des pages commerciales sont retirées. Elles reviendront avec 3 à 6 vrais projets autorisés par les clients.
 
