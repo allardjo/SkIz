@@ -123,10 +123,14 @@ CSS_DEPART = """<style>
 .dA .hd .cadre::before{content:"";position:absolute;left:0;top:0;width:10.5rem;height:10.5rem;background:#fff;border-radius:0 0 100% 0;z-index:1}
 .dA .hd .coin{left:-1px;top:-1px;width:8.9rem;height:8.9rem;z-index:2}
 .dA .hd .g1{width:40rem;height:40rem;right:-13rem;bottom:-5.5rem;z-index:-1}.dA .hd .g2{width:15rem;height:15rem;left:-5.5rem;bottom:-1.5rem;z-index:-1}
-/* B : le symbole */
-.ep.dB .hero{padding:8.4rem 0 4.2rem}.ep.dB .hero .wrap{grid-template-columns:1fr .92fr}
-.dB .hd{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:100%;max-width:35rem;justify-self:end}.dB .hd>*{position:relative!important;width:100%;height:auto;aspect-ratio:1}
-.dB .hd .c{overflow:hidden;border-radius:0 0 100% 0}.dB .hd .c img{width:100%;height:100%}.dB .hd .c:first-child img{object-position:9% 50%}.dB .hd .c:last-child img{object-position:80% 50%}
+/* B : le symbole, aux proportions exactes du logo (morceau 38.496, écarts 5.82 et 4.85) ; photos taillées dans la même forme */
+.ep.dB .hero{padding:8.2rem 0 4rem}.ep.dB .hero .wrap{grid-template-columns:1fr .95fr}
+.dB .hd{width:100%;max-width:36.5rem;justify-self:end;aspect-ratio:82.812/81.844}.dB .hd>.m{position:absolute;width:46.486%;height:47.036%}
+.dB .hd>.m:nth-of-type(even){right:0}.dB .hd>.m:nth-of-type(n+3){bottom:0}
+.dB .hd .m svg{inset:0;width:100%;height:100%;animation:none}.dB .hd .c{overflow:hidden;clip-path:url(#morceau)}
+.ep.dB .hd .c img{position:absolute;max-width:none;height:auto;animation:none}.dB .hd .defs{width:0;height:0}
+@media(prefers-reduced-motion:no-preference){@keyframes hd-m{from{opacity:0;transform:translate(-1.6rem,-1.6rem)}}
+.dB .hd>.m{animation:hd-m .9s cubic-bezier(.2,.7,.2,1) backwards}.dB .hd>.m:nth-of-type(2){animation-delay:.1s}.dB .hd>.m:nth-of-type(3){animation-delay:.2s}.dB .hd>.m:nth-of-type(4){animation-delay:.3s}}
 /* C : pleine largeur */
 .ep.dC .hero{padding:5.75rem 0 0;margin-bottom:3.2rem}.ep.dC .hero .wrap{grid-template-columns:.86fr 1.14fr;gap:3rem;min-height:40rem}
 .dC .hd{height:40rem;isolation:isolate;margin-right:calc(-1*max(var(--gut),(100vw - var(--max))/2))}
@@ -134,15 +138,20 @@ CSS_DEPART = """<style>
 .dC .hd::before,.dC .hd::after{content:"";position:absolute;z-index:-1}.dC .hd::before{inset:0;background:#eef4f6;border-radius:0 0 0 26rem}.dC .hd::after{inset:0 0 2rem 2rem;background:#bbe4eb;border-radius:0 0 0 24rem}.dC .hd .cadre img{width:100%;height:100%;object-position:30% 50%}
 @media(max-width:1000px){
 .ep.dA .hero,.ep.dB .hero{padding:7.4rem 0 2.6rem}.ep.dA .hd{height:21rem}.dA .hd .cadre{inset:0;border-radius:0 0 12rem 0}.dA .hd .cadre::before{width:6.4rem;height:6.4rem}.dA .hd .coin{width:5.3rem;height:5.3rem}.dA .hd .g1{width:24rem;height:24rem;right:-9rem;bottom:-3.5rem}.dA .hd .g2{display:none}
-.ep.dB .hero .wrap{grid-template-columns:1fr}.dB .hd{justify-self:start;max-width:26rem;gap:.7rem}
+.ep.dB .hero .wrap{grid-template-columns:1fr}.dB .hd{justify-self:start;max-width:26rem}
 .ep.dC .hero{padding:7.4rem 0 0;margin-bottom:2.2rem}.ep.dC .hero .wrap{grid-template-columns:1fr;gap:2.4rem}.dC .hd{height:21rem}.dC .hd .cadre{inset:0 0 2rem 2rem;border-radius:0 0 0 10rem}.dC .hd::before{border-radius:0 0 0 12rem}.dC .hd::after{inset:0 0 1rem 1rem;border-radius:0 0 0 11rem}
 }
 </style>"""
 def departs(hero):
-    maison = img('photo-62407fa06a', "Thermopompe installée à l'extérieur d'une maison", 1000, 668, 'decoding="async"')
+    outil = img('photo-3c2b884ea4', 'Technicien avec ses manomètres de réfrigération', 1400, 934, 'decoding="async"')
+    # cadrage : (largeur et hauteur de la photo, coin et côté du carré gardé) ; le sujet doit tomber dans la bande courbe
+    def morceau(photo, l, h, x, y, c):
+        return '<div class="m c">' + photo.replace('<img ', f'<img style="width:{l/c:.2%};left:{-x/c:.2%};top:{-y/c:.2%}" ', 1) + '</div>'
+    def plein(couleur): return f'<div class="m">{anneau("", couleur)}</div>'
+    defs = '<svg class="defs" aria-hidden="true"><clipPath id="morceau" clipPathUnits="objectBoundingBox"><path d="M0 .5A.5 .5 0 0 0 .5 0H1A1 1 0 0 1 0 1Z"/></clipPath></svg>'
     return {
         'A': f'<div class="hd">{anneau("g1", "#eef4f6")}{anneau("g2", "#bbe4eb")}<div class="cadre">{hero}</div><svg class="coin" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100A100 100 0 0 1 0 100Z" fill="#003650"/></svg></div>',
-        'B': f'<div class="hd"><div class="c">{hero}</div>{anneau("", "#bbe4eb")}{anneau("", "#003650")}<div class="c">{maison}</div></div>',
+        'B': '<div class="hd">' + morceau(hero, 1600, 845, 184, 14, 520) + plein('#bbe4eb') + plein('#003650') + morceau(outil, 1400, 934, 366, 353, 580) + defs + '</div>',
         'C': f'<div class="hd"><div class="cadre">{hero}</div></div>',
     }
 
