@@ -36,7 +36,7 @@ section{break-inside:avoid;margin:0 0 22px}h2{font-size:16px;margin:0 0 4px;colo
 const GROUPES=/*GROUPES*/,FAMILLES=/*FAMILLES*/;
 const $=i=>document.getElementById(i),noms={};GROUPES.forEach(g=>g[1].forEach(p=>noms[p[0]]=p[1]));
 const cadre=$('site'),scene=document.querySelector('main');let page='',pile=[],vue=innerWidth<700?'tel':'ordi';
-const depuisHash=()=>{const h=location.hash.slice(1);return noms[h]?h:'accueil-revisee'};
+const depuisHash=()=>{const h=location.hash.slice(1);return noms[h]?h:'accueil-epuree'};
 const menu=o=>{$('menu').hidden=!o;$('pages').setAttribute('aria-expanded',o);$('pages').textContent=o?'Fermer':'Pages';if(o&&innerWidth>700)$('cherche').focus()};
 const aller=p=>{menu(false);cadre.src='site/'+p+'.html'};
 const arrivee=p=>{if(!noms[p])return;if(p!==page){if(page)pile.push(page);page=p}
