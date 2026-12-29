@@ -9,7 +9,8 @@ T = '450-753-9426'
 F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 TEL = f'<a class="nw" href="tel:+14507539426">{T}</a>'
 PAIRES = {'accueil': 'accueil-epuree', 'controle-de-batiment-joliette': 'controle-epuree'}
-FAMILLES = [[[a, 'Actuelle'], [n, 'Épurée']] for a, n in PAIRES.items()]
+COULEURS = {'bleu': 'Bleu', 'marine': 'Marine', 'rouille': 'Rouille'}
+FAMILLES = [[[n, 'Épurée']] + [[f'{n}-{c}', nom] for c, nom in COULEURS.items()] for n in PAIRES.values()]
 
 CSS = '''<style>
 .ep{--font-titre:"Mona Sans","Repli texte",system-ui,sans-serif;--doux:#566a75;--trait:#dde5e8;--pale:#f4f7f8;--max:84rem;background:#fff}
@@ -314,6 +315,25 @@ def controle(t):
 
 {fin('Parlez-nous de votre bâtiment', 'Une visite permet de voir vos zones, vos équipements et vos besoins.')}'''
 
+# Trois dosages de couleur, avec les couleurs de la charte (docs/04-marque.md).
+CSS_COULEURS = """<style>
+/* bleu : le gris devient un vrai bleu pâle */
+.k-bleu{--pale:#e2f2f6;--doux:#4d626d}.k-bleu .dep .devis,.k-bleu .dep .devis-carte{background:#cdeaf0}.k-bleu .courbe::before{background:#e2f2f6}
+.k-bleu .rep b{color:var(--bleu)}.k-bleu .rangs .ico,.k-bleu .va .ico{color:var(--bleu)}
+.k-bleu .trois>div{border-top:3px solid var(--cyan)}.k-bleu .pale .liste li,.k-bleu .pale details,.k-bleu .pale details:first-of-type{border-color:#c2dde4}.k-bleu .carte-adresse{border-color:#c2dde4}
+/* marine : fond pâle et deux moments forts */
+.k-marine{--pale:#edf5f8}.k-marine .courbe::after{background:var(--cyan)}.k-marine .courbe::before{background:var(--ciel)}
+.k-marine .dep .devis,.k-marine .dep .devis-carte{background:var(--marine);color:#fff}.k-marine .dep h2,.k-marine .dep label{color:#fff}.k-marine .dep .sous,.k-marine .dep .tt p{color:#c9dbe1}.k-marine .dep input,.k-marine .dep select{border-color:transparent}
+.k-marine .dep .btn{background:var(--ciel);color:var(--marine)}.k-marine .dep .btn:hover{background:#fff}
+.k-marine .rep b{color:var(--bleu)}.k-marine .fort{background:var(--marine);color:#fff}.k-marine .fort h2,.k-marine .fort blockquote,.k-marine .fort .liste b{color:#fff}.k-marine .fort p,.k-marine .fort cite,.k-marine .fort .liste li{color:#c9dbe1}.k-marine .fort .liste li{border-color:rgba(255,255,255,.18)}
+.k-marine .fin{background:var(--bleu)}.k-marine .fin p{color:#dcebf1}
+/* rouille : fond beige, et la rouille gardée pour demander une soumission */
+.k-rouille{--pale:#f4f2eb;--trait:#e0e2de}.k-rouille .courbe::before{background:#efede4}
+.k-rouille a.btn[href^="soumission"],.k-rouille .dep .btn{background:var(--rouille);color:#fff}.k-rouille a.btn[href^="soumission"]:hover,.k-rouille .dep .btn:hover{background:var(--rouille-f)}
+.k-rouille .barre-mobile a:last-child{background:var(--rouille)}
+.k-rouille main .rangs .ico,.k-rouille main .va .ico{color:var(--rouille)}.k-rouille .trois>div{border-top:2px solid var(--rouille)}.k-rouille .pale .liste li,.k-rouille .pale details,.k-rouille .pale details:first-of-type{border-color:#dcd9cc}
+</style>"""
+
 def creer(site):
     assert len(list(LOGOS.glob('*.*'))) == len(MARQUES), 'lancer logos_marques.py'
     shutil.copytree(LOGOS, site / 'img/marques')
@@ -325,3 +345,9 @@ def creer(site):
             assert t.count(x) == 1, (x, t.count(x)); t = t.replace(x, y)
         for x, y in PAIRES.items(): t = t.replace(f'href="{x}.html"', f'href="{y}.html"')
         (site / f'{n}.html').write_text(t, encoding='utf-8')
+        fort = '<section class="pale cit">' if a == 'accueil' else '<section class="pale"><div class="wrap deux">'
+        assert fort in t
+        for c in COULEURS:
+            u = t.replace('</head>', CSS_COULEURS + '</head>').replace('<body class="ep">', f'<body class="ep k-{c}">').replace(fort, fort.replace('"pale', '"pale fort'), 1)
+            for y in PAIRES.values(): u = u.replace(f'href="{y}.html"', f'href="{y}-{c}.html"')
+            (site / f'{n}-{c}.html').write_text(u, encoding='utf-8')
