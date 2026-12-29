@@ -1,7 +1,10 @@
 """Essai : version « épurée » de l'accueil et du contrôle de bâtiment, à comparer dans l'aperçu avec l'actuelle.
 Direction demandée le 29 décembre 2026 : plus d'air, lettrage mince, fonds clairs, ton moins agressif.
 Appelé par apercu.py. Ne touche ni aux pages du site ni au thème WordPress."""
-import re
+import re, shutil
+from pathlib import Path
+LOGOS = Path(__file__).resolve().parent / 'img/produits/marques'
+MARQUES = [('mitsubishi-electric.svg', 'Mitsubishi Electric', 166, 49, 2.9), ('daikin.svg', 'Daikin', 183, 39, 1.75), ('carrier.svg', 'Carrier', 288, 116, 3.1), ('stelpro.webp', 'Stelpro', 252, 40, 1.45), ('aldes.webp', 'Aldes', 245, 44, 1.5)]
 T = '450-753-9426'
 F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 TEL = f'<a class="nw" href="tel:+14507539426">{T}</a>'
@@ -23,9 +26,10 @@ CSS = '''<style>
 .ep .va{display:inline-flex;gap:.5rem;align-items:center;font-weight:500;color:var(--marine);text-decoration:none}.ep .va .ico{color:var(--cyan);width:1.1rem;height:1.1rem;transition:transform .2s}.ep .va:hover .ico{transform:translateX(.25rem)}
 .ep main a:focus-visible,.ep main summary:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:.3rem}
 /* en-tête toujours blanc */
-.ep header.site.solid{background:#fff;box-shadow:none;border-bottom:1px solid var(--trait);backdrop-filter:none}
+.ep header.site.solid{background:#fff;box-shadow:none;border-bottom:1px solid var(--trait);-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .3s}
+.ep header.site.solid.defile:not(.open){background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(0,54,80,.1)}
 .ep header.site .logo .on-dark{opacity:0!important}.ep header.site .logo .on-light{opacity:1!important}
-.ep #entete #bn-nav summary,.ep #entete #bn-nav>a,.ep #entete .tel{color:var(--marine)}.ep #entete .tel .ico{color:var(--bleu)}
+.ep #entete #bn-nav summary::after{border-color:var(--bleu);color:var(--bleu);opacity:.75}.ep #entete #bn-nav summary,.ep #entete #bn-nav>a,.ep #entete .tel{color:var(--marine)}.ep #entete .tel .ico{color:var(--bleu)}
 .ep #entete:not(.bn-small) #bn-nav summary:hover,.ep #entete:not(.bn-small) #bn-nav details[open] summary,.ep #entete:not(.bn-small) #bn-nav>a:hover{background:var(--pale)}
 .ep #entete .burger{color:var(--marine);background:var(--pale);border-color:var(--trait)}.ep #entete .burger *{color:var(--marine)}
 .ep #bn-nav>a{font-weight:500}.ep .bn-panel{border-radius:1.1rem;box-shadow:0 1.2rem 3rem rgba(0,54,80,.12);border:1px solid var(--trait)}.ep .bn-panel strong{text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:500;color:var(--doux)}.ep .bn-panel a{font-weight:450}.ep .bn-panel .bn-tout,.ep .bn-panel .bn-card *{font-weight:500}
@@ -71,7 +75,8 @@ CSS = '''<style>
 .ep .deux{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
 .ep .liste{list-style:none;margin-top:1.6rem}.ep .liste li{padding:1.15rem 0;border-top:1px solid var(--trait);color:var(--doux)}.ep .liste b{display:block;font-weight:500;color:var(--marine);font-size:1.1rem;margin-bottom:.15rem}
 .ep .liste+.btn{margin-top:1.4rem}.ep .pale .liste li{border-color:#d3dde1}
-.ep .marq{color:var(--doux);padding:0 0 6.8rem}.ep .marq div{border-top:1px solid var(--trait);padding-top:2rem}.ep .marq b{font-weight:500;color:var(--marine)}
+.ep .marq{padding:0 0 6.8rem}.ep .marq p{color:var(--doux);margin-bottom:2.2rem}
+.ep .marq ul{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:2.4rem 3rem;flex-wrap:wrap}.ep .marq img{width:auto;opacity:.8}
 .ep .carte-adresse{box-shadow:none;border:1px solid var(--trait);border-radius:1.1rem;margin-top:0}.ep .carte-adresse dd{font-weight:500}.ep .carte-adresse .lien{font-weight:500}
 .ep h3.ou{margin:2.6rem 0 1.1rem}
 .ep details{border-color:var(--trait)}.ep details:first-of-type{border-color:var(--trait)}.ep main summary{font-weight:500;font-size:1.1rem}.ep main summary::after,.ep main details[open] summary::after{background:none;color:var(--bleu);font-weight:400}
@@ -98,7 +103,7 @@ CSS = '''<style>
 }
 @media(max-width:620px){
 .ep .rep{grid-template-columns:1fr}.ep .rep div,.ep .rep div:first-child{padding:1.3rem 0;border:0;border-top:1px solid var(--trait)}.ep .rep div:first-child{border:0;padding-top:0}
-.ep .quatre{grid-template-columns:1fr;gap:2.2rem}.ep .quatre .im{height:13.5rem}
+.ep .marq ul{display:grid;grid-template-columns:1fr 1fr;justify-items:start;gap:2.2rem 1.5rem}.ep .quatre{grid-template-columns:1fr;gap:2.2rem}.ep .quatre .im{height:13.5rem}
 }
 </style>'''
 
@@ -197,7 +202,7 @@ def accueil(t):
     ('guide-humidificateur.html', 'Quel humidificateur choisir?', 'Central ou portatif, selon la maison'),
   ])}
 </div></section>
-<div class="wrap marq"><div>Nous installons des appareils <b>Mitsubishi Electric</b>, <b>Daikin</b>, <b>Carrier</b>, <b>Stelpro</b> et <b>Aldes</b>.</div></div>
+<div class="wrap marq"><p>Les marques que nous installons</p><ul>{''.join(f'<li><img src="img/marques/{f}" alt="{n}" width="{w}" height="{h}" style="height:{r}rem" loading="lazy" decoding="async"></li>' for f, n, w, h, r in MARQUES)}</ul></div>
 
 <section class="pale" id="faq"><div class="wrap zone-faq">
   <div><h2>Où nous allons</h2>
@@ -298,11 +303,13 @@ def controle(t):
 {fin('Parlez-nous de votre bâtiment', 'Une visite permet de voir vos zones, vos équipements et vos besoins.')}'''
 
 def creer(site):
+    assert len(list(LOGOS.glob('*.*'))) == len(MARQUES), 'lancer logos_marques.py'
+    shutil.copytree(LOGOS, site / 'img/marques')
     for (a, n), f in zip(PAIRES.items(), (accueil, controle)):
         t = (site / f'{a}.html').read_text(encoding='utf-8')
         m = re.search(r'<main>.*</main>', t, re.S); assert m, a
         t = t[:m.start()] + f(m.group(0)) + t[m.end():]
-        for x, y in ((r'</head>', CSS + '</head>'), ('<body>', '<body class="ep">'), ('<header class="site" id="entete">', '<header class="site solid" id="entete">'), ("toggle('solid',y>40)", "add('solid')"), ("Math.max(0,Math.min(1,y/90)).toFixed(3)", "1")):
+        for x, y in ((r'</head>', CSS + '</head>'), ('<body>', '<body class="ep">'), ('<header class="site" id="entete">', '<header class="site solid" id="entete">'), ("toggle('solid',y>40)", "add('solid');h.classList.toggle('defile',y>20)"), ("Math.max(0,Math.min(1,y/90)).toFixed(3)", "1")):
             assert t.count(x) == 1, (x, t.count(x)); t = t.replace(x, y)
         for x, y in PAIRES.items(): t = t.replace(f'href="{x}.html"', f'href="{y}.html"')
         (site / f'{n}.html').write_text(t, encoding='utf-8')
