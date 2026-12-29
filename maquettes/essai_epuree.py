@@ -9,7 +9,7 @@ T = '450-753-9426'
 F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 TEL = f'<a class="nw" href="tel:+14507539426">{T}</a>'
 PAIRES = {'accueil': 'accueil-epuree', 'controle-de-batiment-joliette': 'controle-epuree'}
-FAMILLES = [[['accueil', 'Actuelle'], ['accueil-epuree', 'Divan'], ['accueil-epuree-equipe', 'Équipe']], [['controle-de-batiment-joliette', 'Actuelle'], ['controle-epuree', 'Épurée']]]
+FAMILLES = [[['accueil', 'Actuelle'], ['accueil-epuree', 'Divan'], ['accueil-epuree-video', 'Vidéo']], [['controle-de-batiment-joliette', 'Actuelle'], ['controle-epuree', 'Épurée']]]
 
 CSS = '''<style>
 .ep{--font-titre:"Mona Sans","Repli texte",system-ui,sans-serif;--doux:#566a75;--trait:#dde5e8;--pale:#f4f7f8;--max:84rem;background:#fff}
@@ -118,6 +118,24 @@ CSS += """<style>
 .courbe .cadre{inset:0 0 2rem 2rem;border-radius:0 0 0 10rem}.courbe::before{inset:0;border-radius:0 0 0 12rem}.courbe::after{inset:0 0 1rem 1rem;border-radius:0 0 0 11rem}}
 </style>"""
 def courbe(photo, ou): return f'<div class="courbe" style="--ou:{ou}"><div class="cadre">{photo}</div></div>'
+
+# La vidéo se charge après le reste de la page, sur ordinateur seulement ; ailleurs, on voit sa première image.
+CSS += """<style>
+.courbe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.courbe video.joue{opacity:1}
+.courbe .pause{position:absolute;right:max(var(--gut),(100vw - var(--max))/2);bottom:1.1rem;z-index:2;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:rgba(0,54,80,.72);color:#fff;display:grid;place-items:center;cursor:pointer}
+.courbe .pause:hover{background:#003650}.courbe .pause:focus-visible{outline:3px solid #fff;outline-offset:2px}.courbe .pause[hidden]{display:none}.courbe .pause svg{width:1.1rem;height:1.1rem}
+</style>"""
+def video(photo, fichier):
+    return photo + """<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="img/video-accueil.mp4"></video><button class="pause" type="button" hidden aria-label="Mettre la vidéo en pause"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/></svg></button>
+<script>(function(){var v=document.querySelector('.courbe video'),b=document.querySelector('.courbe .pause'),c=navigator.connection||{};
+if(!matchMedia('(min-width:1001px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData)return;
+var P='M5 3h3.5v14H5zM11.5 3H15v14h-3.5z',J='M5.5 3v14l11-7z',arret=false;
+function maj(){var p=v.paused;b.setAttribute('aria-label',p?'Lire la vidéo':'Mettre la vidéo en pause');b.querySelector('path').setAttribute('d',p?J:P)}
+v.addEventListener('playing',function(){v.classList.add('joue');b.hidden=false;maj()});v.addEventListener('pause',maj);
+b.addEventListener('click',function(){if(v.paused){arret=false;v.play()}else{arret=true;v.pause()}});
+function go(){v.src=v.dataset.src;v.muted=true;var r=v.play();if(r)r.catch(function(){});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(!e[0].isIntersecting)v.pause();else if(!arret){var r=v.play();if(r)r.catch(function(){})}}).observe(v)}
+if(document.readyState==='complete')go();else addEventListener('load',go)})()</script>""".replace('video-accueil.mp4', fichier + '.mp4')
 
 def rangs(L):
     return '<ul class="rangs">' + ''.join(f'<li><a href="{u}"><b>{t}</b><span>{d}</span>{F}</a></li>' for u, t, d in L) + '</ul>'
@@ -326,8 +344,8 @@ def creer(site):
         for x, y in PAIRES.items(): t = t.replace(f'href="{x}.html"', f'href="{y}.html"')
         (site / f'{n}.html').write_text(t, encoding='utf-8')
         if a != 'accueil': continue
-        # deuxième choix de photo : image tirée d'une vidéo de l'entreprise, gardée hors du dépôt
-        shutil.copy(LOGOS.parent / 'videos/equipe.webp', site / 'img/equipe-thermopompe.webp')
-        photo = courbe(img('equipe-thermopompe', "Un frigoriste de Bédard installe une thermopompe sur le mur d'une maison", 1440, 1200, 'fetchpriority="high" decoding="async"'), '50% 50%')
+        # la boucle vidéo de l'équipe (montage_video.py), gardée hors du dépôt
+        for x in ('mp4', 'webp'): shutil.copy(LOGOS.parent / f'videos/accueil-equipe.{x}', site / f'img/accueil-equipe.{x}')
+        photo = courbe(video(img('accueil-equipe', "Un frigoriste de Bédard à côté de la thermopompe qu'il vient d'installer", 960, 800, 'fetchpriority="high" decoding="async"'), 'accueil-equipe'), '50% 50%')
         u, k = re.subn(r'<div class="courbe".*?</div></div>', lambda _: photo, t, count=1, flags=re.S); assert k == 1
-        (site / f'{n}-equipe.html').write_text(u.replace(f'href="{n}.html"', f'href="{n}-equipe.html"'), encoding='utf-8')
+        (site / f'{n}-video.html').write_text(u.replace(f'href="{n}.html"', f'href="{n}-video.html"'), encoding='utf-8')
