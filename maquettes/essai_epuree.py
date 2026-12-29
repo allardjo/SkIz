@@ -9,7 +9,7 @@ T = '450-753-9426'
 F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 TEL = f'<a class="nw" href="tel:+14507539426">{T}</a>'
 PAIRES = {'accueil': 'accueil-epuree', 'controle-de-batiment-joliette': 'controle-epuree'}
-FAMILLES = [[[a, 'Actuelle'], [n, 'Épurée']] for a, n in PAIRES.items()]
+FAMILLES = [[['accueil', 'Actuelle'], ['accueil-epuree', 'Divan'], ['accueil-epuree-equipe', 'Équipe']], [['controle-de-batiment-joliette', 'Actuelle'], ['controle-epuree', 'Épurée']]]
 
 CSS = '''<style>
 .ep{--font-titre:"Mona Sans","Repli texte",system-ui,sans-serif;--doux:#566a75;--trait:#dde5e8;--pale:#f4f7f8;--max:84rem;background:#fff}
@@ -325,3 +325,9 @@ def creer(site):
             assert t.count(x) == 1, (x, t.count(x)); t = t.replace(x, y)
         for x, y in PAIRES.items(): t = t.replace(f'href="{x}.html"', f'href="{y}.html"')
         (site / f'{n}.html').write_text(t, encoding='utf-8')
+        if a != 'accueil': continue
+        # deuxième choix de photo : image tirée d'une vidéo de l'entreprise, gardée hors du dépôt
+        shutil.copy(LOGOS.parent / 'videos/equipe.webp', site / 'img/equipe-thermopompe.webp')
+        photo = courbe(img('equipe-thermopompe', "Un frigoriste de Bédard installe une thermopompe sur le mur d'une maison", 1440, 1200, 'fetchpriority="high" decoding="async"'), '50% 50%')
+        u, k = re.subn(r'<div class="courbe".*?</div></div>', lambda _: photo, t, count=1, flags=re.S); assert k == 1
+        (site / f'{n}-equipe.html').write_text(u.replace(f'href="{n}.html"', f'href="{n}-equipe.html"'), encoding='utf-8')
