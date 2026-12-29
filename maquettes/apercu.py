@@ -8,7 +8,7 @@ import essai_epuree
 R = Path(__file__).resolve().parent.parent
 SRC, OUT = R / 'dist/site-bedard-offline', R / 'dist/apercu'
 GROUPES = [
- ['À comparer', [['accueil-epuree', 'Accueil épuré : la dame sur le divan'], ['accueil-epuree-video', 'Accueil épuré : la vidéo de votre équipe'], ['controle-epuree', 'Contrôle de bâtiment : version épurée']]],
+ ['À comparer', [['accueil-epuree', 'Accueil : version épurée'], ['controle-epuree', 'Contrôle de bâtiment : version épurée']]],
  ['Départ', [['accueil', 'Accueil'], ['residentiel', 'Résidentiel'], ['commercial', 'Commercial'], ['services', 'Tous les services'], ['soumission', 'Demander une soumission'], ['demande-service', 'Demander un service'], ['contact-climatisation-joliette', 'Contact']]],
  ['Thermopompes et climatisation', [['climatisation', 'Climatisation'], ['climatiseur-mural-thermopompe', 'Climatiseur mural et thermopompe'], ['thermopompes-murales', 'Thermopompes murales'], ['thermopompes-multizones', 'Thermopompes multizones'], ['thermopompes-centrales', 'Thermopompes centrales'], ['climatiseur-mural-seul', 'Climatiseur mural seul'], ['climatiseurs-centraux', 'Climatiseurs centraux'], ['choisir', 'Murale, multizone ou centrale?']]],
  ['Chauffage', [['chauffage', 'Chauffage'], ['fournaises-electriques', 'Fournaises'], ['geothermie', 'Géothermie'], ['planchers-radiants', 'Planchers radiants'], ['chauffage-auxiliaire-joliette', "Chauffage d'appoint"]]],
