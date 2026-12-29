@@ -8,7 +8,7 @@ import essai_epuree
 R = Path(__file__).resolve().parent.parent
 SRC, OUT = R / 'dist/site-bedard-offline', R / 'dist/apercu'
 GROUPES = [
- ["Essais d'ouverture", [['accueil-claire', 'Accueil, ouverture claire'], ['accueil-foncee', 'Accueil, ouverture foncée']]],
+ ["Essais d'ouverture", [[f'accueil-{v}' + (f'-{k}' if k > 1 else ''), f'Ouverture {n}, photo {k} : {d}'] for v, n in (('claire', 'claire'), ('foncee', 'foncée')) for k, d in essai_epuree.PHOTOS.items()]],
  ['Version beige (retenue)', [['accueil-epuree', 'Accueil'], ['controle-epuree', 'Contrôle de bâtiment']]],
  ['Départ', [['accueil', 'Accueil'], ['residentiel', 'Résidentiel'], ['commercial', 'Commercial'], ['services', 'Tous les services'], ['soumission', 'Demander une soumission'], ['demande-service', 'Demander un service'], ['contact-climatisation-joliette', 'Contact']]],
  ['Thermopompes et climatisation', [['climatisation', 'Climatisation'], ['climatiseur-mural-thermopompe', 'Climatiseur mural et thermopompe'], ['thermopompes-murales', 'Thermopompes murales'], ['thermopompes-multizones', 'Thermopompes multizones'], ['thermopompes-centrales', 'Thermopompes centrales'], ['climatiseur-mural-seul', 'Climatiseur mural seul'], ['climatiseurs-centraux', 'Climatiseurs centraux'], ['choisir', 'Murale, multizone ou centrale?']]],
