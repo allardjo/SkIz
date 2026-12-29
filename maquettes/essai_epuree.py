@@ -10,7 +10,7 @@ F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></
 TEL = f'<a class="nw" href="tel:+14507539426">{T}</a>'
 PAIRES = {'accueil': 'accueil-epuree', 'controle-de-batiment-joliette': 'controle-epuree'}
 COULEURS = {'bleu': 'Bleu', 'marine': 'Marine', 'rouille': 'Rouille', 'melange': 'Mélange', 'beige': 'Beige'}
-FAMILLES = [[[n, 'Épurée']] + [[f'{n}-{c}', nom] for c, nom in COULEURS.items()] for n in PAIRES.values()]
+FAMILLES = [[[a, 'Ancienne'], [n, 'Épurée']] + [[f'{n}-{c}', nom] for c, nom in COULEURS.items()] for a, n in PAIRES.items()]
 
 CSS = '''<style>
 .ep{--font-titre:"Mona Sans","Repli texte",system-ui,sans-serif;--doux:#566a75;--trait:#dde5e8;--pale:#f4f7f8;--max:84rem;background:#fff}
