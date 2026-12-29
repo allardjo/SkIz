@@ -295,7 +295,7 @@ Fourni par Bédard : contrôle à distance, état des équipements, changement d
 - choix libre de l'entrepreneur : https://www.proloncontrols.com/fr/partenaires/proprietaires-immobilier
 - interface BACnet : https://www.proloncontrols.com/fr/produits/reseautage-integration/interface-pont-equipement-bacnet
 
-Écarté volontairement : les promesses chiffrées du fabricant (30 % d'économies, 90 % moins de polluants, etc.), qui n'ont pas été vérifiées. Photos : `maquettes/photos_prolon.py`, hors du dépôt public. À confirmer par Bédard : droit d'utiliser les photos, raccordement des chaudières et du chauffage à l'eau, frais éventuels de Bédard pour l'accès à distance.
+Écarté volontairement : les promesses chiffrées du fabricant (30 % d'économies, 90 % moins de polluants, etc.), qui n'ont pas été vérifiées. Photos : `maquettes/photos_prolon.py`, hors du dépôt public. Confirmé par Bédard : aucuns frais pour l'accès à distance ; pas de raccordement de chauffage à l'eau (chaudières, pompes, planchers radiants), donc ne pas l'annoncer. À confirmer : droit d'utiliser les photos.
 
 ## Sous-page Ferblanterie (maquette)
 

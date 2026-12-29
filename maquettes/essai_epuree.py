@@ -135,9 +135,8 @@ CSS += """<style>
 
 CSS += """<style>
 .ep .prolon{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5rem}.ep .prolon img{display:block;height:13rem;width:auto;max-width:100%;object-fit:contain;margin-bottom:2rem}.ep .prolon h3{margin-bottom:.6rem}.ep .prolon p{color:var(--doux)}
-.ep .raccord{display:grid;grid-template-columns:1fr 1fr;gap:0 5rem;margin-top:2.2rem}
 .ep .appli img{display:block;width:100%;height:auto;border-radius:1.25rem}.ep .appli figcaption{margin-top:.9rem;color:var(--doux);font-size:.95rem}
-@media(max-width:1000px){.ep .prolon{grid-template-columns:1fr;gap:3rem}.ep .prolon img{height:11rem;margin-bottom:1.4rem}.ep .raccord{grid-template-columns:1fr}}
+@media(max-width:1000px){.ep .prolon{grid-template-columns:1fr;gap:3rem}.ep .prolon img{height:11rem;margin-bottom:1.4rem}}
 </style>"""
 
 def rangs(L):
@@ -320,14 +319,13 @@ def controle(t):
     </ul></div>
 </div></section>
 
-<section class="pale"><div class="wrap">
+<section class="pale"><div class="wrap deux">
   <h2>Ce qui peut être raccordé</h2>
-  <ul class="liste raccord">
+  <ul class="liste" style="margin-top:0">
     <li><b>Unités de toit</b>Chauffage, climatisation et air extérieur quand il est assez frais.</li>
     <li><b>Thermopompes</b>Air-air ou eau-air, avec le chauffage d'appoint.</li>
     <li><b>Zones de ventilation</b>Des volets motorisés dosent l'air envoyé dans chaque local.</li>
     <li><b>Apport d'air frais</b>Réglé selon l'horaire ou le taux de CO₂.</li>
-    <li><b>Chauffage à l'eau</b>Chaudières, pompes et planchers radiants.</li>
     <li><b>Appareils d'autres marques</b>Ceux qui communiquent en BACnet peuvent être reliés au système.</li>
   </ul>
 </div></section>
