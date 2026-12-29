@@ -110,11 +110,12 @@ def variantes_b(hero, outils):
 
 # ---- C avec la vidéo : l'image s'affiche d'abord ; la vidéo se charge ensuite, sur grand écran seulement ----
 CSS += """<style>
-.dC .cadre{isolation:isolate}.dC .cadre video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.dC .cadre video.joue{opacity:1}
+@media(min-width:1001px){.ep.dC .hd .cadre,.ep.dC .hd::before,.ep.dC .hd::after{top:-.6rem}}
+.dC .cadre{isolation:isolate}.dC .cadre picture{display:contents}.dC .cadre video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.dC .cadre video.joue{opacity:1}
 .dC .cadre .pause{position:absolute;right:max(var(--gut),(100vw - var(--max))/2);bottom:1.1rem;z-index:2;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:rgba(0,54,80,.72);color:#fff;display:grid;place-items:center;cursor:pointer}
 .dC .cadre .pause:hover{background:#003650}.dC .cadre .pause:focus-visible{outline:3px solid #fff;outline-offset:2px}.dC .cadre .pause[hidden]{display:none}.ep .hero .hd .pause svg{position:static;width:1.1rem;height:1.1rem;animation:none}
 </style>"""
-def video(photo):
+def video(photo, fichier='video-accueil'):
     return photo + """<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="img/video-accueil.mp4"></video><button class="pause" type="button" hidden aria-label="Mettre la vidéo en pause"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/></svg></button>
 <script>(function(){var v=document.querySelector('.cadre video'),b=document.querySelector('.cadre .pause'),c=navigator.connection||{};
 if(!matchMedia('(min-width:1001px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData)return;
@@ -124,7 +125,7 @@ v.addEventListener('playing',function(){v.classList.add('joue');b.hidden=false;m
 b.addEventListener('click',function(){if(v.paused){arret=false;v.play()}else{arret=true;v.pause()}});
 function go(){v.src=v.dataset.src;v.muted=true;var r=v.play();if(r)r.catch(function(){});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(!e[0].isIntersecting)v.pause();else if(!arret){var r=v.play();if(r)r.catch(function(){})}}).observe(v)}
-if(document.readyState==='complete')go();else addEventListener('load',go)})()</script>"""
+if(document.readyState==='complete')go();else addEventListener('load',go)})()</script>""".replace('video-accueil.mp4', fichier + '.mp4')
 
 # ---- Variantes de C : même grande photo en courbe, autres photos ; la hauteur suit l'écran pour laisser voir le formulaire ----
 CSS += """<style>
