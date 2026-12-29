@@ -9,8 +9,7 @@ T = '450-753-9426'
 F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 TEL = f'<a class="nw" href="tel:+14507539426">{T}</a>'
 PAIRES = {'accueil': 'accueil-epuree', 'controle-de-batiment-joliette': 'controle-epuree'}
-COULEURS = {'bleu': 'Bleu', 'marine': 'Marine', 'rouille': 'Rouille', 'melange': 'Mélange', 'beige': 'Beige'}
-FAMILLES = [[[a, 'Ancienne'], [n, 'Épurée']] + [[f'{n}-{c}', nom] for c, nom in COULEURS.items()] for a, n in PAIRES.items()]
+FAMILLES = [[['accueil', 'Ancienne'], ['accueil-epuree', 'Beige'], ['accueil-revisee', 'Révisée']], [['controle-de-batiment-joliette', 'Ancienne'], ['controle-epuree', 'Beige']]]
 
 CSS = '''<style>
 .ep{--font-titre:"Mona Sans","Repli texte",system-ui,sans-serif;--doux:#566a75;--trait:#dde5e8;--pale:#f4f7f8;--max:84rem;background:#fff}
@@ -121,6 +120,17 @@ CSS += """<style>
 </style>"""
 def courbe(photo, ou): return f'<div class="courbe" style="--ou:{ou}"><div class="cadre">{photo}</div></div>'
 
+# Couleurs retenues : sections bleu pâle, et le beige du logo à partir de « Un projet ou une question? » seulement (plus haut, il détonne à côté du blanc).
+CSS += """<style>
+.ep{--pale:#e2f2f6;--doux:#4d626d}.ep .dep .devis,.ep .dep .devis-carte{background:#cdeaf0}.ep .courbe::before{background:#e2f2f6}
+.ep .rep b{color:var(--bleu)}.ep .rangs .ico,.ep .va .ico{color:var(--bleu)}
+.ep .trois>div{border-top:3px solid var(--cyan)}.ep .pale .liste li,.ep .pale details,.ep .pale details:first-of-type{border-color:#c2dde4}.ep .carte-adresse{border-color:#c2dde4}
+.ep .fin h2,.ep .fin .act>a:last-child,.ep footer.pied h4{color:var(--beige)}
+.ep .fin p,.ep footer.pied,.ep footer.pied a,.ep footer.pied p,.ep footer.pied .legal,.ep footer.pied .legal *{color:rgba(229,228,217,.8)}.ep footer.pied a:hover{color:var(--beige)}
+.ep .fin .btn{background:var(--beige);color:var(--marine)}.ep .fin .btn:hover{background:#fff}
+.ep footer.pied,.ep footer.pied .legal{border-color:rgba(229,228,217,.2)}
+</style>"""
+
 def rangs(L):
     return '<ul class="rangs">' + ''.join(f'<li><a href="{u}"><b>{t}</b><span>{d}</span>{F}</a></li>' for u, t, d in L) + '</ul>'
 
@@ -229,6 +239,106 @@ def accueil(t):
 
 {fin('Un projet ou une question?', "Écrivez-nous ou appelez-nous. Quelqu'un de chez Bédard va vous répondre.")}'''
 
+CSS += """<style>
+/* accueil révisé */
+.rv main section{padding:5.6rem 0}.rv .hero{margin-bottom:0}
+.rv .dep{position:relative;z-index:2;margin-top:-3.4rem}.rv .dep .devis{background:#fff;box-shadow:0 1.2rem 3rem rgba(0,54,80,.13)}
+.etoiles{display:block;width:8.6rem;height:auto}
+.rv .note-avis{display:grid;grid-template-columns:auto 1fr;gap:5.5rem;align-items:center}
+.rv .note-avis .n{font-weight:350;font-size:clamp(4rem,6.6vw,6rem);line-height:1;letter-spacing:-.045em;color:var(--bleu);margin:.9rem 0 .8rem}.rv .note-avis .n small{font-size:.34em;letter-spacing:-.02em;margin-left:.3em}
+.rv .note-avis p{color:var(--doux)}.rv .note-avis .va{margin-top:1.1rem}
+.rv .note-avis blockquote{font-weight:350;font-size:clamp(1.6rem,2.7vw,2.45rem);line-height:1.32;letter-spacing:-.022em;color:var(--marine)}
+.rv .faits{list-style:none;display:flex;gap:.7rem 2.6rem;flex-wrap:wrap;margin-top:2.2rem;padding-top:1.5rem;border-top:1px solid var(--trait);color:var(--doux)}.rv .faits b{color:var(--marine);font-weight:500}
+.rv .paire{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.rv .paire a{display:grid;grid-template-columns:1fr 1.05fr;gap:1.5rem;align-items:center;background:var(--pale);border-radius:1.4rem;padding:2.4rem 2.2rem 2.4rem 2.6rem;min-height:21rem;text-decoration:none;transition:background .25s}.rv .paire a:hover{background:#d5ecf2}
+.rv .paire h3{font-size:1.75rem;font-weight:450;letter-spacing:-.022em;margin-bottom:.8rem}.rv .paire p{color:var(--doux);margin-bottom:1.4rem}.rv .paire img{width:100%;height:16rem;object-fit:contain;mix-blend-mode:multiply}
+.rv .autres{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0 2.2rem;margin-top:2.6rem}.rv .autres a{display:block;height:100%;border-top:1px solid var(--trait);padding:1.3rem 0 0;text-decoration:none}
+.rv .autres b{display:flex;justify-content:space-between;gap:1rem;font-weight:500;font-size:1.1rem;color:var(--marine);margin-bottom:.35rem}.rv .autres .ico{color:var(--bleu);width:1.1rem;height:1.1rem;flex:none;margin-top:.25rem}.rv .autres span{color:var(--doux);font-size:.98rem}.rv .autres a:hover b{color:var(--bleu)}
+.rv .marq{padding:3.6rem 0 0}.rv .marq p{margin-bottom:1.6rem}
+/* la même courbe, de l'autre côté : c'est la forme exacte d'un morceau du symbole */
+.rv .bat{padding:0 0 5.6rem;overflow:hidden}.rv .bat .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:5rem;align-items:center}
+.rv .bat .courbe{height:33rem;margin:0 0 0 calc(-1*max(var(--gut),(100vw - var(--max))/2))}
+.rv .bat .cadre{inset:0 3.2rem 3.2rem 0;border-radius:0 0 18rem 0}.rv .bat .courbe::before{inset:0;border-radius:0 0 21.2rem 0}.rv .bat .courbe::after{inset:0 1.6rem 1.6rem 0;border-radius:0 0 19.6rem 0}.rv .bat .courbe img{animation:none}
+.rv .bat h2{margin-bottom:1.2rem}
+.rv .etapes{display:grid;grid-template-columns:.9fr 2.6fr;gap:3.5rem}.rv .etapes .trois{margin-top:.5rem;gap:2.2rem}.rv .etapes h2{max-width:7em}
+.rv .acheter{display:grid;grid-template-columns:.85fr 1.15fr;gap:5rem}.rv .acheter h2{margin-bottom:1rem}.rv .acheter .liste{margin-top:1.8rem}.rv .acheter .liste li{border-color:#c2dde4}.rv .acheter .va{color:var(--marine)}.rv .acheter .titre-faq{font-size:1.3rem;font-weight:500;letter-spacing:-.012em;margin:.5rem 0 1.4rem}
+.rv .colonnes{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:4rem}.rv .colonnes h2{font-size:1.55rem;margin-bottom:1rem}.rv .colonnes .tx{font-size:1rem}.rv .colonnes .va{margin-top:1.2rem}
+.rv .colonnes .carte-adresse{border:0;padding:0;border-radius:0;background:none}
+@media(max-width:1000px){
+.rv main section{padding:4rem 0}.rv .dep{margin-top:-1.2rem}
+.rv .note-avis,.rv .paire,.rv .bat .wrap,.rv .etapes,.rv .acheter,.rv .colonnes{grid-template-columns:1fr;gap:2.4rem}.rv .paire{gap:1.2rem}.rv .etapes{gap:1.8rem}.rv .etapes h2{max-width:none}.rv .acheter{gap:3rem}
+.rv .autres{grid-template-columns:1fr 1fr;gap:1.8rem 1.6rem}.rv .bat{padding:0 0 4rem}.rv .bat .courbe{height:21rem;margin-right:var(--gut)}.rv .bat .cadre{inset:0 2rem 2rem 0;border-radius:0 0 10rem 0}.rv .bat .courbe::before{border-radius:0 0 12rem 0}.rv .bat .courbe::after{inset:0 1rem 1rem 0;border-radius:0 0 11rem 0}.rv .marq{padding:3rem 0 0}
+}
+@media(max-width:620px){.rv .paire a{grid-template-columns:1fr .8fr;padding:1.7rem 1.4rem;min-height:0;gap:.8rem}.rv .paire h3{font-size:1.4rem}.rv .paire p{font-size:.98rem;margin-bottom:1rem}.rv .paire img{height:10rem}.rv .faits{flex-direction:column}.rv .etapes .trois{grid-template-columns:1fr;gap:1.6rem}}
+</style>"""
+def etoiles(note):
+    e = 'M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z'
+    dessin = ''.join(f'<path transform="translate({22*i} 0)" d="{e}"/>' for i in range(5))
+    plein = 22 * int(note) + 1.6 + 16.8 * (note - int(note))
+    return f'<svg class="etoiles" viewBox="0 0 108 19" role="img" aria-label="{str(note).replace(".", ",")} étoiles sur 5"><clipPath id="note"><rect width="{plein:.1f}" height="19"/></clipPath><g fill="#c9d9df">{dessin}</g><g fill="#0974a1" clip-path="url(#note)">{dessin}</g></svg>'
+
+def revisee(t):
+    """Accueil révisé : même contenu essentiel en huit blocs plutôt que douze."""
+    v = accueil(t)
+    hero, devis, adresse, faq = pris(r'<div class="hero">.*?(?=\n\n<div class="dep">)', v), pris(r'<form class="devis".*?</form>', v), pris(r'<div class="carte-adresse">.*?</a>\s*</div>', v), pris(r'<details>.*</details>', v)
+    marques, bas = pris(r'<div class="wrap marq">.*?</ul></div>', v).replace('wrap marq', 'marq', 1), pris(r'<div class="fin">.*', v)
+    hero = re.sub(r'<p class="lead">.*?</p>', "<p class=\"lead\">Nous installons, entretenons et réparons des thermopompes partout dans Lanaudière. Nous nous occupons aussi du chauffage et de la ventilation.</p>", hero, flags=re.S)
+    def grande(u, h, p, im): return f'<a href="{u}"><span><h3>{h}</h3><p>{p}</p><span class="va">Voir {F}</span></span>{im}</a>'
+    def autre(u, h, p): return f'<li><a href="{u}"><b>{h}{F}</b><span>{p}</span></a></li>'
+    return f'''<main>
+{hero}
+
+<div class="dep"><div class="wrap">{devis}</div></div>
+
+<section><div class="wrap note-avis">
+  <div>{etoiles(4.7)}<div class="n">4,7<small>sur 5</small></div><p>Plus de 200 avis sur Google</p><a class="va" href="avis.html">Lire les avis {F}</a></div>
+  <div><blockquote>« … Si quelqu'un me pose la question où acheter une thermopompe… c'est vous que je recommanderai. »</blockquote><cite>Mat L., sur Google</cite>
+    <ul class="faits"><li><b>Depuis 1983</b> à Joliette</li><li><b>Plus de 65 employés</b></li><li><b>Urgence</b> jour et nuit</li></ul></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="entete"><h2>Pour votre maison</h2><p class="tx">Un conseiller regarde votre maison et vous propose le système qui lui convient. <a href="choisir.html">Murale ou centrale?</a></p></div>
+  <div class="paire">{grande('thermopompes-murales.html', 'Thermopompe murale', "Elle climatise l'été, chauffe le reste de l'année et n'a pas besoin de conduits.", img('photo-10590d1a81', 'Thermopompe murale Daikin, unités intérieure et extérieure', 587, 543))}{grande('thermopompes-centrales.html', 'Thermopompe centrale', 'Pour une maison qui a déjà des conduits. Elle chauffe et climatise toutes les pièces.', img('photo-3875d2ec4e', 'Unité extérieure de thermopompe centrale Daikin Fit', 561, 640))}</div>
+  <ul class="autres">{autre('chauffage.html', 'Chauffage', "Fournaises, géothermie, planchers radiants")}{autre('qualite-de-l-air.html', "Qualité de l'air", "Échangeurs d'air, humidificateurs, purificateurs")}{autre('entretien-nettoyage-thermopompe-climatiseur-joliette.html', 'Entretien', 'Nettoyage et entretien périodique')}{autre('reparation-thermopompe-climatiseur-joliette.html', 'Réparation', 'Toutes les marques')}</ul>
+  {marques}
+</div></section>
+
+<section class="bat"><div class="wrap">
+  {courbe(SALLE, '50% 40%')}
+  <div><h2>Pour votre bâtiment</h2>
+    <p class="tx">Nos frigoristes et nos ferblantiers travaillent dans les commerces, les industries et les institutions.</p>
+    <ul class="liste">
+      <li><a class="va" href="ventilation-commerciale-joliette.html">Ventilation commerciale {F}</a></li>
+      <li><a class="va" href="refrigeration-commerciale-joliette.html">Réfrigération commerciale {F}</a></li>
+      <li><a class="va" href="controle-epuree.html">Contrôle de bâtiment {F}</a></li>
+    </ul>
+    <a class="btn btn-m" href="commercial.html">Voir le commercial</a></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap etapes">
+  <h2>Comment nous travaillons</h2>
+  {pris(r'<div class="trois">.*?</div>\s*</div>', v)}
+</div></section>
+
+<section class="pale" id="faq"><div class="wrap acheter">
+  <div><h2>Avant d'acheter</h2><p class="tx">Des prix et des conseils pour vous aider à décider.</p>
+    <ul class="liste">
+      <li><a class="va" href="prix-climatiseur-mural.html">Combien coûte un climatiseur mural? {F}</a></li>
+      <li><a class="va" href="guide-remplacer-thermopompe.html">Remplacer une thermopompe\u00a0: à quel prix? {F}</a></li>
+      <li><a class="va" href="guide-humidificateur.html">Quel humidificateur choisir? {F}</a></li>
+      <li><a class="va" href="blogue.html">Tous les articles {F}</a></li>
+    </ul></div>
+  <div><h3 class="titre-faq">Questions fréquentes</h3>{faq}</div>
+</div></section>
+
+<section><div class="wrap colonnes">
+  <div><h2>Où nous allons</h2><p class="tx">De Terrebonne à Saint-Michel-des-Saints, en passant par Repentigny, Joliette et Rawdon. Nous allons aussi dans l'est de Montréal et dans certains secteurs de la Mauricie et des Laurentides.</p><a class="va" href="contact-climatisation-joliette.html">Voir les secteurs {F}</a></div>
+  <div><h2>Notre bureau</h2>{adresse}</div>
+  <div><h2>Travailler chez Bédard</h2><p class="tx">Nous cherchons des frigoristes, des ferblantiers et des magasiniers.</p><a class="va" href="carrieres.html">Voir les postes {F}</a></div>
+</div></section>
+
+{bas}'''
+
 def controle(t):
     depart = pris(r'<form class="devis-carte.*?</form>', t).replace(' reveal d2"', '"', 1)
     depart = re.sub(r'(<h2>.*?</h2><p class="sous">.*?</p>)', r'<div>\1</div>', depart, count=1, flags=re.S)
@@ -316,31 +426,6 @@ def controle(t):
 
 {fin('Parlez-nous de votre bâtiment', 'Une visite permet de voir vos zones, vos équipements et vos besoins.')}'''
 
-# Trois dosages de couleur, avec les couleurs de la charte (docs/04-marque.md).
-CSS_COULEURS = """<style>
-/* bleu : le gris devient un vrai bleu pâle */
-.k-bleu{--pale:#e2f2f6;--doux:#4d626d}.k-bleu .dep .devis,.k-bleu .dep .devis-carte{background:#cdeaf0}.k-bleu .courbe::before{background:#e2f2f6}
-.k-bleu .rep b{color:var(--bleu)}.k-bleu .rangs .ico,.k-bleu .va .ico{color:var(--bleu)}
-.k-bleu .trois>div{border-top:3px solid var(--cyan)}.k-bleu .pale .liste li,.k-bleu .pale details,.k-bleu .pale details:first-of-type{border-color:#c2dde4}.k-bleu .carte-adresse{border-color:#c2dde4}
-/* marine : fond pâle et deux moments forts */
-.k-marine{--pale:#edf5f8}.k-marine .courbe::after{background:var(--cyan)}.k-marine .courbe::before{background:var(--ciel)}
-.k-marine .dep .devis,.k-marine .dep .devis-carte{background:var(--marine);color:#fff}.k-marine .dep h2,.k-marine .dep label{color:#fff}.k-marine .dep .sous,.k-marine .dep .tt p{color:#c9dbe1}.k-marine .dep input,.k-marine .dep select{border-color:transparent}
-.k-marine .dep .btn{background:var(--ciel);color:var(--marine)}.k-marine .dep .btn:hover{background:#fff}
-.k-marine .rep b{color:var(--bleu)}.k-marine .fort{background:var(--marine);color:#fff}.k-marine .fort h2,.k-marine .fort blockquote,.k-marine .fort .liste b{color:#fff}.k-marine .fort p,.k-marine .fort cite,.k-marine .fort .liste li{color:#c9dbe1}.k-marine .fort .liste li{border-color:rgba(255,255,255,.18)}
-.k-marine .fin{background:var(--bleu)}.k-marine .fin p{color:#dcebf1}
-/* beige : la version bleu, avec le beige du logo en bas de page seulement, à partir de « Un projet ou une question? » ; plus haut, le blanc reste blanc */
-.k-beige .fin h2,.k-beige .fin .act>a:last-child,.k-beige footer.pied h4{color:var(--beige)}
-.k-beige .fin p,.k-beige footer.pied,.k-beige footer.pied a,.k-beige footer.pied p,.k-beige footer.pied .legal,.k-beige footer.pied .legal *{color:rgba(229,228,217,.8)}.k-beige footer.pied a:hover{color:var(--beige)}
-.k-beige .fin .btn{background:var(--beige);color:var(--marine)}.k-beige .fin .btn:hover{background:#fff}
-.k-beige footer.pied,.k-beige footer.pied .legal{border-color:rgba(229,228,217,.2)}
-/* mélange : les fonds de bleu, les boutons de rouille */
-/* rouille : fond beige, et la rouille gardée pour demander une soumission */
-.k-rouille{--pale:#f4f2eb;--trait:#e0e2de}.k-rouille .courbe::before{background:#efede4}
-:is(.k-rouille,.k-melange) a.btn[href^="soumission"],:is(.k-rouille,.k-melange) .dep .btn{background:var(--rouille);color:#fff}:is(.k-rouille,.k-melange) a.btn[href^="soumission"]:hover,:is(.k-rouille,.k-melange) .dep .btn:hover{background:var(--rouille-f)}
-:is(.k-rouille,.k-melange) .barre-mobile a:last-child{background:var(--rouille)}
-.k-rouille main .rangs .ico,.k-rouille main .va .ico{color:var(--rouille)}.k-rouille .trois>div{border-top:2px solid var(--rouille)}.k-rouille .pale .liste li,.k-rouille .pale details,.k-rouille .pale details:first-of-type{border-color:#dcd9cc}
-</style>"""
-
 def creer(site):
     assert len(list(LOGOS.glob('*.*'))) == len(MARQUES), 'lancer logos_marques.py'
     shutil.copytree(LOGOS, site / 'img/marques')
@@ -352,10 +437,8 @@ def creer(site):
             assert t.count(x) == 1, (x, t.count(x)); t = t.replace(x, y)
         assert t.count('RBQ 2163-6048-78.</p>') == 1; t = t.replace('RBQ 2163-6048-78.</p>', '<span style="white-space:nowrap">RBQ 2163-6048-78.</span></p>')
         for x, y in PAIRES.items(): t = t.replace(f'href="{x}.html"', f'href="{y}.html"')
+        if a != 'accueil': t = t.replace('href="accueil-epuree.html"', 'href="accueil-revisee.html"')
         (site / f'{n}.html').write_text(t, encoding='utf-8')
-        fort = '<section class="pale cit">' if a == 'accueil' else '<section class="pale"><div class="wrap deux">'
-        assert fort in t
-        for c in COULEURS:
-            u = t.replace('</head>', CSS_COULEURS + '</head>').replace('<body class="ep">', f'<body class="ep k-{"bleu k-" + c if c in ("melange", "beige") else c}">').replace(fort, fort.replace('"pale', '"pale fort'), 1)
-            for y in PAIRES.values(): u = u.replace(f'href="{y}.html"', f'href="{y}-{c}.html"')
-            (site / f'{n}-{c}.html').write_text(u, encoding='utf-8')
+        if a == 'accueil':
+            u = re.sub(r'<main>.*</main>', lambda _: revisee(m.group(0)), t, flags=re.S).replace('<body class="ep">', '<body class="ep rv">').replace('href="accueil-epuree.html"', 'href="accueil-revisee.html"')
+            (site / 'accueil-revisee.html').write_text(u, encoding='utf-8')
