@@ -4,11 +4,11 @@ import json, re, shutil
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import essai_nouvelle
+import essai_epuree
 R = Path(__file__).resolve().parent.parent
 SRC, OUT = R / 'dist/site-bedard-offline', R / 'dist/apercu'
 GROUPES = [
- ['À comparer', [['accueil-nouvelle', 'Accueil : nouvelle version'], ['controle-nouvelle', 'Contrôle de bâtiment : nouvelle version']]],
+ ['À comparer', [['accueil-epuree', 'Accueil : version épurée'], ['controle-epuree', 'Contrôle de bâtiment : version épurée']]],
  ['Départ', [['accueil', 'Accueil'], ['residentiel', 'Résidentiel'], ['commercial', 'Commercial'], ['services', 'Tous les services'], ['soumission', 'Demander une soumission'], ['demande-service', 'Demander un service'], ['contact-climatisation-joliette', 'Contact']]],
  ['Thermopompes et climatisation', [['climatisation', 'Climatisation'], ['climatiseur-mural-thermopompe', 'Climatiseur mural et thermopompe'], ['thermopompes-murales', 'Thermopompes murales'], ['thermopompes-multizones', 'Thermopompes multizones'], ['thermopompes-centrales', 'Thermopompes centrales'], ['climatiseur-mural-seul', 'Climatiseur mural seul'], ['climatiseurs-centraux', 'Climatiseurs centraux'], ['choisir', 'Murale, multizone ou centrale?']]],
  ['Chauffage', [['chauffage', 'Chauffage'], ['fournaises-electriques', 'Fournaises'], ['geothermie', 'Géothermie'], ['planchers-radiants', 'Planchers radiants'], ['chauffage-auxiliaire-joliette', "Chauffage d'appoint"]]],
@@ -54,10 +54,10 @@ for f in sorted(site.glob('*.html')):
     t = re.sub(r'<a class="lie [^>]*href="plan-du-site\.html">.*?</a>', '', t, flags=re.S); assert 'plan-du-site' not in t, f.name
     i = t.rfind('</body>'); t = t[:i] + PONT + t[i:] if i > 0 else t + PONT
     f.write_text(t, encoding='utf-8')
-essai_nouvelle.creer(site)
+essai_epuree.creer(site)
 pages = {p[0] for g in GROUPES for p in g[1]}
 assert pages == {f.stem for f in site.glob('*.html')}, pages ^ {f.stem for f in site.glob('*.html')}
 t = (Path(__file__).parent / 'apercu.html').read_text(encoding='utf-8')
-(OUT / 'index.html').write_text(un(un(t, '/*GROUPES*/', json.dumps(GROUPES, ensure_ascii=False)), '/*PAIRES*/', json.dumps(essai_nouvelle.PAIRES)), encoding='utf-8')
+(OUT / 'index.html').write_text(un(un(t, '/*GROUPES*/', json.dumps(GROUPES, ensure_ascii=False)), '/*PAIRES*/', json.dumps(essai_epuree.PAIRES)), encoding='utf-8')
 fs = [p for p in OUT.rglob('*') if p.is_file()]
 print(len(fs), 'fichiers', round(sum(p.stat().st_size for p in fs) / 1e6, 1), 'Mo ;', len(pages), 'pages')
