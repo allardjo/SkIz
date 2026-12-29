@@ -29,11 +29,11 @@ section{break-inside:avoid;margin:0 0 22px}h2{font-size:16px;margin:0 0 4px;colo
 @media(max-width:700px){header{flex-wrap:wrap}#versions{order:9;width:100%}#versions button{flex:1}header button{padding:0 10px}#titre{font-size:13px}.vues button{padding:0 9px;font-size:13px}main.tel iframe{width:100%;height:100%;margin:0;border:0;border-radius:0}}
 </style></head><body>
 <header><button id="retour" aria-label="Page précédente" disabled>←</button><button id="pages" aria-expanded="false" aria-controls="menu">Pages</button><span id="titre" aria-live="polite"></span>
-<div class="vues" id="versions" role="group" aria-label="Version" hidden><button data-v="0">Actuelle</button><button data-v="1">Épurée</button></div>
+<div class="vues" id="versions" role="group" aria-label="Version" hidden></div>
 <div class="vues" role="group" aria-label="Affichage"><button data-vue="ordi">Ordinateur</button><button data-vue="tel">Téléphone</button></div></header>
 <main><div id="menu" hidden><input id="cherche" type="search" placeholder="Chercher une page" aria-label="Chercher une page"><div id="liste"></div></div><iframe id="site" title="Nouveau site Bédard"></iframe></main>
 <script>{
-const GROUPES=/*GROUPES*/,PAIRES=/*PAIRES*/;
+const GROUPES=/*GROUPES*/,FAMILLES=/*FAMILLES*/;
 const $=i=>document.getElementById(i),noms={};GROUPES.forEach(g=>g[1].forEach(p=>noms[p[0]]=p[1]));
 const cadre=$('site'),scene=document.querySelector('main');let page='',pile=[],vue=innerWidth<700?'tel':'ordi';
 const depuisHash=()=>{const h=location.hash.slice(1);return noms[h]?h:'accueil'};
@@ -42,7 +42,7 @@ const aller=p=>{menu(false);cadre.src='site/'+p+'.html'};
 const arrivee=p=>{if(!noms[p])return;if(p!==page){if(page)pile.push(page);page=p}
   $('retour').disabled=!pile.length;$('titre').textContent=noms[p];
   document.querySelectorAll('#liste button').forEach(b=>b.dataset.p===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  const d=Object.entries(PAIRES).find(x=>x.includes(p));$('versions').hidden=!d;if(d)document.querySelectorAll('[data-v]').forEach(b=>{b.setAttribute('aria-pressed',d[b.dataset.v]===p);b.onclick=()=>{if(d[b.dataset.v]!==page)aller(d[b.dataset.v])}});
+  const d=FAMILLES.find(f=>f.some(x=>x[0]===p)),v=$('versions');v.hidden=!d;v.innerHTML=(d||[]).map(x=>`<button data-v="${x[0]}" aria-pressed="${x[0]===p}">${x[1]}</button>`).join('');
   if(depuisHash()!==p)location.replace('#'+p)};
 const taille=()=>{scene.className=vue;const w=scene.clientWidth,h=scene.clientHeight,s=cadre.style;
   if(vue==='ordi'&&w<1280){const k=w/1280;s.width='1280px';s.height=h/k+'px';s.transform=`scale(${k})`;scene.style.justifyContent='flex-start'}
@@ -52,6 +52,7 @@ $('liste').innerHTML=GROUPES.map(g=>`<section><h2>${g[0]}</h2>${g[1].map(p=>`<bu
 $('liste').addEventListener('click',e=>{const b=e.target.closest('button');if(b)aller(b.dataset.p)});
 const net=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 $('cherche').addEventListener('input',e=>{const q=net(e.target.value.trim());document.querySelectorAll('#liste section').forEach(s=>{let n=0;s.querySelectorAll('button').forEach(b=>{b.hidden=!net(b.textContent).includes(q);b.style.display=b.hidden?'none':'';n+=!b.hidden});s.hidden=!n;s.style.display=n?'':'none'})});
+$('versions').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==page)aller(b.dataset.v)});
 $('pages').addEventListener('click',()=>menu($('menu').hidden));
 $('retour').addEventListener('click',()=>{const p=pile.pop();if(p){page='';aller(p)}});
 document.querySelectorAll('[data-vue]').forEach(b=>b.addEventListener('click',()=>{vue=b.dataset.vue;taille()}));

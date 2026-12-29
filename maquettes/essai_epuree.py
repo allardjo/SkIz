@@ -8,6 +8,7 @@ MARQUES = [('mitsubishi-electric.svg', 'Mitsubishi Electric', 166, 49, 2.9), ('d
 T = '450-753-9426'
 F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 TEL = f'<a class="nw" href="tel:+14507539426">{T}</a>'
+FAMILLES = [[['accueil', 'Actuelle'], ['accueil-epuree', 'Épurée'], ['accueil-epuree-a', 'A'], ['accueil-epuree-b', 'B'], ['accueil-epuree-c', 'C']], [['controle-de-batiment-joliette', 'Actuelle'], ['controle-epuree', 'Épurée']]]
 PAIRES = {'accueil': 'accueil-epuree', 'controle-de-batiment-joliette': 'controle-epuree'}
 
 CSS = '''<style>
@@ -106,6 +107,43 @@ CSS = '''<style>
 .ep .marq ul{display:grid;grid-template-columns:1fr 1fr;justify-items:start;gap:2.2rem 1.5rem}.ep .quatre{grid-template-columns:1fr;gap:2.2rem}.ep .quatre .im{height:13.5rem}
 }
 </style>'''
+
+# Trois hauts de page bâtis avec la forme du symbole Bédard : un quart de cercle, entaillé dans le coin.
+ANNEAU = 'M0 50A50 50 0 0 0 50 0H100A100 100 0 0 1 0 100Z'
+def anneau(c, couleur): return f'<svg class="{c}" viewBox="0 0 100 100" aria-hidden="true"><path d="{ANNEAU}" fill="{couleur}"/></svg>'
+CSS_DEPART = """<style>
+.ep .hero{overflow:hidden}.ep .hd{position:relative}.ep .hd svg{position:absolute}.ep .hd img{display:block;object-fit:cover}
+@media(prefers-reduced-motion:no-preference){
+@keyframes hd-g{from{transform:translate(-2.5rem,-2.5rem)}}@keyframes hd-p{from{transform:scale(1.07)}}
+.ep .hd svg{animation:hd-g 1.3s cubic-bezier(.2,.7,.2,1)}.ep .hd img{animation:hd-p 1.6s cubic-bezier(.2,.7,.2,1)}}
+/* A : la découpe */
+.ep.dA .hero{padding:8.6rem 0 4.4rem}.ep.dA .hd{height:33rem}
+.dA .hd .cadre{position:absolute;inset:0 0 2.5rem 0;overflow:hidden;border-radius:0 0 20rem 0}.dA .hd .cadre img{width:100%;height:100%;object-position:22% 50%}
+.dA .hd .cadre::before{content:"";position:absolute;left:0;top:0;width:10.5rem;height:10.5rem;background:#fff;border-radius:0 0 100% 0;z-index:1}
+.dA .hd .coin{left:-1px;top:-1px;width:8.9rem;height:8.9rem;z-index:2}
+.dA .hd .g1{width:40rem;height:40rem;right:-13rem;bottom:-5.5rem;z-index:-1}.dA .hd .g2{width:15rem;height:15rem;left:-5.5rem;bottom:-1.5rem;z-index:-1}
+/* B : le symbole */
+.ep.dB .hero{padding:8.4rem 0 4.2rem}.ep.dB .hero .wrap{grid-template-columns:1fr .92fr}
+.dB .hd{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:100%;max-width:35rem;justify-self:end}.dB .hd>*{position:relative!important;width:100%;height:auto;aspect-ratio:1}
+.dB .hd .c{overflow:hidden;border-radius:0 0 100% 0}.dB .hd .c img{width:100%;height:100%}.dB .hd .c:first-child img{object-position:9% 50%}.dB .hd .c:last-child img{object-position:80% 50%}
+/* C : pleine largeur */
+.ep.dC .hero{padding:5.75rem 0 0;margin-bottom:3.2rem}.ep.dC .hero .wrap{grid-template-columns:.86fr 1.14fr;gap:3rem;min-height:40rem}
+.dC .hd{height:40rem;isolation:isolate;margin-right:calc(-1*max(var(--gut),(100vw - var(--max))/2))}
+.dC .hd .cadre{position:absolute;inset:0 0 4rem 4rem;overflow:hidden;border-radius:0 0 0 22rem}
+.dC .hd::before,.dC .hd::after{content:"";position:absolute;z-index:-1}.dC .hd::before{inset:0;background:#eef4f6;border-radius:0 0 0 26rem}.dC .hd::after{inset:0 0 2rem 2rem;background:#bbe4eb;border-radius:0 0 0 24rem}.dC .hd .cadre img{width:100%;height:100%;object-position:30% 50%}
+@media(max-width:1000px){
+.ep.dA .hero,.ep.dB .hero{padding:7.4rem 0 2.6rem}.ep.dA .hd{height:21rem}.dA .hd .cadre{inset:0;border-radius:0 0 12rem 0}.dA .hd .cadre::before{width:6.4rem;height:6.4rem}.dA .hd .coin{width:5.3rem;height:5.3rem}.dA .hd .g1{width:24rem;height:24rem;right:-9rem;bottom:-3.5rem}.dA .hd .g2{display:none}
+.ep.dB .hero .wrap{grid-template-columns:1fr}.dB .hd{justify-self:start;max-width:26rem;gap:.7rem}
+.ep.dC .hero{padding:7.4rem 0 0;margin-bottom:2.2rem}.ep.dC .hero .wrap{grid-template-columns:1fr;gap:2.4rem}.dC .hd{height:21rem}.dC .hd .cadre{inset:0 0 2rem 2rem;border-radius:0 0 0 10rem}.dC .hd::before{border-radius:0 0 0 12rem}.dC .hd::after{inset:0 0 1rem 1rem;border-radius:0 0 0 11rem}
+}
+</style>"""
+def departs(hero):
+    maison = img('photo-62407fa06a', "Thermopompe installée à l'extérieur d'une maison", 1000, 668, 'decoding="async"')
+    return {
+        'A': f'<div class="hd">{anneau("g1", "#eef4f6")}{anneau("g2", "#bbe4eb")}<div class="cadre">{hero}</div><svg class="coin" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100A100 100 0 0 1 0 100Z" fill="#003650"/></svg></div>',
+        'B': f'<div class="hd"><div class="c">{hero}</div>{anneau("", "#bbe4eb")}{anneau("", "#003650")}<div class="c">{maison}</div></div>',
+        'C': f'<div class="hd"><div class="cadre">{hero}</div></div>',
+    }
 
 def rangs(L):
     return '<ul class="rangs">' + ''.join(f'<li><a href="{u}"><b>{t}</b><span>{d}</span>{F}</a></li>' for u, t, d in L) + '</ul>'
@@ -313,3 +351,8 @@ def creer(site):
             assert t.count(x) == 1, (x, t.count(x)); t = t.replace(x, y)
         for x, y in PAIRES.items(): t = t.replace(f'href="{x}.html"', f'href="{y}.html"')
         (site / f'{n}.html').write_text(t, encoding='utf-8')
+        if a != 'accueil': continue
+        bloc = re.search(r'<div class="ph">(<img src="img/photo-30919bf4c7[^>]*>)</div>', t); assert bloc
+        for v, h in departs(bloc.group(1)).items():
+            u = t.replace(bloc.group(0), h).replace('</head>', CSS_DEPART + '</head>').replace('<body class="ep">', f'<body class="ep d{v}">')
+            (site / f'{n}-{v.lower()}.html').write_text(u.replace(f'href="{n}.html"', f'href="{n}-{v.lower()}.html"'), encoding='utf-8')
