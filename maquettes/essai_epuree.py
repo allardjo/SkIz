@@ -9,7 +9,7 @@ T = '450-753-9426'
 F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 TEL = f'<a class="nw" href="tel:+14507539426">{T}</a>'
 PAIRES = {'accueil': 'accueil-epuree', 'controle-de-batiment-joliette': 'controle-epuree'}
-FAMILLES = [[['accueil', 'Initiale'], ['accueil-epuree', 'Beige']], [['controle-de-batiment-joliette', 'Initiale'], ['controle-epuree', 'Beige']]]
+FAMILLES = [[['accueil', 'Initiale'], ['accueil-epuree', 'Beige'], ['accueil-claire', 'Claire'], ['accueil-foncee', 'Foncée']], [['controle-de-batiment-joliette', 'Initiale'], ['controle-epuree', 'Beige']]]
 
 CSS = '''<style>
 .ep{--font-titre:"Mona Sans","Repli texte",system-ui,sans-serif;--doux:#566a75;--trait:#dde5e8;--pale:#f4f7f8;--max:84rem;background:#fff}
@@ -239,6 +239,24 @@ def accueil(t):
 
 {fin('Un projet ou une question?', "Écrivez-nous ou appelez-nous. Quelqu'un de chez Bédard va vous répondre.")}'''
 
+# Deux autres ouvertures pour l'accueil : photo encadrée, coin arrondi et symbole géant repris du logo (esprit Kolostat, formes de Bédard).
+CSS += """<style>
+.ov .hero{margin:0;padding:5.75rem 0 0;position:relative;overflow:hidden}.ov .hero .wrap{position:relative;grid-template-columns:.92fr 1.08fr;gap:4.5rem;min-height:0;padding-top:6.4rem;padding-bottom:8rem}.ov .hero .wrap>div:first-child{position:relative;z-index:1}
+.ov .hero h1{font-size:clamp(2.35rem,3.9vw,3.6rem);line-height:1.08}.ov .hero h1 em{font-style:normal;color:#0b86b8}
+.ov .cadre2{position:relative;isolation:isolate}.ov .cadre2 .ph2{aspect-ratio:1.58;overflow:hidden;border-radius:0 0 13rem 0}.ov .cadre2 img{display:block;width:100%;height:100%;object-fit:cover;object-position:24% 50%}
+.ov .geant{position:absolute;z-index:-1;width:98%;height:auto;left:13%;top:0;margin-top:-13.5%;fill:#e2f2f6;pointer-events:none}.ov .geant .c{fill:#cdeaf0}
+.ov .dep{border-top:1px solid var(--trait);padding-top:0}.ov .dep .devis{background:none;border-radius:0;padding:2rem 0}.ov .dep+section{border-top:1px solid var(--trait)}
+.of .hero{background:var(--marine)}.of .hero h1{color:#fff}.of .hero h1 em{color:#6fcbe6}.of .hero p.lead,.of .hero .fine{color:#c5d8e0}.of .hero .fine a,.of .hero .va,.of .hero .va .ico{color:#fff}
+.of .hero .btn-m{background:#fff;color:var(--marine)}.of .hero .btn-m:hover{background:#bbe4eb}.of .geant{fill:#0b435f}.of .geant .c{fill:#0a5578}.of .dep{border:0}
+@media(max-width:1000px){.ov .hero .wrap{grid-template-columns:1fr;gap:4.6rem;padding-top:1.8rem;padding-bottom:4.6rem}.ov .cadre2 .ph2{border-radius:0 0 7rem 0}.ov .dep .devis{padding:1.8rem 0}}
+</style>"""
+def ouverture(t):
+    photo = pris(r'<div class="cadre">(<img[^>]*>)</div>', t, 1)
+    arc = 'M0 38.5V19.2A19.2 19.2 0 0 0 19.2 0H38.5A38.5 38.5 0 0 1 0 38.5z'
+    geant = '<svg class="geant" viewBox="0 0 82.8 81.8" aria-hidden="true">' + ''.join(f'<path{c} transform="translate({x} {y})" d="{arc}"/>' for x, y, c in ((0, 0, ''), (44.3, 0, ''), (0, 43.3, ''), (44.3, 43.3, ' class="c"'))) + '</svg>'
+    t = re.sub(r'<div class="courbe".*?</div></div>', f'<div class="cadre2">{geant}<div class="ph2">{photo}</div></div>', t, count=1, flags=re.S)
+    return t.replace('<h1>Thermopompes et climatisation à Joliette</h1>', '<h1><em>Thermopompes</em> et climatisation à Joliette</h1>')
+
 def controle(t):
     depart = pris(r'<form class="devis-carte.*?</form>', t).replace(' reveal d2"', '"', 1)
     depart = re.sub(r'(<h2>.*?</h2><p class="sous">.*?</p>)', r'<div>\1</div>', depart, count=1, flags=re.S)
@@ -338,3 +356,6 @@ def creer(site):
         assert t.count('RBQ 2163-6048-78.</p>') == 1; t = t.replace('RBQ 2163-6048-78.</p>', '<span style="white-space:nowrap">RBQ 2163-6048-78.</span></p>')
         for x, y in PAIRES.items(): t = t.replace(f'href="{x}.html"', f'href="{y}.html"')
         (site / f'{n}.html').write_text(t, encoding='utf-8')
+        if a == 'accueil':
+            for v, c in (('claire', 'ep ov'), ('foncee', 'ep ov of')):
+                (site / f'accueil-{v}.html').write_text(ouverture(t).replace('<body class="ep">', f'<body class="{c}">').replace('href="accueil-epuree.html"', f'href="accueil-{v}.html"'), encoding='utf-8')
