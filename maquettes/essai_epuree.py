@@ -2,16 +2,14 @@
 Direction demandée le 29 décembre 2026 : plus d'air, lettrage mince, fonds clairs, ton moins agressif.
 Appelé par apercu.py. Ne touche ni aux pages du site ni au thème WordPress."""
 import re, shutil
-from PIL import Image
-import essai_departs
 from pathlib import Path
 LOGOS = Path(__file__).resolve().parent / 'img/produits/marques'
 MARQUES = [('mitsubishi-electric.svg', 'Mitsubishi Electric', 166, 49, 2.9), ('daikin.svg', 'Daikin', 183, 39, 1.75), ('carrier.svg', 'Carrier', 288, 116, 3.1), ('stelpro.webp', 'Stelpro', 252, 40, 1.45), ('aldes.webp', 'Aldes', 245, 44, 1.5)]
 T = '450-753-9426'
 F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 TEL = f'<a class="nw" href="tel:+14507539426">{T}</a>'
-FAMILLES = [[['accueil', 'Actuelle'], ['accueil-epuree-c', 'C'], ['accueil-epuree-video', 'Vidéo 1'], ['accueil-epuree-maison', 'Vidéo 2']], [['accueil-epuree-toit', 'C toit'], ['accueil-epuree-chantier', 'C chantier']], [[f'accueil-epuree-c{i}', f'C{i}'] for i in range(1, 6)], [['accueil-epuree-b', 'B'], ['accueil-epuree-b1', 'B1'], ['accueil-epuree-b2', 'B2'], ['accueil-epuree-b3', 'B3']], [['accueil-epuree', 'Épurée'], ['accueil-epuree-a', 'A'], ['accueil-epuree-d', 'D'], ['accueil-epuree-e', 'E'], ['accueil-epuree-f', 'F'], ['accueil-epuree-g', 'G']], [['controle-de-batiment-joliette', 'Actuelle'], ['controle-epuree', 'Épurée']]]
 PAIRES = {'accueil': 'accueil-epuree', 'controle-de-batiment-joliette': 'controle-epuree'}
+FAMILLES = [[[a, 'Actuelle'], [n, 'Épurée']] for a, n in PAIRES.items()]
 
 CSS = '''<style>
 .ep{--font-titre:"Mona Sans","Repli texte",system-ui,sans-serif;--doux:#566a75;--trait:#dde5e8;--pale:#f4f7f8;--max:84rem;background:#fff}
@@ -44,7 +42,6 @@ CSS = '''<style>
 .ep .hero p.lead{color:var(--doux);font-size:1.16rem;line-height:1.6;margin-bottom:2.1rem;max-width:30em}
 .ep .hero .cta{gap:1.6rem;align-items:center}
 .ep .hero .fine{margin-top:2.2rem;color:var(--doux);font-size:.98rem}
-.ep .hero .ph img{width:100%;height:29rem;object-fit:cover;border-radius:1.25rem}
 .ep .fil{color:var(--doux);margin-bottom:1.6rem}.ep .fil a{color:var(--doux)}.ep .fil b{color:var(--marine);font-weight:500}
 /* départ de soumission : une ligne discrète */
 .ep .dep .devis,.ep .dep .devis-carte{background:var(--pale);box-shadow:none;border-radius:1.25rem;padding:1.7rem 2rem;display:grid;grid-template-columns:1.1fr 1.3fr 1fr auto;gap:1.2rem;align-items:end;width:auto;max-width:none;margin:0}
@@ -98,7 +95,7 @@ CSS = '''<style>
 @media(max-width:1000px){
 .ep main section{padding:4.2rem 0}.ep .hero{padding:7.4rem 0 2.6rem}
 .ep .hero .wrap,.ep .duo,.ep .deux,.ep .entete,.ep .fin .wrap{grid-template-columns:1fr;gap:2.6rem}.ep .entete{gap:1rem;margin-bottom:2.4rem}
-.ep .hero .ph img,.ep .duo .ph img{height:19rem}
+.ep .duo .ph img{height:19rem}
 .ep .quatre{grid-template-columns:1fr 1fr}.ep .trois{grid-template-columns:1fr;gap:2rem}
 .ep .dep .devis,.ep .dep .devis-carte{grid-template-columns:1fr;padding:1.6rem}
 .ep .rangs a{grid-template-columns:1fr auto;gap:.2rem 1.4rem;padding:1.25rem 0}.ep .rangs span{grid-area:2/1}.ep .rangs .ico{grid-area:1/2/3/3}
@@ -110,51 +107,17 @@ CSS = '''<style>
 }
 </style>'''
 
-# Trois hauts de page bâtis avec la forme du symbole Bédard : un quart de cercle, entaillé dans le coin.
-ANNEAU = 'M0 50A50 50 0 0 0 50 0H100A100 100 0 0 1 0 100Z'
-def anneau(c, couleur): return f'<svg class="{c}" viewBox="0 0 100 100" aria-hidden="true"><path d="{ANNEAU}" fill="{couleur}"/></svg>'
-CSS_DEPART = """<style>
-.ep .hero{overflow:hidden}.ep .hd{position:relative}.ep .hd svg{position:absolute}.ep .hd img{display:block;object-fit:cover}
-@media(prefers-reduced-motion:no-preference){
-@keyframes hd-g{from{transform:translate(-2.5rem,-2.5rem)}}@keyframes hd-p{from{transform:scale(1.07)}}
-.ep .hd svg{animation:hd-g 1.3s cubic-bezier(.2,.7,.2,1)}.ep .hd img{animation:hd-p 1.6s cubic-bezier(.2,.7,.2,1)}}
-/* A : la découpe */
-.ep.dA .hero{padding:8.6rem 0 4.4rem}.ep.dA .hd{height:33rem}
-.dA .hd .cadre{position:absolute;inset:0 0 2.5rem 0;overflow:hidden;border-radius:0 0 20rem 0}.dA .hd .cadre img{width:100%;height:100%;object-position:22% 50%}
-.dA .hd .cadre::before{content:"";position:absolute;left:0;top:0;width:10.5rem;height:10.5rem;background:#fff;border-radius:0 0 100% 0;z-index:1}
-.dA .hd .coin{left:-1px;top:-1px;width:8.9rem;height:8.9rem;z-index:2}
-.dA .hd .g1{width:40rem;height:40rem;right:-13rem;bottom:-5.5rem;z-index:-1}.dA .hd .g2{width:15rem;height:15rem;left:-5.5rem;bottom:-1.5rem;z-index:-1}
-/* B : le symbole, aux proportions exactes du logo (morceau 38.496, écarts 5.82 et 4.85) ; photos taillées dans la même forme */
-.ep.dB .hero{padding:8.2rem 0 4rem}.ep.dB .hero .wrap{grid-template-columns:1fr .95fr}
-.dB .hd{width:100%;max-width:36.5rem;justify-self:end;aspect-ratio:82.812/81.844}.dB .hd>.m{position:absolute;width:46.486%;height:47.036%}
-.dB .hd>.m:nth-of-type(even){right:0}.dB .hd>.m:nth-of-type(n+3){bottom:0}
-.dB .hd .m svg{inset:0;width:100%;height:100%;animation:none}.dB .hd .c{overflow:hidden;clip-path:url(#morceau)}
-.ep.dB .hd .c img{position:absolute;max-width:none;height:auto;animation:none}.dB .hd .defs{width:0;height:0}
-@media(prefers-reduced-motion:no-preference){@keyframes hd-m{from{opacity:0;transform:translate(-1.6rem,-1.6rem)}}
-.dB .hd>.m{animation:hd-m .9s cubic-bezier(.2,.7,.2,1) backwards}.dB .hd>.m:nth-of-type(2){animation-delay:.1s}.dB .hd>.m:nth-of-type(3){animation-delay:.2s}.dB .hd>.m:nth-of-type(4){animation-delay:.3s}}
-/* C : pleine largeur */
-.ep.dC .hero{padding:5.75rem 0 0;margin-bottom:3.2rem}.ep.dC .hero .wrap{grid-template-columns:.86fr 1.14fr;gap:3rem;min-height:40rem}
-.dC .hd{height:40rem;isolation:isolate;margin-right:calc(-1*max(var(--gut),(100vw - var(--max))/2))}
-.dC .hd .cadre{position:absolute;inset:0 0 4rem 4rem;overflow:hidden;border-radius:0 0 0 22rem}
-.dC .hd::before,.dC .hd::after{content:"";position:absolute;z-index:-1}.dC .hd::before{inset:0;background:#eef4f6;border-radius:0 0 0 26rem}.dC .hd::after{inset:0 0 2rem 2rem;background:#bbe4eb;border-radius:0 0 0 24rem}.dC .hd .cadre img{width:100%;height:100%;object-position:30% 50%}
-@media(max-width:1000px){
-.ep.dA .hero,.ep.dB .hero{padding:7.4rem 0 2.6rem}.ep.dA .hd{height:21rem}.dA .hd .cadre{inset:0;border-radius:0 0 12rem 0}.dA .hd .cadre::before{width:6.4rem;height:6.4rem}.dA .hd .coin{width:5.3rem;height:5.3rem}.dA .hd .g1{width:24rem;height:24rem;right:-9rem;bottom:-3.5rem}.dA .hd .g2{display:none}
-.ep.dB .hero .wrap{grid-template-columns:1fr}.dB .hd{justify-self:start;max-width:26rem}
-.ep.dC .hero{padding:7.4rem 0 0;margin-bottom:2.2rem}.ep.dC .hero .wrap{grid-template-columns:1fr;gap:2.4rem}.dC .hd{height:21rem}.dC .hd .cadre{inset:0 0 2rem 2rem;border-radius:0 0 0 10rem}.dC .hd::before{border-radius:0 0 0 12rem}.dC .hd::after{inset:0 0 1rem 1rem;border-radius:0 0 0 11rem}
-}
+# Haut de page : une grande photo en courbe qui va jusqu'au bord de l'écran, avec deux bandes qui suivent la courbe.
+CSS += """<style>
+.ep .hero{overflow:hidden;padding:5.75rem 0 0;margin-bottom:3.2rem}.ep .hero .wrap{grid-template-columns:.86fr 1.14fr;gap:3rem;min-height:40rem}
+.courbe{position:relative;height:40rem;isolation:isolate;margin-right:calc(-1*max(var(--gut),(100vw - var(--max))/2))}
+.courbe .cadre{position:absolute;inset:-.6rem 0 4rem 4rem;overflow:hidden;border-radius:0 0 0 22rem}.courbe img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--ou,50% 50%)}
+.courbe::before,.courbe::after{content:"";position:absolute;z-index:-1}.courbe::before{inset:-.6rem 0 0;background:#eef4f6;border-radius:0 0 0 26rem}.courbe::after{inset:-.6rem 0 2rem 2rem;background:#bbe4eb;border-radius:0 0 0 24rem}
+@media(prefers-reduced-motion:no-preference){@keyframes courbe{from{transform:scale(1.07)}}.courbe img{animation:courbe 1.6s cubic-bezier(.2,.7,.2,1)}}
+@media(max-width:1000px){.ep .hero{padding:7.4rem 0 0;margin-bottom:2.2rem}.ep .hero .wrap{grid-template-columns:1fr;gap:2.4rem;min-height:0}.courbe{height:21rem}
+.courbe .cadre{inset:0 0 2rem 2rem;border-radius:0 0 0 10rem}.courbe::before{inset:0;border-radius:0 0 0 12rem}.courbe::after{inset:0 0 1rem 1rem;border-radius:0 0 0 11rem}}
 </style>"""
-def departs(hero):
-    outil = img('photo-3c2b884ea4', 'Technicien avec ses manomètres de réfrigération', 1400, 934, 'decoding="async"')
-    # cadrage : (largeur et hauteur de la photo, coin et côté du carré gardé) ; le sujet doit tomber dans la bande courbe
-    def morceau(photo, l, h, x, y, c):
-        return '<div class="m c">' + photo.replace('<img ', f'<img style="width:{l/c:.2%};left:{-x/c:.2%};top:{-y/c:.2%}" ', 1) + '</div>'
-    def plein(couleur): return f'<div class="m">{anneau("", couleur)}</div>'
-    defs = '<svg class="defs" aria-hidden="true"><clipPath id="morceau" clipPathUnits="objectBoundingBox"><path d="M0 .5A.5 .5 0 0 0 .5 0H1A1 1 0 0 1 0 1Z"/></clipPath></svg>'
-    return {
-        'A': f'<div class="hd">{anneau("g1", "#eef4f6")}{anneau("g2", "#bbe4eb")}<div class="cadre">{hero}</div><svg class="coin" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100A100 100 0 0 1 0 100Z" fill="#003650"/></svg></div>',
-        'B': '<div class="hd">' + morceau(hero, 1600, 845, 184, 14, 520) + plein('#bbe4eb') + plein('#003650') + morceau(outil, 1400, 934, 366, 353, 580) + defs + '</div>',
-        'C': f'<div class="hd"><div class="cadre">{hero}</div></div>',
-    }
+def courbe(photo, ou): return f'<div class="courbe" style="--ou:{ou}"><div class="cadre">{photo}</div></div>'
 
 def rangs(L):
     return '<ul class="rangs">' + ''.join(f'<li><a href="{u}"><b>{t}</b><span>{d}</span>{F}</a></li>' for u, t, d in L) + '</ul>'
@@ -193,7 +156,7 @@ def accueil(t):
     <div class="cta"><a class="btn btn-m" href="soumission.html">Demander une soumission</a><a class="va" href="demande-service.html">Demander un service {F}</a></div>
     <p class="fine">Urgence, 24 heures sur 24 : {TEL}</p>
   </div>
-  <div class="ph">{hero}</div>
+  {courbe(hero, '30% 50%')}
 </div></div>
 
 <div class="dep"><div class="wrap">{devis}</div></div>
@@ -278,7 +241,7 @@ def controle(t):
     <div class="cta"><a class="btn btn-m" href="soumission.html">Demander une soumission</a><a class="va" href="#faq">Questions fréquentes {F}</a></div>
     <p class="fine">Urgence, 24 heures sur 24 : {TEL}</p>
   </div>
-  {fig}
+  {courbe(SALLE.replace('loading="lazy"', 'fetchpriority="high"'), '50% 40%')}
 </div></div>
 
 <div class="dep"><div class="wrap">{depart}</div></div>
@@ -289,7 +252,7 @@ def controle(t):
     <p class="tx">Il fait trop chaud à l'étage, trop froid dans l'entrepôt, ou un appareil arrête la fin de semaine. Sans contrôle centralisé, vous l'apprenez souvent quand quelqu'un se plaint.</p>
     <p class="tx">Avec un contrôle de bâtiment, vous voyez les zones et les appareils au même endroit. Vous changez une température, vous réglez un horaire, et vous savez où est le problème.</p>
   </div>
-  <div class="ph">{SALLE}</div>
+  {fig}
 </div></section>
 
 <section class="pale"><div class="wrap deux">
@@ -352,7 +315,6 @@ def controle(t):
 {fin('Parlez-nous de votre bâtiment', 'Une visite permet de voir vos zones, vos équipements et vos besoins.')}'''
 
 def creer(site):
-    Image.open(Path(__file__).parent / 'img/residentiel.jpg').save(site / 'img/depart-maison.webp', quality=82, method=6)
     assert len(list(LOGOS.glob('*.*'))) == len(MARQUES), 'lancer logos_marques.py'
     shutil.copytree(LOGOS, site / 'img/marques')
     for (a, n), f in zip(PAIRES.items(), (accueil, controle)):
@@ -363,24 +325,3 @@ def creer(site):
             assert t.count(x) == 1, (x, t.count(x)); t = t.replace(x, y)
         for x, y in PAIRES.items(): t = t.replace(f'href="{x}.html"', f'href="{y}.html"')
         (site / f'{n}.html').write_text(t, encoding='utf-8')
-        if a != 'accueil': continue
-        bloc = re.search(r'<div class="ph">(<img src="img/photo-30919bf4c7[^>]*>)</div>', t); assert bloc
-        entier = re.search(r'<div class="hero">.*?(?=\n\n<div class="dep">)', t, re.S).group(0)
-        morceaux = [re.search(m, entier, re.S).group(0) for m in (r'<h1>.*?</h1>', r'<p class="lead">.*?</p>', r'<div class="cta">.*?</div>', r'<p class="fine">.*?</p>')] + [bloc.group(1)]
-        hauts = {v: entier.replace(bloc.group(0), h) for v, h in departs(bloc.group(1)).items()} | essai_departs.departs(morceaux, (img, anneau, F)) | essai_departs.variantes_b(morceaux, (img, anneau, F)) | essai_departs.variantes_c(morceaux, (img, anneau, F))
-        # images tirées des vidéos de la page Facebook de l'entreprise, en attendant les fichiers ; gardées hors du dépôt
-        for v, alt, ou in (('toit', "Installation d'une unité de toit à la grue", '50% 25%'), ('chantier', 'Installation de conduits de ventilation sur un chantier', '50% 24%')):
-            shutil.copy(LOGOS.parent / f'videos/{v}.webp', site / f'img/video-{v}.webp')
-            photo = img(f'video-{v}', alt, 1080, 1920, 'fetchpriority="high" decoding="async"').replace('<img ', f'<img style="object-position:{ou}" ', 1)
-            hauts[v] = hauts['C'].replace(bloc.group(1), photo)
-        shutil.copy(LOGOS.parent / 'videos/accueil.mp4', site / 'img/video-accueil.mp4'); shutil.copy(LOGOS.parent / 'videos/accueil.webp', site / 'img/video-accueil.webp')
-        photo = img('video-accueil', "L'équipe Bédard installe une unité de toit à la grue", 960, 800, 'fetchpriority="high" decoding="async"')
-        hauts['video'] = hauts['C'].replace(bloc.group(1), essai_departs.video(photo.replace('<img ', '<img style="object-position:50% 50%" ', 1)))
-        # version avec le salon et la neige : au téléphone, l'image fixe reste celle de l'équipe
-        for x in ('mp4', 'webp'): shutil.copy(LOGOS.parent / f'videos/accueil-maison.{x}', site / f'img/video-maison.{x}')
-        salon = img('video-maison', "Salon confortable d'une maison", 960, 800, 'fetchpriority="high" decoding="async"')
-        hauts['maison'] = hauts['C'].replace(bloc.group(1), essai_departs.video(f'<picture><source media="(max-width:1000px)" srcset="img/video-accueil.webp">{salon}</picture>', 'video-maison'))
-        for v, h in hauts.items():
-            classe = {'video': 'dC', 'maison': 'dC', 'toit': 'dC', 'chantier': 'dC'}.get(v) or f'd{v}' + (' sy' if v[0] == 'B' and v[1:] else ' cx' if v[1:] else '')
-            u = t.replace(entier, h).replace('</head>', essai_departs.CSS + '</head>').replace('</head>', CSS_DEPART + '</head>').replace('<body class="ep">', f'<body class="ep {classe}">')
-            (site / f'{n}-{v.lower()}.html').write_text(u.replace(f'href="{n}.html"', f'href="{n}-{v.lower()}.html"'), encoding='utf-8')
