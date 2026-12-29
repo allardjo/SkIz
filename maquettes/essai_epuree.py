@@ -9,7 +9,7 @@ T = '450-753-9426'
 F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 TEL = f'<a class="nw" href="tel:+14507539426">{T}</a>'
 PAIRES = {'accueil': 'accueil-epuree', 'controle-de-batiment-joliette': 'controle-epuree'}
-COULEURS = {'bleu': 'Bleu', 'marine': 'Marine', 'rouille': 'Rouille', 'melange': 'Mélange'}
+COULEURS = {'bleu': 'Bleu', 'marine': 'Marine', 'rouille': 'Rouille', 'melange': 'Mélange', 'beige': 'Beige'}
 FAMILLES = [[[n, 'Épurée']] + [[f'{n}-{c}', nom] for c, nom in COULEURS.items()] for n in PAIRES.values()]
 
 CSS = '''<style>
@@ -327,6 +327,11 @@ CSS_COULEURS = """<style>
 .k-marine .dep .btn{background:var(--ciel);color:var(--marine)}.k-marine .dep .btn:hover{background:#fff}
 .k-marine .rep b{color:var(--bleu)}.k-marine .fort{background:var(--marine);color:#fff}.k-marine .fort h2,.k-marine .fort blockquote,.k-marine .fort .liste b{color:#fff}.k-marine .fort p,.k-marine .fort cite,.k-marine .fort .liste li{color:#c9dbe1}.k-marine .fort .liste li{border-color:rgba(255,255,255,.18)}
 .k-marine .fin{background:var(--bleu)}.k-marine .fin p{color:#dcebf1}
+/* beige : la version bleu, avec les textes blancs dans le beige du logo ; les textes secondaires prennent le même beige, adouci */
+.k-beige .btn:not(.fin .btn),.k-beige #entete #bn-nav .btn,.k-beige .barre-mobile a:last-child,.k-beige .fin h2,.k-beige .fin .act>a:last-child,.k-beige footer.pied h4,.k-beige .bn-panel .bn-card b{color:var(--beige)}
+.k-beige .fin p,.k-beige footer.pied,.k-beige footer.pied a,.k-beige footer.pied p,.k-beige footer.pied .legal,.k-beige footer.pied .legal *,.k-beige .bn-panel .bn-card span{color:rgba(229,228,217,.8)}.k-beige footer.pied a:hover{color:var(--beige)}
+.k-beige .fin .btn{background:var(--beige);color:var(--marine)}.k-beige .fin .btn:hover{background:#fff}
+.k-beige .fin+*,.k-beige footer.pied,.k-beige footer.pied .legal{border-color:rgba(229,228,217,.2)}
 /* mélange : les fonds de bleu, les boutons de rouille */
 /* rouille : fond beige, et la rouille gardée pour demander une soumission */
 .k-rouille{--pale:#f4f2eb;--trait:#e0e2de}.k-rouille .courbe::before{background:#efede4}
@@ -349,6 +354,6 @@ def creer(site):
         fort = '<section class="pale cit">' if a == 'accueil' else '<section class="pale"><div class="wrap deux">'
         assert fort in t
         for c in COULEURS:
-            u = t.replace('</head>', CSS_COULEURS + '</head>').replace('<body class="ep">', f'<body class="ep k-{"bleu k-melange" if c == "melange" else c}">').replace(fort, fort.replace('"pale', '"pale fort'), 1)
+            u = t.replace('</head>', CSS_COULEURS + '</head>').replace('<body class="ep">', f'<body class="ep k-{"bleu k-" + c if c in ("melange", "beige") else c}">').replace(fort, fort.replace('"pale', '"pale fort'), 1)
             for y in PAIRES.values(): u = u.replace(f'href="{y}.html"', f'href="{y}-{c}.html"')
             (site / f'{n}-{c}.html').write_text(u, encoding='utf-8')
