@@ -92,6 +92,7 @@ CSS = '''<style>
 .ep .fin{background:var(--marine);color:#fff;padding:5.4rem 0}.ep .fin .wrap{display:grid;grid-template-columns:1.3fr auto;gap:3rem;align-items:center}.ep .fin h2{color:#fff;margin-bottom:.8rem}.ep .fin p{color:#c9dbe1;font-size:1.06rem}
 .ep .fin .act{display:flex;gap:1.8rem;align-items:center;flex-wrap:wrap}.ep .fin .btn{background:#fff;color:var(--marine)}.ep .fin .btn:hover{background:var(--ciel)}.ep .fin .act>a:last-child{color:#fff;text-decoration:none;font-weight:500;font-size:1.15rem}
 .ep footer.pied{background:var(--marine);color:#b9ccd4;border-top:1px solid rgba(255,255,255,.14)}.ep footer.pied h4{color:#fff;font-size:1rem;letter-spacing:0;text-transform:none;font-weight:500}.ep footer.pied .legal{border-color:rgba(255,255,255,.14);color:#a5bbc4}
+.ep footer.pied .logo{margin-left:-1.04rem}/* le fichier du logo a une marge à gauche */
 .ep .barre-mobile{box-shadow:0 -1px 0 var(--trait)}.ep .barre-mobile a{font-weight:500}.ep .barre-mobile a:first-child{background:#fff;color:var(--marine)}.ep .barre-mobile a:last-child{background:var(--marine)}
 @media(max-width:1000px){
 .ep main section{padding:4.2rem 0}.ep .hero{padding:7.4rem 0 2.6rem}
@@ -327,11 +328,11 @@ CSS_COULEURS = """<style>
 .k-marine .dep .btn{background:var(--ciel);color:var(--marine)}.k-marine .dep .btn:hover{background:#fff}
 .k-marine .rep b{color:var(--bleu)}.k-marine .fort{background:var(--marine);color:#fff}.k-marine .fort h2,.k-marine .fort blockquote,.k-marine .fort .liste b{color:#fff}.k-marine .fort p,.k-marine .fort cite,.k-marine .fort .liste li{color:#c9dbe1}.k-marine .fort .liste li{border-color:rgba(255,255,255,.18)}
 .k-marine .fin{background:var(--bleu)}.k-marine .fin p{color:#dcebf1}
-/* beige : la version bleu, avec les textes blancs dans le beige du logo ; les textes secondaires prennent le même beige, adouci */
-.k-beige .btn:not(.fin .btn),.k-beige #entete #bn-nav .bn-mobile.btn.btn-r,.k-beige .barre-mobile a:last-child,.k-beige .fin h2,.k-beige .fin .act>a:last-child,.k-beige footer.pied h4,.k-beige .bn-panel .bn-card b{color:var(--beige)}
-.k-beige .fin p,.k-beige footer.pied,.k-beige footer.pied a,.k-beige footer.pied p,.k-beige footer.pied .legal,.k-beige footer.pied .legal *,.k-beige .bn-panel .bn-card span{color:rgba(229,228,217,.8)}.k-beige footer.pied a:hover{color:var(--beige)}
+/* beige : la version bleu, avec le beige du logo en bas de page seulement, à partir de « Un projet ou une question? » ; plus haut, le blanc reste blanc */
+.k-beige .fin h2,.k-beige .fin .act>a:last-child,.k-beige footer.pied h4{color:var(--beige)}
+.k-beige .fin p,.k-beige footer.pied,.k-beige footer.pied a,.k-beige footer.pied p,.k-beige footer.pied .legal,.k-beige footer.pied .legal *{color:rgba(229,228,217,.8)}.k-beige footer.pied a:hover{color:var(--beige)}
 .k-beige .fin .btn{background:var(--beige);color:var(--marine)}.k-beige .fin .btn:hover{background:#fff}
-.k-beige .fin+*,.k-beige footer.pied,.k-beige footer.pied .legal{border-color:rgba(229,228,217,.2)}
+.k-beige footer.pied,.k-beige footer.pied .legal{border-color:rgba(229,228,217,.2)}
 /* mélange : les fonds de bleu, les boutons de rouille */
 /* rouille : fond beige, et la rouille gardée pour demander une soumission */
 .k-rouille{--pale:#f4f2eb;--trait:#e0e2de}.k-rouille .courbe::before{background:#efede4}
@@ -349,6 +350,7 @@ def creer(site):
         t = t[:m.start()] + f(m.group(0)) + t[m.end():]
         for x, y in ((r'</head>', CSS + '</head>'), ('<body>', '<body class="ep">'), ('<header class="site" id="entete">', '<header class="site solid" id="entete">'), ("toggle('solid',y>40)", "add('solid');h.classList.toggle('defile',y>20)"), ("Math.max(0,Math.min(1,y/90)).toFixed(3)", "1")):
             assert t.count(x) == 1, (x, t.count(x)); t = t.replace(x, y)
+        assert t.count('RBQ 2163-6048-78.</p>') == 1; t = t.replace('RBQ 2163-6048-78.</p>', '<span style="white-space:nowrap">RBQ 2163-6048-78.</span></p>')
         for x, y in PAIRES.items(): t = t.replace(f'href="{x}.html"', f'href="{y}.html"')
         (site / f'{n}.html').write_text(t, encoding='utf-8')
         fort = '<section class="pale cit">' if a == 'accueil' else '<section class="pale"><div class="wrap deux">'
