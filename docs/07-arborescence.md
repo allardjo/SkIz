@@ -519,4 +519,4 @@ Confirmé par Bédard le 29 décembre 2026 : **Carrier, WaterFurnace et Hydron M
 - Enertech : https://enertechusa.com/geothermal-product-catalog (YT, VS/VT, ZS/ZT, WV, WS, WT, BS/BT)
 - Fin du nom Hydron Module en 2025 : https://enertechusa.com/enertech-brands
 
-Les rendements annoncés (COP, EER) ne sont pas dans la page : ce sont des maximums en laboratoire, et les fabricants ne précisent pas tous les conditions au même endroit. À confirmer par Bédard : les modèles réellement offerts au Québec par ses distributeurs.
+Les rendements annoncés (COP, EER) ne sont pas dans la page : ce sont des maximums en laboratoire, et les fabricants ne précisent pas tous les conditions au même endroit. Confirmé par Bédard : tous les modèles du tableau sont vendus, et la marque s'affiche « Hydron Module (Enertech) ».
