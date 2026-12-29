@@ -9,7 +9,6 @@ T = '450-753-9426'
 F = '<svg class="ico fl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 TEL = f'<a class="nw" href="tel:+14507539426">{T}</a>'
 PAIRES = {'accueil': 'accueil-epuree', 'controle-de-batiment-joliette': 'controle-epuree'}
-PHOTOS = {1: 'coin arrondi', 2: 'quart de cercle', 3: 'deux volets', 4: 'cadre doux'}
 FAMILLES = [[['accueil', 'Initiale'], ['accueil-epuree', 'Beige'], ['accueil-claire', 'Claire'], ['accueil-foncee', 'Foncée']], [['controle-de-batiment-joliette', 'Initiale'], ['controle-epuree', 'Beige']]]
 
 CSS = '''<style>
@@ -250,19 +249,12 @@ CSS += """<style>
 .of .hero{background:var(--marine)}.of .hero h1{color:#fff}.of .hero h1 em{color:#6fcbe6}.of .hero p.lead,.of .hero .fine{color:#c5d8e0}.of .hero .fine a,.of .hero .va,.of .hero .va .ico{color:#fff}
 .of .hero .btn-m{background:#fff;color:var(--marine)}.of .hero .btn-m:hover{background:#bbe4eb}.of .geant{fill:#0b435f}.of .geant .c{fill:#0a5578}.of .dep{border:0}
 @media(max-width:1000px){.ov .hero .wrap{grid-template-columns:1fr;gap:4.6rem;padding-top:1.8rem;padding-bottom:4.6rem}.ov .cadre2 .ph2{border-radius:0 0 7rem 0}.ov .dep .devis{padding:1.8rem 0}}
-/* cadrages de la photo : 1 coin arrondi, 2 quart de cercle, 3 deux volets, 4 cadre doux */
-.ov .cadre2{container-type:inline-size}
-.ov .p2 .ph2{aspect-ratio:1.5;border-radius:0 0 66.7cqw 0}.ov .p2 .geant{display:none}.ov .p2::after{content:"";position:absolute;z-index:-1;inset:0 -8.4cqw -8.4cqw 0;border:solid #cdeaf0;border-width:0 6cqw 6cqw 0;border-radius:0 0 75.1cqw 0}.of .p2::after{border-color:#0a5578}.ov .p2 img{object-position:27% 50%}
-.ov .p3 .ph2{aspect-ratio:auto;border-radius:0;overflow:visible;display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw}.ov .p3 .ph2 span{position:relative;display:block;height:66cqw;overflow:hidden;border-radius:0 0 48.7cqw 0}
-.ov .p3 img{object-position:22% 50%}.ov .p3 span+span img{object-position:88% 50%}
-.ov .p4 .ph2{border-radius:1.6rem}
 </style>"""
-def ouverture(t, forme):
+def ouverture(t):
     photo = pris(r'<div class="cadre">(<img[^>]*>)</div>', t, 1)
-    if forme == 3: photo = f'<span>{photo}</span><span>' + img('photo-62407fa06a', "Thermopompe centrale installée à l'extérieur d'une maison", 1000, 668, 'decoding="async"') + '</span>'
     arc = 'M0 38.5V19.2A19.2 19.2 0 0 0 19.2 0H38.5A38.5 38.5 0 0 1 0 38.5z'
     geant = '<svg class="geant" viewBox="0 0 82.8 81.8" aria-hidden="true">' + ''.join(f'<path{c} transform="translate({x} {y})" d="{arc}"/>' for x, y, c in ((0, 0, ''), (44.3, 0, ''), (0, 43.3, ''), (44.3, 43.3, ' class="c"'))) + '</svg>'
-    t = re.sub(r'<div class="courbe".*?</div></div>', f'<div class="cadre2 p{forme}">{geant}<div class="ph2">{photo}</div></div>', t, count=1, flags=re.S)
+    t = re.sub(r'<div class="courbe".*?</div></div>', f'<div class="cadre2">{geant}<div class="ph2">{photo}</div></div>', t, count=1, flags=re.S)
     return t.replace('<h1>Thermopompes et climatisation à Joliette</h1>', '<h1><em>Thermopompes</em> et climatisation à Joliette</h1>')
 
 def controle(t):
@@ -366,6 +358,4 @@ def creer(site):
         (site / f'{n}.html').write_text(t, encoding='utf-8')
         if a == 'accueil':
             for v, c in (('claire', 'ep ov'), ('foncee', 'ep ov of')):
-                for k in PHOTOS:
-                    nom = f'accueil-{v}' + (f'-{k}' if k > 1 else '')
-                    (site / f'{nom}.html').write_text(ouverture(t, k).replace('<body class="ep">', f'<body class="{c}">').replace('href="accueil-epuree.html"', f'href="{nom}.html"'), encoding='utf-8')
+                (site / f'accueil-{v}.html').write_text(ouverture(t).replace('<body class="ep">', f'<body class="{c}">').replace('href="accueil-epuree.html"', f'href="accueil-{v}.html"'), encoding='utf-8')
