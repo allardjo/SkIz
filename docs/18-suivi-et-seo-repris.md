@@ -61,7 +61,7 @@ Les 39 fiches de produits gardent leur titre et leur description : le thème n'y
 8. Le lendemain : comparer les conversions Google Ads à une journée normale.
 
 ## 6. À confirmer
-- Qui a l'accès administrateur à Tag Manager, Analytics, Google Ads et Search Console.
+- Accès administrateur à Tag Manager, Analytics et Google Ads : à l'interne, chez Bédard (réponse du 30 décembre 2026).
 - Comment Search Console est validée. Aucune balise dans les pages : probablement par le DNS, un fichier ou Tag Manager. Ne pas supprimer un fichier `google….html` à la racine du site.
-- Si web-2-tel.com sert encore.
-- Si les candidatures doivent rester comptées comme des demandes de clients.
+- Si web-2-tel.com sert encore : inconnu pour l'instant. Garder le script en attendant.
+- Si les candidatures doivent rester comptées comme des demandes de clients : Bédard vérifie. En attendant, comptées comme avant.
