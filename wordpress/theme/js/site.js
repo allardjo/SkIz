@@ -7,6 +7,8 @@
   document.addEventListener('wpcf7mailsent',function(e){
     var f=e.target.querySelector('form')||e.target,nom=f.id==='soum'?'soumission':f.classList.contains('cand')?'carrieres':f.classList.contains('form-contact')?'contact':'rappel';
     window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'form_submit',form_name:nom,page_path:location.pathname});
+    // Tag Manager compte la demande à l'arrivée sur /merci/ (GA4, Google Ads, Floodlight). Le message sur place reste affiché si la page tarde.
+    if(window.bptMerci)setTimeout(function(){location.assign(window.bptMerci)},150);
   });
 
   // La carte « Votre soumission gratuite » : à comparer avec form_submit pour mesurer les abandons.

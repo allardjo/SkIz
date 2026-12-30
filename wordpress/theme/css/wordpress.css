@@ -8,7 +8,7 @@ main .prose>:first-child{margin-top:0}
 .prose img{max-width:100%;height:auto;border-radius:1.4rem}
 /* Contact Form 7 */
 .wpcf7{display:contents}
-.wpcf7 .screen-reader-response{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(1px,1px,1px,1px)}
+.wpcf7 .screen-reader-response,.bpt-lu{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(1px,1px,1px,1px)}
 .wpcf7 .hidden-fields-container{display:none}
 .wpcf7-form-control-wrap{display:block;position:relative}
 .wpcf7-form p.erreur{color:var(--rouille);font-weight:600;display:none;margin-top:1rem}
@@ -33,3 +33,5 @@ main .prose>:first-child{margin-top:0}
 .wpcf7-form textarea{height:126px}
 main{overflow-x:clip}   /* évite un débordement de quelques pixels sur téléphone, sans briser les éléments collants */
 section:not(.fond-beige):not(.fond-ciel) .lie{border:1px solid #dbe6ea}
+/* Le clic doit viser le lien lui-même : Tag Manager lit le numéro dans le texte de l'élément cliqué. */
+a[href^="tel:"] *{pointer-events:none}

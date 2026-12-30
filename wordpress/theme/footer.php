@@ -9,7 +9,7 @@
   </div>
   <div class="legal"><span>© <?php echo esc_html(wp_date('Y')); ?> Entreprise De Réfrigération &amp; Climatisation Claude Bédard (1995) Inc. Tous droits réservés.</span><span><?php if (($v = get_page_by_path('politique-de-confidentialite')) && $v->post_status === 'publish') echo '<a href="' . esc_url(get_permalink($v)) . '">Confidentialité</a> · '; ?><a href="<?php echo bpt_url('/conditions-dutilisation/'); ?>">Conditions d'utilisation</a></span></div>
 </div></footer>
-<div class="barre-mobile"><a href="tel:+14507539426" data-track="call_tracking"><?php echo bpt_ico(BPT_ICO_TEL); ?>Appeler</a><a href="#soumission" data-repli="<?php echo bpt_url('/soumission/'); ?>">Soumission</a></div>
+<div class="barre-mobile"><a href="tel:+14507539426" data-track="call_tracking"><?php echo bpt_ico(BPT_ICO_TEL); ?>Appeler<span class="bpt-lu"> le <?php echo BPT_TEL; ?></span></a><a href="#soumission" data-repli="<?php echo bpt_url('/soumission/'); ?>">Soumission</a></div>
 <?php wp_footer(); ?>
 </body>
 </html>

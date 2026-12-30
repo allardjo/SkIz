@@ -5,6 +5,7 @@ $large = is_page('boutique-web') || (function_exists('is_cart') && (is_cart() ||
 $pastille = get_post_meta(get_the_ID(), '_bpt_pastille', true) ?: (is_single() ? 'Conseils' : '');
 preg_match_all('~<h2\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</h2>~s', $contenu, $titres, PREG_SET_ORDER);
 bpt_entete_page(get_the_title(), has_excerpt() ? get_the_excerpt() : '', $pastille);
+if (is_page('merci')) { echo '<section class="art-section"><div class="wrap"><article class="prose">' . $contenu . '</article></div></section>'; return; }   // la demande est déjà faite : aucun formulaire
 if ($large) { echo '<section><div class="wrap bpt-boutique">' . $contenu . '</div></section>'; return; }
 ?>
 <section class="art-section"><div class="wrap art-layout">

@@ -23,7 +23,7 @@ Outils > **Refonte Bédard**. Lire l'aperçu : aucune ligne « ERREUR » ne doit
 - Ouvrir les pages du menu sur ordinateur et sur téléphone.
 - Envoyer une demande par chacun des quatre formulaires : rappel, soumission (avec une photo), contact, carrières (avec un CV).
 - Ouvrir la boutique, ajouter un filtre au panier, aller jusqu'au paiement.
-- Vérifier que Google Tag Manager et le bandeau de témoins s'affichent encore.
+- Suivi (Tag Manager, Analytics, Google Ads) : suivre la liste de `18-suivi-et-seo-repris.md`, section 5. Garder GDPR Cookie Compliance active et la page `/merci/` publiée.
 - Régler les éléments « à valider » listés en haut de l'administration.
 
 ## Ce qui se modifie où

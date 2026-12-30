@@ -7,6 +7,7 @@ Les pages de conseils deviennent des blocs WordPress normaux; les pages dessiné
 import csv, hashlib, html as H, json, re, shutil, sys, zipfile
 from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString
+from PIL import Image, ImageOps
 SITE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SITE / 'maquettes'))
 import prix, typo
@@ -160,11 +161,23 @@ for nom, h in pages.items():
     sortie.append(p)
 sortie.sort(key=lambda p: (p['chemin'].count('/'), p['chemin']))
 
+# ---------- images de partage (1200 x 630, JPEG : lu partout) ----------
+def partage(photo, nom): ImageOps.fit(Image.open(OUT / photo).convert('RGB'), (1200, 630), centering=(.5, .35)).save(OUT / 'img' / nom, quality=80, optimize=True, progressive=True)
+heros = {p['hero']['photo'] for p in sortie if 'hero' in p}
+for f in heros: partage(f, f'partage-{Path(f).stem}.jpg')
+partage(re.search(r'<img src="(img/photo-[^"]+)"[^>]*fetchpriority="high"', pages['index.html'])[1], 'partage.jpg')
+shutil.copy(WP / 'logo-schema.png', OUT / 'img/logo-schema.png')
+
 # ---------- brouillon à faire valider : jamais publié par l'importateur ----------
 politique = (WP / 'brouillons/politique-de-confidentialite.html').read_text(encoding='utf-8')
 sortie.append({'chemin': '/politique-de-confidentialite/', 'type': 'page', 'gabarit': 'standard', 'libre': False, 'statut': 'draft', 'titre': 'Politique de confidentialité',
                'extrait': 'Quels renseignements nous recueillons, pourquoi, et quels sont vos droits.', 'pastille': 'Vie privée', 'contenu': prose(politique), 'jsonld': '[]',
                'seo_titre': 'Politique de confidentialité | Bédard', 'seo_desc': 'Renseignements personnels recueillis par Bédard Performance thermique, raisons de la collecte, conservation, droits d’accès et de rectification.'})
+
+# ---------- page d'arrivée des formulaires : Tag Manager y compte les demandes ----------
+sortie.append({'chemin': '/merci/', 'type': 'page', 'gabarit': 'standard', 'libre': False, 'noindex': True, 'titre': 'Merci, c’est bien reçu!',
+               'extrait': 'Votre message est rendu chez nous.', 'pastille': 'Message envoyé', 'contenu': prose((WP / 'brouillons/merci.html').read_text(encoding='utf-8')), 'jsonld': '[]',
+               'seo_titre': 'Merci | Bédard', 'seo_desc': 'Votre message a été envoyé à Bédard Performance thermique.'})
 
 # ---------- menus ----------
 soup = BeautifulSoup(pages['index.html'], 'html.parser'); url = lambda a: chemins(f'href="{a["href"]}"')[6:-1]

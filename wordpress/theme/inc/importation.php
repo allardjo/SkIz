@@ -26,7 +26,7 @@ function bpt_importer($simuler = true) {
         $c = $p['chemin']; $ex = bpt_trouver($c, $p['type']); $note = '';
         if ($ex && ($e = get_post_meta($ex->ID, '_bpt_empreinte', true)) && $e !== bpt_empreinte($ex->ID)) { $rapport[] = array($c, 'Gardée', 'Modifiée dans WordPress depuis l’importation : non remplacée.'); continue; }
         if ($ex && !in_array($ex->post_status, array('publish', 'draft', 'private'), true)) $note = 'État actuel : ' . $ex->post_status . '. ';
-        if ($ex && get_post_meta($ex->ID, '_yoast_wpseo_meta-robots-noindex', true) === '1') $note .= 'Était cachée de Google (Yoast) : redevient visible. ';
+        if ($ex && empty($p['noindex']) && get_post_meta($ex->ID, '_yoast_wpseo_meta-robots-noindex', true) === '1') $note .= 'Était cachée de Google (Yoast) : redevient visible. ';
         if (preg_match('~\[[^\]]*(?:à valider|à confirmer|à compléter|à fournir|à importer|à ajouter)~iu', $p['contenu'])) $note .= 'Contient des éléments « à valider ». ';
         $brouillon = ($p['statut'] ?? '') === 'draft';
         if ($brouillon && $ex && $ex->post_status === 'publish') { $rapport[] = array($c, 'Gardée', 'Déjà publiée : non remplacée.'); continue; }
@@ -51,6 +51,7 @@ function bpt_importer($simuler = true) {
             $id = wp_update_post(wp_slash(array('ID' => $ex->ID, 'post_type' => $ex->post_type) + $post), true);
         } else $id = wp_insert_post(wp_slash($post + array('post_name' => $c === '/' ? 'accueil' : basename($c), 'post_parent' => $parent, 'comment_status' => 'closed')), true);
         if (is_wp_error($id)) { $rapport[] = array($c, 'ERREUR', $id->get_error_message()); continue; }
+        if (!empty($p['noindex'])) { update_post_meta($id, '_yoast_wpseo_meta-robots-noindex', '1'); $note = 'Cachée de Google, comme avant. '; }
         if (!$ex) update_post_meta($id, '_bpt_cree', '1');
         update_post_meta($id, '_bpt_empreinte', bpt_empreinte($id));
         if ($c === '/' && !$ex) { update_option('bpt_accueil_avant', array(get_option('show_on_front'), get_option('page_on_front'))); update_option('show_on_front', 'page'); update_option('page_on_front', $id); }

@@ -247,6 +247,7 @@ Conclusion : la production sur le site s'est arrêtée 21 mois avant la baisse, 
 À demander à l'agence : liste complète des articles et liens livrés (URL, date, cible), clause sur la durée de maintien des liens, propriété et droit de réutilisation des textes, retrait de ses accès (dont MainWP).
 
 ## 18. Suivi déjà installé sur le site (lu dans le conteneur Google Tag Manager `GTM-WBRNDF7`)
+- Relevé complet et essai du nouveau site : `18-suivi-et-seo-repris.md` (30 décembre 2026).
 - Deux identifiants Google Analytics 4 : `G-W6VHEMGHS1` (avec les événements `call_tracking` et `form_submit`) et `G-Z8DXJE4D6X` (avec `call_tracking`).
 - Suivi de conversions Google Ads : compte `868743737`, deux étiquettes de conversion.
 - Aucun GA4 directement dans le code de la page : tout passe par GTM.

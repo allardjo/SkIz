@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) exit;
 $bpt_deja = array('refonte' => 'bpt_site_public', 'avis-google' => 'bedard_avis_donnees');   // déjà chargés si copiés dans mu-plugins
-foreach (array('refonte', 'avis-google', 'prix', 'contenu', 'seo', 'formulaires', 'boutique', 'importation') as $f)
+foreach (array('refonte', 'avis-google', 'prix', 'contenu', 'seo', 'formulaires', 'boutique', 'importation', 'suivi') as $f)
     if (!isset($bpt_deja[$f]) || !function_exists($bpt_deja[$f])) require_once get_theme_file_path("inc/$f.php");
 
 add_action('after_setup_theme', function () {

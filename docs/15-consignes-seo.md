@@ -15,7 +15,7 @@ Ces 14 consignes font autorité. En cas de conflit avec une note plus ancienne, 
 | 9 | Vitesse mobile | Section « Vitesse » | Seuils respectés sur les maquettes; à reprendre dans WordPress |
 | 10 | Sitemap XML et robots.txt | Yoast (`/sitemap_index.xml`) et `wordpress/robots.txt` | Prêt |
 | 11 | Développement non indexé | `wordpress/bedard-refonte.php` | Prêt : se lève seul sur cbedard.com |
-| 12 | Garder Search Console, Analytics, conversions | Conteneur Tag Manager actuel, voir `05-donnees-search-console.md` §18 | À vérifier en préproduction |
+| 12 | Garder Search Console, Analytics, conversions | Conteneur Tag Manager actuel, voir `18-suivi-et-seo-repris.md` | Essayé au complet en local. À revérifier le jour du lancement |
 | 13 | Provenance vers le CRM | `wordpress/provenance.js` | Site prêt; petite modification du CRM à appliquer |
 | 14 | Aucune suppression sans validation | Règle ci-dessous | En vigueur |
 

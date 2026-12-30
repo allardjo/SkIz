@@ -1,0 +1,316 @@
+{
+ "/produits/climatisation-lanaudiere/climatiseur-central/": [
+  "Installation de climatiseurs centraux à Joliette",
+  "Installation de climatiseurs centraux"
+ ],
+ "/produits/climatisation-lanaudiere/climatiseur-mural/": [
+  "Installation de climatiseurs muraux à Joliette",
+  "Installation de climatiseurs muraux"
+ ],
+ "/produits/chauffage/fournaises-electriques/": [
+  "Installation et remplacement de fournaises à Joliette",
+  "Installation et remplacement de fournaises"
+ ],
+ "/produits/geothermie/": [
+  "Installation de thermopompes géothermiques à Joliette",
+  "Installation de thermopompes géothermiques"
+ ],
+ "/produits/qualite-de-lair/echangeurs-dair/": [
+  "Installation d’échangeurs d’air à Joliette",
+  "Installation d’échangeurs d’air"
+ ],
+ "/produits/qualite-de-lair/humidificateurs-deshumidificateurs/": [
+  "Installation d’humidificateurs et de déshumidificateurs à Joliette",
+  "Installation d’humidificateurs et de déshumidificateurs"
+ ],
+ "/produits/qualite-de-lair/purificateurs-dair/": [
+  "Installation de purificateurs d’air à Joliette",
+  "Installation de purificateurs d’air"
+ ],
+ "/produits/planchers-radiants/": [
+  "Installation de planchers radiants à eau chaude à Joliette",
+  "Installation de planchers radiants à eau chaude"
+ ],
+ "/produits/chauffage/thermopompes-centrales/": [
+  "Installation de thermopompes centrales à Joliette",
+  "Installation de thermopompes centrales"
+ ],
+ "/produits/chauffage/thermopompes-murales/": [
+  "Installation de thermopompes murales à Joliette",
+  "Installation de thermopompes murales"
+ ],
+ "/services/": {
+  "@type": "ItemList",
+  "@id": "%%ACCUEIL%%/services/#services-bedard",
+  "name": "Services de Bédard à Joliette et dans Lanaudière",
+  "numberOfItems": 7,
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "item": {
+     "@type": "Service",
+     "@id": "%%ACCUEIL%%/services/#services-bedard-entretien-residentiel",
+     "name": "Entretien préventif résidentiel",
+     "serviceType": "Entretien préventif résidentiel",
+     "url": "%%ACCUEIL%%/services/",
+     "provider": {
+      "@id": "%%ACCUEIL%%/#organization"
+     },
+     "areaServed": [
+      {
+       "@type": "City",
+       "name": "Joliette"
+      },
+      {
+       "@type": "AdministrativeArea",
+       "name": "Lanaudière, Québec"
+      }
+     ]
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "item": {
+     "@type": "Service",
+     "@id": "%%ACCUEIL%%/services/#services-bedard-entretien-commercial",
+     "name": "Entretien préventif commercial",
+     "serviceType": "Entretien préventif commercial",
+     "url": "%%ACCUEIL%%/services/",
+     "provider": {
+      "@id": "%%ACCUEIL%%/#organization"
+     },
+     "areaServed": [
+      {
+       "@type": "City",
+       "name": "Joliette"
+      },
+      {
+       "@type": "AdministrativeArea",
+       "name": "Lanaudière, Québec"
+      }
+     ]
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "item": {
+     "@type": "Service",
+     "@id": "%%ACCUEIL%%/services/#services-bedard-thermopompes",
+     "name": "Entretien et réparation de thermopompes de toutes marques",
+     "serviceType": "Entretien et réparation de thermopompes de toutes marques",
+     "url": "%%ACCUEIL%%/services/",
+     "provider": {
+      "@id": "%%ACCUEIL%%/#organization"
+     },
+     "areaServed": [
+      {
+       "@type": "City",
+       "name": "Joliette"
+      },
+      {
+       "@type": "AdministrativeArea",
+       "name": "Lanaudière, Québec"
+      }
+     ]
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "item": {
+     "@type": "Service",
+     "@id": "%%ACCUEIL%%/services/#services-bedard-urgence",
+     "name": "Service d’urgence résidentiel et commercial 24 h/24, 7 j/7",
+     "serviceType": "Service d’urgence résidentiel et commercial 24 h/24, 7 j/7",
+     "url": "%%ACCUEIL%%/services/",
+     "provider": {
+      "@id": "%%ACCUEIL%%/#organization"
+     },
+     "areaServed": [
+      {
+       "@type": "City",
+       "name": "Joliette"
+      },
+      {
+       "@type": "AdministrativeArea",
+       "name": "Lanaudière, Québec"
+      }
+     ],
+     "hoursAvailable": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "https://schema.org/Monday",
+       "https://schema.org/Tuesday",
+       "https://schema.org/Wednesday",
+       "https://schema.org/Thursday",
+       "https://schema.org/Friday",
+       "https://schema.org/Saturday",
+       "https://schema.org/Sunday"
+      ],
+      "opens": "00:00",
+      "closes": "23:59"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 5,
+    "item": {
+     "@type": "Service",
+     "@id": "%%ACCUEIL%%/services/#services-bedard-installation",
+     "name": "Installation de systèmes de chauffage et de climatisation",
+     "serviceType": "Installation de systèmes de chauffage et de climatisation",
+     "url": "%%ACCUEIL%%/services/",
+     "provider": {
+      "@id": "%%ACCUEIL%%/#organization"
+     },
+     "areaServed": [
+      {
+       "@type": "City",
+       "name": "Joliette"
+      },
+      {
+       "@type": "AdministrativeArea",
+       "name": "Lanaudière, Québec"
+      }
+     ]
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 6,
+    "item": {
+     "@type": "Service",
+     "@id": "%%ACCUEIL%%/services/#services-bedard-ventilation",
+     "name": "Ventilation résidentielle et commerciale",
+     "serviceType": "Ventilation résidentielle et commerciale",
+     "url": "%%ACCUEIL%%/services/",
+     "provider": {
+      "@id": "%%ACCUEIL%%/#organization"
+     },
+     "areaServed": [
+      {
+       "@type": "City",
+       "name": "Joliette"
+      },
+      {
+       "@type": "AdministrativeArea",
+       "name": "Lanaudière, Québec"
+      }
+     ]
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 7,
+    "item": {
+     "@type": "Service",
+     "@id": "%%ACCUEIL%%/services/#services-bedard-refrigeration",
+     "name": "Réfrigération commerciale",
+     "serviceType": "Réfrigération commerciale",
+     "url": "%%ACCUEIL%%/services/",
+     "provider": {
+      "@id": "%%ACCUEIL%%/#organization"
+     },
+     "areaServed": [
+      {
+       "@type": "City",
+       "name": "Joliette"
+      },
+      {
+       "@type": "AdministrativeArea",
+       "name": "Lanaudière, Québec"
+      }
+     ]
+    }
+   }
+  ],
+  "mainEntityOfPage": {
+   "@id": "%%ACCUEIL%%/services/"
+  }
+ },
+ "/produits/chauffage/": {
+  "@type": "ItemList",
+  "@id": "%%ACCUEIL%%/produits/chauffage/#liste-produits",
+  "name": "Chauffage",
+  "numberOfItems": 3,
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Thermopompes murales",
+    "url": "%%ACCUEIL%%/produits/chauffage/thermopompes-murales/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Thermopompes centrales",
+    "url": "%%ACCUEIL%%/produits/chauffage/thermopompes-centrales/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Fournaises",
+    "url": "%%ACCUEIL%%/produits/chauffage/fournaises-electriques/"
+   }
+  ],
+  "mainEntityOfPage": {
+   "@id": "%%ACCUEIL%%/produits/chauffage/"
+  }
+ },
+ "/produits/climatisation-lanaudiere/": {
+  "@type": "ItemList",
+  "@id": "%%ACCUEIL%%/produits/climatisation-lanaudiere/#liste-produits",
+  "name": "Climatisation",
+  "numberOfItems": 2,
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Climatiseurs muraux",
+    "url": "%%ACCUEIL%%/produits/climatisation-lanaudiere/climatiseur-mural/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Climatiseurs centraux",
+    "url": "%%ACCUEIL%%/produits/climatisation-lanaudiere/climatiseur-central/"
+   }
+  ],
+  "mainEntityOfPage": {
+   "@id": "%%ACCUEIL%%/produits/climatisation-lanaudiere/"
+  }
+ },
+ "/produits/qualite-de-lair/": {
+  "@type": "ItemList",
+  "@id": "%%ACCUEIL%%/produits/qualite-de-lair/#liste-produits",
+  "name": "Qualité de l’air",
+  "numberOfItems": 3,
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Échangeurs d’air",
+    "url": "%%ACCUEIL%%/produits/qualite-de-lair/echangeurs-dair/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Humidificateurs & Déshumidificateurs",
+    "url": "%%ACCUEIL%%/produits/qualite-de-lair/humidificateurs-deshumidificateurs/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Purificateurs d’air",
+    "url": "%%ACCUEIL%%/produits/qualite-de-lair/purificateurs-dair/"
+   }
+  ],
+  "mainEntityOfPage": {
+   "@id": "%%ACCUEIL%%/produits/qualite-de-lair/"
+  }
+ }
+}
