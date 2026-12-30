@@ -32,3 +32,12 @@ def uni(nom, url, bas=None):
     a = a.crop(a.getbbox()); r = Image.new('RGBA', a.size, RVB + (0,)); r.putalpha(a); r.save(OUT / nom, lossless=True); print(nom, r.size)
 uni('stelpro.webp', 'https://www.stelpro.com/wp-content/uploads/2023/01/stelpro-nav-logo.png')
 uni('aldes.webp', 'https://assets.aldes.es/assets/images/_aliases/logo_2025/1/7/4/9/1079471-1-eng-GB/4dccd3fd248e-aldes-brand-block_fr_logo_004.png.webp', bas=45)
+
+# Géothermie : dossier à part (la bande de l'accueil compte ses logos)
+OUT = OUT.parent / 'marques-geo'; OUT.mkdir(exist_ok=True)
+t = lire('https://www.waterfurnace.com/').decode('utf-8', 'replace')
+t, = [x for x in re.findall(r'<svg.*?</svg>', t, re.S) if 'viewBox="139.32 260.09 509.78 63.01"' in x]
+t = re.sub(r'<defs>.*?</defs>', '', t, flags=re.S).replace(' class="wfsvg0"', '').replace('viewBox=', f'width="510" height="63" fill="{M}" viewBox=')
+assert 'class=' not in t
+(OUT / 'waterfurnace.svg').write_text(re.sub(r'>\s+<', '><', t))
+uni('hydron-module.webp', 'https://enertechusa.com/wp-content/uploads/logos/hydron-module-logo-white.png')

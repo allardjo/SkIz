@@ -3,7 +3,18 @@
 Chargé par parcours.py. Règles : aucun prix ni garantie inventés; une donnée technique vient de la page actuelle,
 du catalogue ou d'une source officielle citée; chaque page répond à une question différente.
 """
+import base64
+from pathlib import Path
 from parcours import L, P, table, liste, tuiles, GARANTIE_Q, FINANCEMENT_Q
+
+def logos(items):
+    """Bande de logos : (nom, fichier, largeur, hauteur, hauteur affichée en rem). Fichiers créés par logos_marques.py, hors du dépôt public."""
+    d = Path(__file__).resolve().parent / 'img/produits'; r = ''
+    for nom, f, w, h, rem in items:
+        if not (d / f).exists(): raise SystemExit(f'{f} manquant : lancer python3 -I maquettes/logos_marques.py')
+        src = f"data:image/{'svg+xml' if f.endswith('svg') else 'webp'};base64," + base64.b64encode((d / f).read_bytes()).decode()
+        r += f'<li style="margin:0;padding:0"><img src="{src}" alt="{nom}" width="{w}" height="{h}" style="height:min({rem}rem,{rem * 2.5:.2f}vw);width:auto;max-width:none;display:block" loading="lazy" decoding="async"></li>'
+    return f'<ul style="list-style:none;display:flex;align-items:center;gap:clamp(1rem,4.4vw,2.8rem);margin:1.8rem 0 2rem;padding:0">{r}</ul>'
 
 EXT = lambda url, texte: f'<a href="{url}" rel="noopener">{texte}</a>'
 SOUM = lambda texte: f'<div class="cta-ligne"><a class="btn btn-r" href="soumission.html">{texte}</a></div>'
@@ -206,6 +217,7 @@ PAGES = {
    + P('Le forage est un métier à part, avec sa propre machinerie. C’est la seule étape que nos équipes ne font pas elles-mêmes, et la soumission le précise.')),
   ('appareils', 'Nos appareils', 'Carrier, WaterFurnace et Hydron Module',
    P('Nous installons trois marques de thermopompes géothermiques. Le plus souvent, l’appareil se place à l’intérieur, là où irait une fournaise, et utilise les conduits de la maison. Rien ne paraît dehors, et il n’y a pas de ventilateur dans la cour.')
+   + logos([('Carrier', 'marques/carrier.svg', 288, 116, 3.6), ('WaterFurnace', 'marques-geo/waterfurnace.svg', 510, 63, 1.7), ('Hydron Module', 'marques-geo/hydron-module.webp', 300, 142, 4)])
    + table(['Marque', 'Air chaud et climatisation par les conduits', 'Eau chaude pour un plancher radiant', 'Avec une fournaise existante'], [
     ['Carrier', 'Infinity GCA et Comfort GBA', 'GWA', 'Infinity GZA'],
     ['<span style="hyphens:manual;-webkit-hyphens:manual">Water<wbr>Furnace</span>', 'Séries 7, 5 et 3', 'Série 5 hydronique. La série 5 3D fait aussi l’air chaud.', 'Série 5 bibloc'],

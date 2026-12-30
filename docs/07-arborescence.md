@@ -520,3 +520,5 @@ Confirmé par Bédard le 29 décembre 2026 : **Carrier, WaterFurnace et Hydron M
 - Fin du nom Hydron Module en 2025 : https://enertechusa.com/enertech-brands
 
 Les rendements annoncés (COP, EER) ne sont pas dans la page : ce sont des maximums en laboratoire, et les fabricants ne précisent pas tous les conditions au même endroit. Confirmé par Bédard : tous les modèles du tableau sont vendus, et la marque s'affiche « Hydron Module (Enertech) ».
+
+Logos des trois marques, en bleu marine : `maquettes/logos_marques.py` (à lancer avant `construire.sh` dans une copie neuve du projet), hors du dépôt public. À confirmer : droit d'utiliser les logos et de les afficher en une seule couleur.
